@@ -1,0 +1,2535 @@
+<!DOCTYPE html>
+<html lang="id" class="theme-dark lang-mode-id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="robots" content="noindex, nofollow, nosnippet" />
+<title>Arsip Riset Kasus Transkrip</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  /* [CONFIG] Universal Font Scale (htmltemplate1) */
+  :root { --font-scale: 1; }
+
+  /* [CONFIG] Cool-Slate Dark Palette (htmltemplate1) */
+  :root, html.theme-dark, html:has(#appWrapper.theme-dark), body.theme-dark, #appWrapper.theme-dark {
+    color-scheme: dark !important;
+    --bg-base: #11151c;
+    --bg-panel: #161c24;
+    --bg-card: #1b222d;
+    --bg-card-hover: #222b38;
+    --bg-active: #273241;
+    --border-color: #2d3748;
+    --silver-border: #4c5c74;
+    --border-active: #8c9eb5;
+    --raw-bg: #0b0e14;
+    --text-title: #f8fafc;
+    --text-main: #e2e8f0;
+    --text-muted: #94a3b8;
+    --accent-blue: #38bdf8;
+    --accent-bg: rgba(56, 189, 248, 0.12);
+    --accent-green: #01FF70;
+    --accent-green-soft: rgba(1, 255, 112, 0.12);
+    --warn-bg: rgba(124, 45, 18, 0.45);
+    --warn-border: #f97316;
+    --warn-text: #ffedd5;
+    --mark-bg: #fde047;
+    --mark-text: #000000;
+  }
+
+  /* [CONFIG] Warm Paper Light Palette (htmltemplate1) */
+  html.theme-light, html:has(#appWrapper.theme-light), body.theme-light, #appWrapper.theme-light {
+    color-scheme: light !important;
+    --bg-base: #d1cbc2;
+    --bg-panel: #dcd8d0;
+    --bg-card: #d5d0c8;
+    --bg-card-hover: #e1ddd6;
+    --bg-active: #c6bdae;
+    --border-color: #aaa192;
+    --silver-border: #aaa192;
+    --border-active: #787166;
+    --raw-bg: #cdc7bc;
+    --text-title: #16191d;
+    --text-main: #262a2f;
+    --text-muted: #3f444a;
+    --accent-blue: #1d4e72;
+    --accent-bg: rgba(29, 78, 114, 0.10);
+    --accent-green: #17503a;
+    --accent-green-soft: rgba(23, 80, 58, 0.11);
+    --warn-bg: #5C4A42;
+    --warn-border: #D97746;
+    --warn-text: #F0D5C9;
+    --mark-bg: #fde047;
+    --mark-text: #000000;
+  }
+
+  /* SCOPED SCROLLBARS */
+  html, body, #appWrapper, #appWrapper * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-active) transparent;
+  }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--silver-border); border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--border-active); }
+
+  /* SCOPED 0-SPECIFICITY RESET + SMOOTH FONT SCALING */
+  :where(#appWrapper, #appWrapper *) {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    transition: font-size 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background-color: var(--bg-base) !important;
+    color: var(--text-main) !important;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #appWrapper {
+    width: 100%;
+    min-height: 100vh;
+    background-color: var(--bg-base) !important;
+    color: var(--text-main) !important;
+    font-size: calc(0.95rem * var(--font-scale, 1));
+    line-height: 1.55;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  /* MOBILE CREAMY PAPER OVERRIDE (htmltemplate1 <= 850px) */
+  @media screen and (max-width: 850px) {
+    html.theme-light, html:has(#appWrapper.theme-light), body.theme-light, #appWrapper.theme-light {
+      --bg-base: #dcd8d0;
+      --bg-panel: #dcd8d0;
+      --bg-card: #e4e0d8;
+      --bg-card-hover: #eae6df;
+      --bg-active: #d5cdc0;
+    }
+    html.theme-dark, html:has(#appWrapper.theme-dark), body.theme-dark, #appWrapper.theme-dark {
+      --bg-base: #11151c;
+      --bg-panel: #161c24;
+      --bg-card: #1b222d;
+      --bg-card-hover: #222b38;
+      --bg-active: #273241;
+    }
+  }
+
+  /* SHARED CONTROLS */
+  button.ctrl-btn, select.ctrl-select {
+    height: 32px;
+    padding: 0 10px;
+    border-radius: 6px;
+    font-size: calc(0.78rem * var(--font-scale, 1));
+    font-weight: 600;
+    background-color: var(--bg-card) !important;
+    color: var(--text-main) !important;
+    border: 1px solid var(--border-color) !important;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  button.ctrl-btn:hover:not(:disabled), select.ctrl-select:hover {
+    background-color: var(--bg-card-hover) !important;
+    border-color: var(--border-active) !important;
+    color: var(--text-title) !important;
+  }
+  button.ctrl-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  button.ctrl-btn.active-toggle,
+  button.ctrl-btn.active-toggle:hover:not(:disabled) {
+    background-color: var(--bg-active) !important;
+    color: var(--accent-green) !important;
+    border-color: var(--border-active) !important;
+  }
+  button.ctrl-btn.ghost {
+    background-color: transparent !important;
+    color: var(--text-muted) !important;
+  }
+  button.ctrl-btn.ghost:hover:not(:disabled) {
+    background-color: var(--bg-card-hover) !important;
+    color: var(--text-title) !important;
+  }
+  button.ctrl-btn.icon-only { width: 32px; padding: 0; flex-shrink: 0; }
+  button:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 2px solid var(--border-active);
+    outline-offset: 1px;
+  }
+
+  /* ZONE 1: SLIM STICKY TOP BAR */
+  .app-header {
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    background-color: var(--bg-panel) !important;
+    border-bottom: 1px solid var(--silver-border) !important;
+  }
+  .header-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+  }
+  .brand-block {
+    flex: 0 0 auto;
+    min-width: 0;
+  }
+  .brand-title {
+    font-size: calc(1.02rem * var(--font-scale, 1));
+    font-weight: 700;
+    color: var(--text-title) !important;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .brand-sub {
+    font-size: calc(0.73rem * var(--font-scale, 1));
+    color: var(--text-muted) !important;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .search-box-wrap {
+    flex: 1 1 300px;
+    max-width: 520px;
+    min-width: 0;
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .search-icon {
+    position: absolute;
+    left: 10px;
+    color: var(--text-muted);
+    display: inline-flex;
+    pointer-events: none;
+  }
+  #searchInput {
+    width: 100%;
+    height: 36px;
+    padding: 0 58px 0 34px;
+    border-radius: 7px;
+    font-size: calc(0.86rem * var(--font-scale, 1));
+    font-weight: 500;
+    background-color: var(--raw-bg) !important;
+    color: var(--text-title) !important;
+    border: 1.5px solid var(--border-color) !important;
+    outline: none;
+  }
+  #searchInput::placeholder { color: var(--text-muted) !important; }
+  #searchInput:focus {
+    background-color: var(--bg-card) !important;
+    border-color: var(--border-active) !important;
+  }
+  .kbd-hint {
+    position: absolute;
+    right: 9px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 1px 6px;
+    pointer-events: none;
+  }
+  #clearSearchBtn {
+    position: absolute;
+    right: 6px;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border-radius: 5px;
+    border: none !important;
+    background: transparent !important;
+    color: var(--text-muted) !important;
+  }
+  #clearSearchBtn:hover { color: var(--text-title) !important; background: var(--bg-card-hover) !important; }
+
+  .header-tools {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+  .font-group { display: flex; gap: 3px; }
+  #fontReset {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    min-width: 46px;
+    padding: 0 6px;
+  }
+  #fontReset:hover { color: var(--accent-green) !important; }
+  #langToggle { padding: 0 9px; min-width: 58px; }
+
+  /* PROGRESS & ERROR BANNERS */
+  .banner-shell {
+    max-width: 1320px;
+    margin: 12px auto 0;
+    padding: 0 16px;
+  }
+  .progress-wrap {
+    background-color: var(--bg-panel) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 8px;
+    padding: 10px 14px;
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: calc(0.78rem * var(--font-scale, 1));
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .progress-track {
+    height: 5px;
+    background-color: var(--raw-bg);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background-color: var(--accent-blue);
+    transition: width 0.2s ease;
+  }
+  .error-box {
+    background-color: var(--warn-bg) !important;
+    color: var(--warn-text) !important;
+    border: 1px solid var(--warn-border) !important;
+    border-left: 4px solid var(--warn-border) !important;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: calc(0.86rem * var(--font-scale, 1));
+  }
+  .error-box code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.25);
+  }
+
+  /* MAIN 2-COLUMN WORKSPACE */
+  .workspace {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 16px 16px 88px;
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+
+  /* ZONE 2: LEFT SIDEBAR */
+  .sidebar {
+    position: sticky;
+    top: 68px;
+    max-height: calc(100vh - 84px);
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-panel) !important;
+    border: 1px solid var(--silver-border) !important;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .sidebar-section {
+    padding: 10px 10px 8px;
+    border-bottom: 1px solid var(--border-color);
+  }
+  .sidebar-heading-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 4px 6px;
+  }
+  .sidebar-label {
+    font-size: calc(0.69rem * var(--font-scale, 1));
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted) !important;
+  }
+  #catSortSelect {
+    height: 24px;
+    padding: 0 6px;
+    font-size: calc(0.71rem * var(--font-scale, 1));
+    border-radius: 5px;
+  }
+
+  .scope-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+  }
+  .scope-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    padding: 6px 4px;
+    border-radius: 7px;
+    cursor: pointer;
+    background-color: var(--bg-card) !important;
+    color: var(--text-main) !important;
+    border: 1px solid var(--border-color) !important;
+    font-size: calc(0.73rem * var(--font-scale, 1));
+    font-weight: 600;
+    transition: all 0.14s ease;
+  }
+  .scope-btn:hover {
+    background-color: var(--bg-card-hover) !important;
+    border-color: var(--border-active) !important;
+  }
+  .scope-btn .scope-cnt {
+    font-size: calc(0.68rem * var(--font-scale, 1));
+    color: var(--text-muted);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  .scope-btn.active {
+    background-color: var(--bg-active) !important;
+    border-color: var(--border-active) !important;
+    color: var(--accent-green) !important;
+  }
+  .scope-btn.active .scope-cnt { color: var(--text-title); }
+
+  .cat-list {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .cat-item {
+    width: 100%;
+    text-align: left;
+    padding: 8px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    background-color: var(--bg-card) !important;
+    color: var(--text-main) !important;
+    border: 1px solid transparent !important;
+    border-left: 3px solid transparent !important;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+  }
+  .cat-item:hover {
+    background-color: var(--bg-card-hover) !important;
+    border-color: var(--border-color) !important;
+  }
+  .cat-item.active {
+    background-color: var(--bg-active) !important;
+    border-color: var(--border-active) !important;
+    border-left: 3px solid var(--accent-green) !important;
+  }
+  .cat-item-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .cat-item-name {
+    font-size: calc(0.81rem * var(--font-scale, 1));
+    font-weight: 600;
+    color: var(--text-title) !important;
+    line-height: 1.3;
+    min-width: 0;
+  }
+  .cat-item.active .cat-item-name { color: var(--accent-green) !important; }
+  .cat-item-rank {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: calc(0.69rem * var(--font-scale, 1));
+    color: var(--text-muted);
+    margin-right: 4px;
+  }
+  .cat-item-count {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: calc(0.75rem * var(--font-scale, 1));
+    font-weight: 700;
+    color: var(--text-title);
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .cat-item.active .cat-item-count { color: var(--accent-green) !important; }
+  .cat-item-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: calc(0.69rem * var(--font-scale, 1));
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .cat-bar-track {
+    height: 3px;
+    width: 100%;
+    background-color: var(--raw-bg);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .cat-bar-fill {
+    height: 100%;
+    background-color: var(--accent-blue);
+    border-radius: 99px;
+  }
+  .cat-item.active .cat-bar-fill { background-color: var(--accent-green); }
+
+  /* MOBILE CATEGORY BAR */
+  .mobile-cat-bar {
+    display: none;
+    background-color: var(--bg-panel) !important;
+    border: 1px solid var(--silver-border) !important;
+    border-radius: 9px;
+    padding: 8px 10px;
+    margin-bottom: 12px;
+    min-width: 0;
+  }
+  .mobile-cat-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .mobile-pill-strip {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    padding-bottom: 6px;
+    min-width: 0;
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
+  }
+  .m-cat-pill {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 99px;
+    font-size: calc(0.76rem * var(--font-scale, 1));
+    font-weight: 600;
+    background-color: var(--bg-card) !important;
+    color: var(--text-main) !important;
+    border: 1px solid var(--border-color) !important;
+    cursor: pointer;
+  }
+  .m-cat-pill.active {
+    background-color: var(--bg-active) !important;
+    color: var(--accent-green) !important;
+    border-color: var(--border-active) !important;
+  }
+  .m-cat-pill span.cnt {
+    font-size: calc(0.69rem * var(--font-scale, 1));
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .m-cat-pill.active span.cnt { color: var(--text-title); }
+
+  /* ZONE 3: RIGHT MAIN STREAM */
+  .main-pane {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* ACTIVE CATEGORY OVERVIEW & KEY CONTEXT CARD */
+  .context-card {
+    background-color: var(--bg-panel) !important;
+    border: 1px solid var(--border-active) !important;
+    border-left: 4px solid var(--accent-green) !important;
+    border-radius: 10px;
+    padding: 13px 15px;
+    min-width: 0;
+  }
+  .context-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .context-title-wrap {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .context-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: calc(0.69rem * var(--font-scale, 1));
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent-green) !important;
+  }
+  .context-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--accent-green);
+    flex-shrink: 0;
+  }
+  .context-name {
+    font-size: calc(1.05rem * var(--font-scale, 1));
+    font-weight: 700;
+    color: var(--text-title) !important;
+    line-height: 1.3;
+  }
+  .context-stats {
+    font-size: calc(0.77rem * var(--font-scale, 1));
+    color: var(--text-muted) !important;
+    font-variant-numeric: tabular-nums;
+  }
+  .context-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .ukw-block {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .ukw-label {
+    font-size: calc(0.69rem * var(--font-scale, 1));
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-muted) !important;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .ukw-strip {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    padding: 2px 2px 7px;
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
+  }
+  .ukw-chip {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 99px;
+    font-size: calc(0.76rem * var(--font-scale, 1));
+    font-weight: 600;
+    background-color: var(--bg-card) !important;
+    color: var(--text-main) !important;
+    border: 1px solid var(--silver-border) !important;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .ukw-chip:hover {
+    background-color: var(--bg-card-hover) !important;
+    border-color: var(--border-active) !important;
+    color: var(--text-title) !important;
+  }
+  .ukw-chip-cnt {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: calc(0.69rem * var(--font-scale, 1));
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .ukw-chip.active {
+    background-color: var(--mark-bg) !important;
+    color: var(--mark-text) !important;
+    border-color: var(--mark-bg) !important;
+  }
+  .ukw-chip.active .ukw-chip-cnt { color: var(--mark-text) !important; opacity: 0.85; }
+
+  /* SLIM FILTER BAR */
+  .filter-strip {
+    background-color: var(--bg-panel) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 9px;
+    padding: 9px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .filter-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .result-summary {
+    font-size: calc(0.84rem * var(--font-scale, 1));
+    font-weight: 600;
+    color: var(--text-title) !important;
+    font-variant-numeric: tabular-nums;
+  }
+  .active-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+  }
+  .filter-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-size: calc(0.72rem * var(--font-scale, 1));
+    font-weight: 600;
+    background-color: var(--bg-active) !important;
+    color: var(--text-title) !important;
+    border: 1px solid var(--border-active) !important;
+    cursor: pointer;
+  }
+  .filter-pill.pill-search {
+    background-color: var(--mark-bg) !important;
+    color: var(--mark-text) !important;
+    border-color: var(--mark-bg) !important;
+  }
+  .filter-pill.pill-cat {
+    color: var(--accent-green) !important;
+  }
+  .filter-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* VIDEO CARDS */
+  .results-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .video-card {
+    background-color: var(--bg-card) !important;
+    border: 1px solid var(--silver-border) !important;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.10);
+    transition: border-color 0.18s ease, background-color 0.15s ease;
+  }
+  .video-card:hover,
+  .video-card.is-open {
+    border-color: var(--border-active) !important;
+  }
+
+  .card-top-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .meta-facts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: calc(0.73rem * var(--font-scale, 1));
+    color: var(--text-muted) !important;
+    font-variant-numeric: tabular-nums;
+  }
+  .meta-score {
+    color: var(--accent-blue) !important;
+    font-weight: 600;
+  }
+
+  .card-title {
+    font-size: calc(0.99rem * var(--font-scale, 1));
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 8px;
+  }
+  .card-title a {
+    color: var(--text-title) !important;
+    text-decoration: none;
+  }
+  .card-title a:hover {
+    color: var(--accent-blue) !important;
+    text-decoration: underline;
+  }
+
+  /* QUIET GHOST CATEGORY TAGS */
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 8px;
+  }
+  .ghost-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, monospace;
+    font-size: calc(0.68rem * var(--font-scale, 1));
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    background-color: rgba(128, 128, 128, 0.13) !important;
+    color: var(--text-muted) !important;
+    border: 1px solid rgba(128, 128, 128, 0.28) !important;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .ghost-tag:hover {
+    border-color: var(--border-active) !important;
+    color: var(--text-title) !important;
+  }
+  .ghost-tag.is-active {
+    background-color: var(--accent-green-soft) !important;
+    color: var(--accent-green) !important;
+    border-color: var(--accent-green) !important;
+  }
+
+  /* SNIPPET INSET BOXES */
+  .snippets-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .snippet {
+    background-color: var(--raw-bg) !important;
+    border: 1px solid var(--border-color) !important;
+    border-left: 3px solid var(--accent-blue) !important;
+    border-radius: 0 6px 6px 0;
+    padding: 8px 11px;
+    font-size: calc(0.86rem * var(--font-scale, 1));
+    color: var(--text-main) !important;
+    line-height: 1.55;
+  }
+  .snippet.snippet-cat {
+    border-left-color: var(--accent-green) !important;
+  }
+  .jump-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: calc(0.74rem * var(--font-scale, 1));
+    font-weight: 700;
+    color: var(--accent-blue) !important;
+    text-decoration: none;
+    margin-right: 7px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background-color: var(--accent-bg) !important;
+  }
+  .jump-link:hover { text-decoration: underline; }
+
+  /* YELLOW SEARCH HIGHLIGHTS + GREEN CATEGORY HIGHLIGHTS */
+  mark.mark-search {
+    background-color: var(--mark-bg) !important;
+    color: var(--mark-text) !important;
+    padding: 0 3px;
+    border-radius: 3px;
+    font-weight: 600;
+  }
+  mark.mark-cat {
+    background-color: var(--accent-green-soft) !important;
+    color: var(--accent-green) !important;
+    border-bottom: 1.5px solid var(--accent-green);
+    padding: 0 3px;
+    border-radius: 3px;
+    font-weight: 700;
+  }
+
+  .card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    padding-top: 2px;
+  }
+  .card-actions .ctrl-btn {
+    height: 29px;
+    padding: 0 10px;
+    font-size: calc(0.75rem * var(--font-scale, 1));
+  }
+
+  .full-text {
+    margin-top: 12px;
+    padding: 14px 16px;
+    background-color: var(--raw-bg) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 8px;
+    font-size: calc(0.86rem * var(--font-scale, 1));
+    line-height: 1.65;
+    max-height: 400px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: var(--text-main) !important;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 42px 20px;
+    background-color: var(--bg-panel) !important;
+    border: 1px dashed var(--silver-border) !important;
+    border-radius: 10px;
+    color: var(--text-muted) !important;
+  }
+  .load-more-wrap { text-align: center; margin-top: 8px; }
+  #loadMoreBtn { height: 36px; padding: 0 18px; }
+
+  /* FLOATING TOP BUTTON */
+  #scrollTopBtn {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    width: 42px;
+    height: 42px;
+    z-index: 999;
+    cursor: pointer;
+    border-radius: 50%;
+    border: 1px solid var(--border-active) !important;
+    background-color: var(--bg-card) !important;
+    color: var(--accent-blue) !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(10px) scale(0.92);
+    transition: all 0.22s ease;
+  }
+  #scrollTopBtn:hover { color: var(--accent-green) !important; }
+  #scrollTopBtn.visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+  }
+
+  .hidden { display: none !important; }
+
+  /* RESPONSIVE BREAKPOINT (<= 850px) */
+  @media screen and (max-width: 850px) {
+    .header-inner {
+      flex-wrap: wrap;
+      padding: 8px 10px;
+      gap: 8px;
+    }
+    .brand-block { flex: 1 1 auto; }
+    .search-box-wrap { order: 3; flex: 1 1 100%; max-width: 100%; }
+    .header-tools { order: 2; }
+    .kbd-hint { display: none; }
+    .workspace {
+      grid-template-columns: 1fr;
+      padding: 10px 10px 72px;
+      gap: 0;
+    }
+    .sidebar { display: none; }
+    .sidebar.mobile-open {
+      display: flex;
+      position: fixed;
+      inset: 58px 10px 14px 10px;
+      top: 58px;
+      max-height: none;
+      z-index: 500;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    }
+    .mobile-cat-bar { display: block; }
+    .ukw-block { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .ukw-strip { width: 100%; }
+    #scrollTopBtn { width: 34px; height: 34px; bottom: 14px; right: 14px; }
+  }
+</style>
+</head>
+<body class="theme-dark lang-mode-id">
+
+<div id="appWrapper" class="theme-dark lang-mode-id">
+  <header class="app-header" id="appHeader">
+    <div class="header-inner">
+      <div class="brand-block">
+        <div class="brand-title" id="brandTitle">Arsip Riset Kasus</div>
+        <div id="headerStats" class="brand-sub">Memuat arsip...</div>
+      </div>
+
+      <div class="search-box-wrap">
+        <span class="search-icon" id="searchIconSlot" aria-hidden="true"></span>
+        <input id="searchInput" type="text" enterkeyhint="search" placeholder="Cari transkrip &amp; judul (pakai &quot;frasa&quot; atau -kecuali)..." autocomplete="off" />
+        <span class="kbd-hint" id="kbdHint">/</span>
+        <button type="button" class="ctrl-btn hidden" id="clearSearchBtn" aria-label="Hapus pencarian" title="Hapus pencarian"></button>
+      </div>
+
+      <div class="header-tools">
+        <button type="button" class="ctrl-btn" id="exportCsvBtn" title="Ekspor video yang difilter ke CSV">CSV</button>
+        <div class="font-group">
+          <button type="button" class="ctrl-btn" id="fontDec" aria-label="Perkecil teks" title="Perkecil ukuran teks">A&minus;</button>
+          <button type="button" class="ctrl-btn" id="fontReset" aria-label="Reset ukuran teks" title="Kembalikan ukuran teks ke 100%">100%</button>
+          <button type="button" class="ctrl-btn" id="fontInc" aria-label="Perbesar teks" title="Perbesar ukuran teks">A+</button>
+        </div>
+        <button type="button" class="ctrl-btn" id="langToggle" aria-label="Ganti bahasa ke Inggris (EN)" title="Ganti bahasa ke Inggris (EN)"></button>
+        <button type="button" class="ctrl-btn icon-only" id="themeToggle" aria-label="Ganti ke tema terang Warm Paper" title="Ganti ke tema terang Warm Paper"></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="banner-shell">
+    <div id="errorBox" class="error-box hidden" role="alert"></div>
+    <div id="progressWrap" class="progress-wrap">
+      <div class="progress-label">
+        <span id="progressText">Memuat manifes...</span>
+        <span id="progressPct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="workspace">
+    <!-- MOBILE HORIZONTAL CATEGORY STRIP -->
+    <div class="mobile-cat-bar" id="mobileCatBar">
+      <div class="mobile-cat-head">
+        <span class="sidebar-label" id="mobileCatLabel">Kategori</span>
+        <button type="button" class="ctrl-btn" id="mobileDrawerBtn" style="height:26px;padding:0 8px;">Daftar Lengkap</button>
+      </div>
+      <div id="mobileCatStrip" class="mobile-pill-strip" aria-label="Kategori"></div>
+    </div>
+
+    <!-- ZONE 2: LEFT CATEGORY RAIL -->
+    <aside class="sidebar" id="sidebar" aria-label="Cakupan arsip dan kategori kasus">
+      <div class="sidebar-section">
+        <div class="sidebar-heading-row">
+          <span class="sidebar-label" id="scopeHeading">Cakupan</span>
+          <button type="button" class="ctrl-btn ghost hidden" id="closeMobileDrawerBtn" style="height:22px;padding:0 6px;">Tutup</button>
+        </div>
+        <div class="scope-list" id="scopeList">
+          <button type="button" class="scope-btn active" data-scope="all">
+            <span id="lblScopeAll">Semua</span>
+            <span class="scope-cnt" id="cntAll">0</span>
+          </button>
+          <button type="button" class="scope-btn" data-scope="matched">
+            <span id="lblScopeMatched">Cocok</span>
+            <span class="scope-cnt" id="cntMatched">0</span>
+          </button>
+          <button type="button" class="scope-btn" data-scope="unmatched">
+            <span id="lblScopeUnmatched">Lainnya</span>
+            <span class="scope-cnt" id="cntUnmatched">0</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sidebar-section" style="border-bottom:none; padding-bottom:4px;">
+        <div class="sidebar-heading-row" style="padding-bottom:0;">
+          <span class="sidebar-label" id="catHeading">Kategori (Maks 2/Video)</span>
+          <select id="catSortSelect" class="ctrl-select" aria-label="Urutkan kategori"></select>
+        </div>
+      </div>
+
+      <div id="catList" class="cat-list" role="listbox" aria-label="Daftar kategori kasus"></div>
+    </aside>
+
+    <!-- ZONE 3: RIGHT MAIN STREAM -->
+    <main class="main-pane" id="mainPane">
+      <section id="contextCard" class="context-card hidden" aria-live="polite">
+        <div class="context-head">
+          <div class="context-title-wrap">
+            <div class="context-kicker">
+              <span class="context-dot" aria-hidden="true"></span>
+              <span id="ctxKickerText">Kategori Aktif</span>
+            </div>
+            <div id="ctxCatName" class="context-name"></div>
+            <div id="ctxCatStats" class="context-stats"></div>
+          </div>
+          <div class="context-actions">
+            <button type="button" class="ctrl-btn active-toggle" id="toggleCatHighlightBtn">Sorotan: AKTIF</button>
+            <button type="button" class="ctrl-btn ghost" id="clearCatBtn">Hapus</button>
+          </div>
+        </div>
+
+        <div id="uniqueKwWrap" class="ukw-block hidden">
+          <span class="ukw-label" id="ukwLabel">Konteks Utama</span>
+          <div id="uniqueKwStrip" class="ukw-strip" aria-label="Kata kunci konteks kategori"></div>
+        </div>
+      </section>
+
+      <div class="filter-strip" id="filterStrip">
+        <div class="filter-left">
+          <span id="resultSummary" class="result-summary">Menyiapkan arsip...</span>
+          <div id="activePills" class="active-pills"></div>
+        </div>
+        <div class="filter-right">
+          <select id="yearSelect" class="ctrl-select" aria-label="Filter tahun"></select>
+          <select id="durSelect" class="ctrl-select" aria-label="Filter durasi"></select>
+          <select id="sortSelect" class="ctrl-select" aria-label="Urutkan video"></select>
+          <button type="button" class="ctrl-btn ghost hidden" id="resetAllBtn">Reset</button>
+        </div>
+      </div>
+
+      <div id="resultsList" class="results-list" aria-live="polite"></div>
+
+      <div class="load-more-wrap">
+        <button type="button" class="ctrl-btn hidden" id="loadMoreBtn">Muat Lebih Banyak</button>
+      </div>
+    </main>
+  </div>
+</div>
+
+<button type="button" id="scrollTopBtn" aria-label="Gulir ke atas" title="Gulir ke atas"></button>
+
+<script>
+(() => {
+  "use strict";
+
+  const PAGE_SIZE = 40;
+  const ANCHOR_RE = /\[(?:(\d+):)?(\d{2}):(\d{2})\]/g;
+  const FONT_STEPS = [0.85, 1, 1.1, 1.2, 1.35, 1.5];
+
+  /* Pure-ASCII inline SVG UI chrome (htmltemplate1 standard) */
+  const SVGS = {
+    search: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>',
+    sun: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>',
+    moon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>',
+    close: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>',
+    play: '<svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>',
+    up: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>',
+    download: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>',
+    enFlag: '<svg width="16" height="11" viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg" style="border:1px solid rgba(128,128,128,0.4);border-radius:2px;vertical-align:middle;"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#ffffff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="3"/><path d="M30,0 v30 M0,15 h60" stroke="#ffffff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg>',
+    idFlag: '<svg width="16" height="11" viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg" style="border:1px solid rgba(128,128,128,0.4);border-radius:2px;vertical-align:middle;"><rect width="60" height="15" fill="#e11d48"/><rect y="15" width="60" height="15" fill="#ffffff"/></svg>'
+  };
+
+  /* Bilingual Category Display Names (falls back to JSON name for custom categories) */
+  const CAT_LABELS = {
+    tppo_trafficking: {
+      id: "TPPO / Perdagangan Orang / Sindikat Scam",
+      en: "TPPO / Human Trafficking / Scam Compound"
+    },
+    vcs_sextortion: {
+      id: "VCS / Pemerasan Seksual / Ancaman Sebar",
+      en: "VCS / Sextortion / Leak Threat"
+    },
+    passport_withheld: {
+      id: "Paspor / Dokumen Ditahan",
+      en: "Passport / Document Withheld"
+    },
+    pinjol_finance: {
+      id: "Pinjol / Pinjaman Finance / Rentenir",
+      en: "Pinjol / Finance Loan / Loan Shark"
+    },
+    peer_debt: {
+      id: "Utang Antar Teman / Pinjam Uang",
+      en: "Peer Debt / Personal Loan"
+    },
+    overstay_immigration: {
+      id: "Overstay (OS) / Ilegal / Imigrasi / Serah Diri",
+      en: "Overstay (OS) / Illegal / Immigration"
+    },
+    medical_death: {
+      id: "Darurat Medis / Rumah Sakit / Meninggal",
+      en: "Medical Emergency / Hospital / Death"
+    },
+    missing_person: {
+      id: "Orang Hilang / Putus Kontak / Cari Keluarga",
+      en: "Missing Person / Lost Contact / Family Search"
+    },
+    agency_fee: {
+      id: "Biaya Agen / Potongan PT / Overcharging",
+      en: "Agency Fee / PT Deductions / Overcharging"
+    },
+    salary_dispute: {
+      id: "Gaji Tidak Dibayar / Kurang / Uang Makan / Libur",
+      en: "Salary Unpaid / Underpaid / Food & Leave"
+    },
+    contract_termination: {
+      id: "Putus Kontrak / Break / Dipecat / Pindah PT",
+      en: "Termination / Break Contract / Agency Transfer"
+    },
+    employer_abuse: {
+      id: "Konflik Majikan / Kekerasan / Kerja Berlebih",
+      en: "Employer Conflict / Abuse / Overwork"
+    },
+    defamation_legal: {
+      id: "Pencemaran Nama Baik / Fitnah / Drama Kreator",
+      en: "Defamation / Creator Drama / Police Threat"
+    },
+    scam_sindikat: {
+      id: "Sindikat / Penipuan / Love Scam / Bea Cukai / Calo",
+      en: "Syndicate / Scam / Love Scam / Customs / Broker"
+    },
+    family_spouse: {
+      id: "Keluarga / Pasangan / Nikah Beda Negara / Kiriman",
+      en: "Family / Spouse / Cross-Culture Marriage / Remittance"
+    }
+  };
+
+  /* Bilingual UI Dictionary (Indonesian Default) */
+  const I18N = {
+    id: {
+      docTitle: "Arsip Riset Kasus Transkrip",
+      brandTitle: "Arsip Riset Kasus",
+      loadingArchive: "Memuat arsip...",
+      loadingManifest: "Memuat manifes...",
+      loadFailed: "Gagal memuat arsip",
+      searchPlaceholder: 'Cari transkrip & judul (pakai "frasa" atau -kecuali)...',
+      clearSearch: "Hapus pencarian",
+      exportCsvTitle: "Ekspor video yang difilter ke CSV",
+      fontDecTitle: "Perkecil ukuran teks",
+      fontResTitle: "Kembalikan ukuran teks ke 100%",
+      fontIncTitle: "Perbesar ukuran teks",
+      langSwitchTitle: "Ganti bahasa antarmuka ke Inggris (EN)",
+      themeLightTitle: "Ganti ke tema terang Warm Paper",
+      themeDarkTitle: "Ganti ke tema gelap Cool-Slate",
+      scrollTopTitle: "Gulir kembali ke atas",
+      scopeHeading: "Cakupan",
+      scopeAll: "Semua",
+      scopeMatched: "Cocok",
+      scopeUnmatched: "Lainnya",
+      catHeading: "Kategori (Maks 2/Video)",
+      mobileCatLabel: "Kategori",
+      fullList: "Daftar Lengkap",
+      close: "Tutup",
+      noCategories: "Belum ada kategori. Jalankan step2_pack_json.py terlebih dahulu.",
+      catSortCases: "Urut: Kasus",
+      catSortViews: "Urut: Tayangan",
+      catSortName: "Urut: A-Z",
+      ctxKicker: "Kategori Aktif",
+      highlightOn: "Sorotan: AKTIF",
+      highlightOff: "Sorotan: MATI",
+      highlightTitle: "Aktifkan atau matikan sorotan hijau untuk kata kunci kategori ini",
+      clear: "Hapus",
+      clearCatTitle: "Hapus filter kategori",
+      ukwLabel: "Konteks Utama",
+      ukwTitle: "Kata kunci konteks paling khas pada kategori ini (Weighted Log-Odds). Klik untuk menyaring.",
+      ukwChipTip: "Muncul di {count} video ({pct}% dari kategori ini, z={score}). Klik untuk menyaring.",
+      allYears: "Semua Tahun",
+      durAny: "Semua Durasi",
+      dur1m: "1m+",
+      dur3m: "3m+",
+      dur5m: "5m+",
+      dur10m: "10m+ (Multi-kasus)",
+      sortRel: "Urut: Relevansi",
+      sortNewest: "Urut: Terbaru",
+      sortOldest: "Urut: Terlama",
+      sortViews: "Urut: Terbanyak Ditonton",
+      sortDur: "Urut: Terpanjang",
+      reset: "Reset",
+      preparing: "Menyiapkan arsip...",
+      videosWord: "video",
+      matchedWord: "cocok",
+      casesWord: "kasus",
+      shareWord: "porsi",
+      avgViewsWord: "rata-rata",
+      viewsWord: "tayangan",
+      mentionsWord: "kemunculan",
+      scoreWord: "skor",
+      pillMatched: "Hanya Cocok",
+      pillUnmatched: "Hanya Lainnya",
+      pillContext: "Konteks",
+      pillYear: "Tahun",
+      emptyState: 'Tidak ada video yang cocok dengan filter aktif. Klik label filter untuk menghapusnya atau klik <strong>Reset</strong>.',
+      showTranscript: "Tampilkan Transkrip",
+      hideTranscript: "Sembunyikan Transkrip",
+      copyLink: "Salin Tautan",
+      copiedLink: "Tautan Disalin",
+      copyTranscript: "Salin Transkrip",
+      copiedTranscript: "Transkrip Disalin",
+      copyFailed: "Gagal Salin",
+      loadMore: "Muat Lebih Banyak",
+      filterByPrefix: "Saring berdasarkan ",
+      loadingChunks: "Memuat {n} bagian data...",
+      loadedChunk: "Memuat bagian {done} dari {total}",
+      errTitle: "Gagal memuat data arsip.",
+      errHint: "Pastikan <code>step2_pack_json.py</code> sudah membuat <code>manifest.json</code> dan buka lewat <code>python -m http.server 8000</code> di dalam folder <code>site</code>.",
+      csvHeaders: ["No", "Tanggal", "Durasi", "Detik", "Tayangan", "Kategori", "Judul", "URL"]
+    },
+    en: {
+      docTitle: "Channel Case Research Archive",
+      brandTitle: "Case Research Archive",
+      loadingArchive: "Loading archive...",
+      loadingManifest: "Loading manifest...",
+      loadFailed: "Archive load failed",
+      searchPlaceholder: 'Search transcripts & titles (use "quotes" or -exclude)...',
+      clearSearch: "Clear search",
+      exportCsvTitle: "Export filtered videos to CSV",
+      fontDecTitle: "Decrease text size",
+      fontResTitle: "Reset text size to 100%",
+      fontIncTitle: "Increase text size",
+      langSwitchTitle: "Switch interface language to Indonesian (ID)",
+      themeLightTitle: "Switch to Warm Paper Light theme",
+      themeDarkTitle: "Switch to Cool-Slate Dark theme",
+      scrollTopTitle: "Scroll back to top",
+      scopeHeading: "Scope",
+      scopeAll: "All",
+      scopeMatched: "Matched",
+      scopeUnmatched: "Other",
+      catHeading: "Categories (Max 2/Video)",
+      mobileCatLabel: "Categories",
+      fullList: "Full List",
+      close: "Close",
+      noCategories: "No categories found yet. Run step2_pack_json.py first.",
+      catSortCases: "Sort: Cases",
+      catSortViews: "Sort: Views",
+      catSortName: "Sort: A-Z",
+      ctxKicker: "Selected Category",
+      highlightOn: "Highlight: ON",
+      highlightOff: "Highlight: OFF",
+      highlightTitle: "Toggle green keyword highlights for this category",
+      clear: "Clear",
+      clearCatTitle: "Clear category filter",
+      ukwLabel: "Key Context",
+      ukwTitle: "Statistically distinctive context terms for this category (Weighted Log-Odds). Click any chip to drill down.",
+      ukwChipTip: "Appears in {count} videos ({pct}% of this category, z={score}). Click to filter.",
+      allYears: "All Years",
+      durAny: "Any Length",
+      dur1m: "1m+",
+      dur3m: "3m+",
+      dur5m: "5m+",
+      dur10m: "10m+ (Multi-case)",
+      sortRel: "Sort: Relevance",
+      sortNewest: "Sort: Newest",
+      sortOldest: "Sort: Oldest",
+      sortViews: "Sort: Most Views",
+      sortDur: "Sort: Longest",
+      reset: "Reset",
+      preparing: "Preparing archive...",
+      videosWord: "videos",
+      matchedWord: "matched",
+      casesWord: "cases",
+      shareWord: "share",
+      avgViewsWord: "avg",
+      viewsWord: "views",
+      mentionsWord: "mentions",
+      scoreWord: "score",
+      pillMatched: "Matched Only",
+      pillUnmatched: "Unmatched Only",
+      pillContext: "Context",
+      pillYear: "Year",
+      emptyState: 'No videos match the active filters. Click a filter pill to remove it or click <strong>Reset</strong>.',
+      showTranscript: "Show Transcript",
+      hideTranscript: "Hide Transcript",
+      copyLink: "Copy Link",
+      copiedLink: "Copied Link",
+      copyTranscript: "Copy Transcript",
+      copiedTranscript: "Copied Transcript",
+      copyFailed: "Copy Failed",
+      loadMore: "Load More Videos",
+      filterByPrefix: "Filter by ",
+      loadingChunks: "Loading {n} data chunk(s)...",
+      loadedChunk: "Loaded chunk {done} of {total}",
+      errTitle: "Unable to load archive data.",
+      errHint: "Confirm <code>step2_pack_json.py</code> generated <code>manifest.json</code> and open via <code>python -m http.server 8000</code> inside the <code>site</code> folder.",
+      csvHeaders: ["Num", "Date", "Duration", "DurationSec", "Views", "Categories", "Title", "URL"]
+    }
+  };
+
+  /* [PATCH: INDONESIAN DEFAULT + CLEAN DARK-DEFAULT BOOT + BFCACHE SYNC] */
+  const state = {
+    lang: "id",
+    theme: "dark",
+    fontStep: 1,
+    loaded: false,
+    allVideos: [],
+    rankedData: null,
+    caseById: new Map(),
+    videoCaseMap: new Map(),
+    selectedCaseId: null,
+    selectedChip: null,
+    highlightCategoryTerms: true,
+    scopeMode: "all",
+    selectedYear: "all",
+    minDurSec: 0,
+    catSortKey: "total_cases",
+    videoSortKey: "relevance",
+    filteredResults: [],
+    renderedCount: 0,
+    openVideoIds: new Set(),
+    debounceTimer: null
+  };
+
+  const els = {
+    wrapper: document.getElementById("appWrapper"),
+    brandTitle: document.getElementById("brandTitle"),
+    headerStats: document.getElementById("headerStats"),
+    searchIconSlot: document.getElementById("searchIconSlot"),
+    search: document.getElementById("searchInput"),
+    kbdHint: document.getElementById("kbdHint"),
+    clearSearchBtn: document.getElementById("clearSearchBtn"),
+    exportCsvBtn: document.getElementById("exportCsvBtn"),
+    fontDec: document.getElementById("fontDec"),
+    fontReset: document.getElementById("fontReset"),
+    fontInc: document.getElementById("fontInc"),
+    langToggle: document.getElementById("langToggle"),
+    themeToggle: document.getElementById("themeToggle"),
+    errorBox: document.getElementById("errorBox"),
+    progressWrap: document.getElementById("progressWrap"),
+    progressText: document.getElementById("progressText"),
+    progressPct: document.getElementById("progressPct"),
+    progressFill: document.getElementById("progressFill"),
+    sidebar: document.getElementById("sidebar"),
+    mobileCatLabel: document.getElementById("mobileCatLabel"),
+    mobileCatStrip: document.getElementById("mobileCatStrip"),
+    mobileDrawerBtn: document.getElementById("mobileDrawerBtn"),
+    scopeHeading: document.getElementById("scopeHeading"),
+    closeMobileDrawerBtn: document.getElementById("closeMobileDrawerBtn"),
+    scopeList: document.getElementById("scopeList"),
+    lblScopeAll: document.getElementById("lblScopeAll"),
+    lblScopeMatched: document.getElementById("lblScopeMatched"),
+    lblScopeUnmatched: document.getElementById("lblScopeUnmatched"),
+    cntAll: document.getElementById("cntAll"),
+    cntMatched: document.getElementById("cntMatched"),
+    cntUnmatched: document.getElementById("cntUnmatched"),
+    catHeading: document.getElementById("catHeading"),
+    catSortSelect: document.getElementById("catSortSelect"),
+    catList: document.getElementById("catList"),
+    contextCard: document.getElementById("contextCard"),
+    ctxKickerText: document.getElementById("ctxKickerText"),
+    ctxCatName: document.getElementById("ctxCatName"),
+    ctxCatStats: document.getElementById("ctxCatStats"),
+    toggleCatHighlightBtn: document.getElementById("toggleCatHighlightBtn"),
+    clearCatBtn: document.getElementById("clearCatBtn"),
+    ukwLabel: document.getElementById("ukwLabel"),
+    uniqueKwWrap: document.getElementById("uniqueKwWrap"),
+    uniqueKwStrip: document.getElementById("uniqueKwStrip"),
+    resultSummary: document.getElementById("resultSummary"),
+    activePills: document.getElementById("activePills"),
+    yearSelect: document.getElementById("yearSelect"),
+    durSelect: document.getElementById("durSelect"),
+    sortSelect: document.getElementById("sortSelect"),
+    resetAllBtn: document.getElementById("resetAllBtn"),
+    resultsList: document.getElementById("resultsList"),
+    loadMoreBtn: document.getElementById("loadMoreBtn"),
+    scrollTopBtn: document.getElementById("scrollTopBtn")
+  };
+
+  const mobileMQ = window.matchMedia ? window.matchMedia("(max-width: 850px)") : null;
+
+  function t(key) {
+    return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
+  }
+
+  function fmtNum(n) {
+    return Number(n || 0).toLocaleString(state.lang === "id" ? "id-ID" : "en-US");
+  }
+
+  function getCatName(catObj) {
+    if (!catObj) return "";
+    const entry = CAT_LABELS[catObj.id];
+    if (entry && entry[state.lang]) return entry[state.lang];
+    return catObj.name || catObj.id;
+  }
+
+  function syncThemeAndLangClasses() {
+    const addTheme = "theme-" + state.theme;
+    const remTheme = state.theme === "dark" ? "theme-light" : "theme-dark";
+    const addLang = "lang-mode-" + state.lang;
+    const remLang = state.lang === "id" ? "lang-mode-en" : "lang-mode-id";
+    const isMobile = mobileMQ ? mobileMQ.matches : window.innerWidth <= 850;
+    const bgHex = state.theme === "light" ? "#dcd8d0" : "#11151c";
+
+    document.documentElement.lang = state.lang;
+
+    [document.documentElement, document.body, els.wrapper].forEach(el => {
+      if (!el) return;
+      el.classList.remove(remTheme, remLang);
+      el.classList.add(addTheme, addLang);
+    });
+
+    if (isMobile) {
+      document.documentElement.style.setProperty("background-color", bgHex, "important");
+      if (document.body) document.body.style.setProperty("background-color", bgHex, "important");
+    } else {
+      document.documentElement.style.removeProperty("background-color");
+      if (document.body) document.body.style.removeProperty("background-color");
+    }
+
+    els.themeToggle.innerHTML = state.theme === "dark" ? SVGS.sun : SVGS.moon;
+    const themeTip = state.theme === "dark" ? t("themeLightTitle") : t("themeDarkTitle");
+    els.themeToggle.title = themeTip;
+    els.themeToggle.setAttribute("aria-label", themeTip);
+
+    els.langToggle.innerHTML = state.lang === "id"
+      ? SVGS.idFlag + "<span>ID</span>"
+      : SVGS.enFlag + "<span>EN</span>";
+    els.langToggle.title = t("langSwitchTitle");
+    els.langToggle.setAttribute("aria-label", t("langSwitchTitle"));
+  }
+
+  function applyFontScale() {
+    const scale = FONT_STEPS[state.fontStep];
+    els.wrapper.style.setProperty("--font-scale", String(scale));
+    els.fontReset.textContent = Math.round(scale * 100) + "%";
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function escapeRegex(str) {
+    return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  function formatDate(ymd) {
+    if (!ymd || ymd.length !== 8) return ymd || "NA";
+    return ymd.slice(0, 4) + "-" + ymd.slice(4, 6) + "-" + ymd.slice(6, 8);
+  }
+
+  function shortCaseLabel(name) {
+    const first = String(name || "").split(" / ")[0].trim();
+    return first.length > 24 ? first.slice(0, 23) + "..." : first;
+  }
+
+  function populateStaticSelects() {
+    els.catSortSelect.innerHTML =
+      '<option value="total_cases">' + escapeHtml(t("catSortCases")) + "</option>" +
+      '<option value="avg_views">' + escapeHtml(t("catSortViews")) + "</option>" +
+      '<option value="name">' + escapeHtml(t("catSortName")) + "</option>";
+    els.catSortSelect.value = state.catSortKey;
+
+    els.durSelect.innerHTML =
+      '<option value="0">' + escapeHtml(t("durAny")) + "</option>" +
+      '<option value="60">' + escapeHtml(t("dur1m")) + "</option>" +
+      '<option value="180">' + escapeHtml(t("dur3m")) + "</option>" +
+      '<option value="300">' + escapeHtml(t("dur5m")) + "</option>" +
+      '<option value="600">' + escapeHtml(t("dur10m")) + "</option>";
+    els.durSelect.value = String(state.minDurSec);
+
+    els.sortSelect.innerHTML =
+      '<option value="relevance">' + escapeHtml(t("sortRel")) + "</option>" +
+      '<option value="newest">' + escapeHtml(t("sortNewest")) + "</option>" +
+      '<option value="oldest">' + escapeHtml(t("sortOldest")) + "</option>" +
+      '<option value="views">' + escapeHtml(t("sortViews")) + "</option>" +
+      '<option value="duration">' + escapeHtml(t("sortDur")) + "</option>";
+    els.sortSelect.value = state.videoSortKey;
+  }
+
+  function populateYearDropdown() {
+    const years = Array.from(new Set(state.allVideos.map(v => v._year).filter(Boolean))).sort().reverse();
+    const label = years.length ? t("allYears") + " (" + years.length + ")" : t("allYears");
+    els.yearSelect.innerHTML =
+      '<option value="all">' + escapeHtml(label) + "</option>" +
+      years.map(y => '<option value="' + y + '">' + y + "</option>").join("");
+    els.yearSelect.value = state.selectedYear;
+  }
+
+  function updateHeaderStatsText() {
+    if (!state.loaded) return;
+    const totalVids = state.allVideos.length;
+    const matched = (state.rankedData && state.rankedData.matched_videos) || 0;
+    const unmatched = (state.rankedData && state.rankedData.unmatched_videos) || Math.max(0, totalVids - matched);
+    const covPct = totalVids ? ((matched / totalVids) * 100).toFixed(1) : "0.0";
+    const totalCases = (state.rankedData && state.rankedData.total_cases) || 0;
+
+    els.cntAll.textContent = fmtNum(totalVids);
+    els.cntMatched.textContent = fmtNum(matched);
+    els.cntUnmatched.textContent = fmtNum(unmatched);
+    els.headerStats.textContent =
+      fmtNum(totalVids) + " " + t("videosWord") + "  |  " +
+      covPct + "% " + t("matchedWord") + "  |  " +
+      fmtNum(totalCases) + " " + t("casesWord");
+  }
+
+  function updateStaticLabels() {
+    document.title = t("docTitle");
+    els.brandTitle.textContent = t("brandTitle");
+    els.search.placeholder = t("searchPlaceholder");
+    els.clearSearchBtn.title = t("clearSearch");
+    els.clearSearchBtn.setAttribute("aria-label", t("clearSearch"));
+    els.exportCsvBtn.title = t("exportCsvTitle");
+    els.fontDec.title = t("fontDecTitle");
+    els.fontDec.setAttribute("aria-label", t("fontDecTitle"));
+    els.fontReset.title = t("fontResTitle");
+    els.fontReset.setAttribute("aria-label", t("fontResTitle"));
+    els.fontInc.title = t("fontIncTitle");
+    els.fontInc.setAttribute("aria-label", t("fontIncTitle"));
+    els.scrollTopBtn.title = t("scrollTopTitle");
+    els.scrollTopBtn.setAttribute("aria-label", t("scrollTopTitle"));
+
+    els.mobileCatLabel.textContent = t("mobileCatLabel");
+    els.mobileDrawerBtn.textContent = t("fullList");
+    els.scopeHeading.textContent = t("scopeHeading");
+    els.closeMobileDrawerBtn.textContent = t("close");
+    els.lblScopeAll.textContent = t("scopeAll");
+    els.lblScopeMatched.textContent = t("scopeMatched");
+    els.lblScopeUnmatched.textContent = t("scopeUnmatched");
+    els.catHeading.textContent = t("catHeading");
+
+    els.ctxKickerText.textContent = t("ctxKicker");
+    els.toggleCatHighlightBtn.textContent = state.highlightCategoryTerms ? t("highlightOn") : t("highlightOff");
+    els.toggleCatHighlightBtn.title = t("highlightTitle");
+    els.clearCatBtn.textContent = t("clear");
+    els.clearCatBtn.title = t("clearCatTitle");
+    els.ukwLabel.textContent = t("ukwLabel");
+    els.ukwLabel.title = t("ukwTitle");
+    els.resetAllBtn.textContent = t("reset");
+    els.loadMoreBtn.textContent = t("loadMore");
+
+    populateStaticSelects();
+    populateYearDropdown();
+    syncThemeAndLangClasses();
+    updateHeaderStatsText();
+  }
+
+  function getActiveCategoryTerms() {
+    if (!state.selectedCaseId || !state.highlightCategoryTerms) return [];
+    const c = state.caseById.get(state.selectedCaseId);
+    return (c && Array.isArray(c.highlight_terms)) ? c.highlight_terms : [];
+  }
+
+  function buildCombinedHighlightRegex(searchTerms, catTerms) {
+    const parts = [];
+    if (searchTerms.length) {
+      const sortedS = [...searchTerms].sort((a, b) => b.length - a.length).map(escapeRegex);
+      parts.push("(" + sortedS.join("|") + ")");
+    } else {
+      parts.push("(?!)");
+    }
+
+    if (catTerms.length) {
+      const sortedC = [...catTerms].sort((a, b) => b.length - a.length).map(term => {
+        const esc = escapeRegex(term);
+        return term.includes(" ") ? "\\b" + esc + "\\b" : "\\b" + esc + "(?:nya|ku|mu)?\\b";
+      });
+      parts.push("(" + sortedC.join("|") + ")");
+    } else {
+      parts.push("(?!)");
+    }
+
+    return new RegExp(parts.join("|"), "gi");
+  }
+
+  function highlightPlainText(rawText, searchTerms, catTerms) {
+    if (!searchTerms.length && !catTerms.length) return escapeHtml(rawText);
+    const re = buildCombinedHighlightRegex(searchTerms, catTerms);
+    let out = "";
+    let last = 0;
+    let m;
+    while ((m = re.exec(rawText)) !== null) {
+      if (m[0].length === 0) {
+        re.lastIndex++;
+        continue;
+      }
+      if (m.index > last) out += escapeHtml(rawText.slice(last, m.index));
+      const cls = m[1] !== undefined ? "mark-search" : "mark-cat";
+      out += '<mark class="' + cls + '">' + escapeHtml(m[0]) + "</mark>";
+      last = m.index + m[0].length;
+    }
+    if (last < rawText.length) out += escapeHtml(rawText.slice(last));
+    return out;
+  }
+
+  function parseQuery(raw) {
+    const includes = [];
+    const excludes = [];
+    const re = /(-?)"([^"]+)"|(\S+)/g;
+    let m;
+    while ((m = re.exec(raw.trim())) !== null) {
+      if (m[2] !== undefined) {
+        const val = m[2].toLowerCase().trim();
+        if (!val) continue;
+        if (m[1] === "-") excludes.push(val);
+        else includes.push(val);
+      } else if (m[3]) {
+        const tok = m[3].toLowerCase().trim();
+        if (tok.startsWith("-") && tok.length > 1) excludes.push(tok.slice(1));
+        else if (tok !== "-") includes.push(tok);
+      }
+    }
+    return { includes, excludes };
+  }
+
+  function findNearestTimestampSec(text, matchIdx) {
+    const parseSec = m =>
+      (m[1] ? parseInt(m[1], 10) : 0) * 3600 +
+      parseInt(m[2], 10) * 60 +
+      parseInt(m[3], 10);
+
+    let prev = null;
+    let next = null;
+    ANCHOR_RE.lastIndex = 0;
+    let m;
+    while ((m = ANCHOR_RE.exec(text)) !== null) {
+      if (m.index <= matchIdx) {
+        prev = { sec: parseSec(m), idx: m.index + m[0].length };
+      } else {
+        next = { sec: parseSec(m), idx: m.index };
+        break;
+      }
+    }
+
+    if (!prev) return { sec: 0, label: "00:00" };
+
+    let estSec = prev.sec;
+    if (next && next.idx > prev.idx && next.sec > prev.sec) {
+      const ratio = Math.max(0, Math.min(1, (matchIdx - prev.idx) / (next.idx - prev.idx)));
+      estSec = Math.round(prev.sec + ratio * (next.sec - prev.sec));
+    } else if (text.length > prev.idx) {
+      const tailSec = Math.min(60, Math.round((text.length - prev.idx) / 14));
+      const ratio = Math.max(0, Math.min(1, (matchIdx - prev.idx) / (text.length - prev.idx)));
+      estSec = Math.round(prev.sec + ratio * tailSec);
+    }
+
+    const finalSec = Math.max(prev.sec, estSec - 2);
+    const h = Math.floor(finalSec / 3600);
+    const min = Math.floor((finalSec % 3600) / 60);
+    const sec = finalSec % 60;
+    const pad = n => String(n).padStart(2, "0");
+    return {
+      sec: finalSec,
+      label: h ? h + ":" + pad(min) + ":" + pad(sec) : pad(min) + ":" + pad(sec)
+    };
+  }
+
+  function buildSnippets(video, searchTerms, catTerms) {
+    const snippets = [];
+    const usedRanges = [];
+    const cleanSlice = str =>
+      str
+        .replace(ANCHOR_RE, " ")
+        .replace(/^[^\s\[]*\]/, "")
+        .replace(/\[[^\]]*$/, "")
+        .replace(/\s+/g, " ")
+        .trim();
+
+    if (searchTerms.length) {
+      const low = video._textLow;
+      for (const term of searchTerms) {
+        let start = 0;
+        while (snippets.length < 3) {
+          const idx = low.indexOf(term, start);
+          if (idx === -1) break;
+          start = idx + term.length;
+          if (usedRanges.some(r => Math.abs(r - idx) < 160)) continue;
+          usedRanges.push(idx);
+
+          const sStart = Math.max(0, idx - 90);
+          const sEnd = Math.min(video.text.length, idx + term.length + 135);
+          const rawSlice = cleanSlice(video.text.slice(sStart, sEnd));
+          const ts = findNearestTimestampSec(video.text, idx);
+          const ytLink = "https://www.youtube.com/watch?v=" + encodeURIComponent(video.id) + "&t=" + ts.sec + "s";
+
+          const highlighted = highlightPlainText(rawSlice, searchTerms, catTerms);
+          snippets.push(
+            '<div class="snippet"><a class="jump-link" href="' + ytLink + '" target="_blank" rel="noopener">' + SVGS.play + " " + ts.label + "</a>..." + highlighted + "...</div>"
+          );
+        }
+      }
+      return snippets;
+    }
+
+    if (catTerms.length) {
+      const catRe = buildCombinedHighlightRegex([], catTerms);
+      let m;
+      while (snippets.length < 2 && (m = catRe.exec(video.text)) !== null) {
+        if (m[0].length === 0) {
+          catRe.lastIndex++;
+          continue;
+        }
+        const idx = m.index;
+        if (usedRanges.some(r => Math.abs(r - idx) < 180)) continue;
+        usedRanges.push(idx);
+
+        const sStart = Math.max(0, idx - 85);
+        const sEnd = Math.min(video.text.length, idx + m[0].length + 135);
+        const rawSlice = cleanSlice(video.text.slice(sStart, sEnd));
+        const ts = findNearestTimestampSec(video.text, idx);
+        const ytLink = "https://www.youtube.com/watch?v=" + encodeURIComponent(video.id) + "&t=" + ts.sec + "s";
+
+        const highlighted = highlightPlainText(rawSlice, [], catTerms);
+        snippets.push(
+          '<div class="snippet snippet-cat"><a class="jump-link" href="' + ytLink + '" target="_blank" rel="noopener">' + SVGS.play + " " + ts.label + "</a>..." + highlighted + "...</div>"
+        );
+      }
+    }
+
+    return snippets;
+  }
+
+  function linkifyFullTranscript(video, searchTerms, catTerms) {
+    const highlighted = highlightPlainText(video.text, searchTerms, catTerms);
+    return highlighted.replace(/\[(?:(\d+):)?(\d{2}):(\d{2})\]/g, (full, hStr, mStr, sStr) => {
+      const sec = (hStr ? parseInt(hStr, 10) : 0) * 3600 + parseInt(mStr, 10) * 60 + parseInt(sStr, 10);
+      const href = "https://www.youtube.com/watch?v=" + encodeURIComponent(video.id) + "&t=" + sec + "s";
+      return '\n<a class="jump-link" href="' + href + '" target="_blank" rel="noopener">' + full + "</a> ";
+    });
+  }
+
+  function getSortedCategories() {
+    if (!state.rankedData || !Array.isArray(state.rankedData.cases)) return [];
+    const totalAll = state.rankedData.cases.reduce((sum, c) => sum + (c.total_cases || 0), 0) || 1;
+    const list = state.rankedData.cases.map(c => ({
+      ...c,
+      displayName: getCatName(c),
+      total_cases: c.total_cases || 0,
+      avg_views: c.avg_views || 0,
+      share: ((c.total_cases || 0) / totalAll) * 100
+    }));
+
+    if (state.catSortKey === "name") {
+      list.sort((a, b) => a.displayName.localeCompare(b.displayName));
+    } else if (state.catSortKey === "avg_views") {
+      list.sort((a, b) => (b.avg_views - a.avg_views) || (b.total_cases - a.total_cases));
+    } else {
+      list.sort((a, b) => b.total_cases - a.total_cases);
+    }
+    return list;
+  }
+
+  function renderCategoryLists(scrollMobilePill) {
+    const cats = getSortedCategories();
+    if (!cats.length) {
+      els.catList.innerHTML = '<div style="padding:12px;color:var(--text-muted);font-size:0.8rem;">' + escapeHtml(t("noCategories")) + "</div>";
+      els.mobileCatStrip.innerHTML = "";
+      return;
+    }
+
+    const maxCases = Math.max(...cats.map(c => c.total_cases), 1);
+
+    els.catList.innerHTML = cats.map((c, idx) => {
+      const active = state.selectedCaseId === c.id;
+      const barPct = Math.max(3, Math.round((c.total_cases / maxCases) * 100));
+      const rankStr = String(idx + 1).padStart(2, "0");
+      return (
+        '<button type="button" class="cat-item' + (active ? " active" : "") + '" data-cid="' + escapeHtml(c.id) + '" role="option" aria-selected="' + (active ? "true" : "false") + '">' +
+          '<div class="cat-item-top">' +
+            '<span class="cat-item-name"><span class="cat-item-rank">#' + rankStr + "</span>" + escapeHtml(c.displayName) + "</span>" +
+            '<span class="cat-item-count">' + fmtNum(c.total_cases) + "</span>" +
+          "</div>" +
+          '<div class="cat-bar-track"><div class="cat-bar-fill" style="width:' + barPct + '%"></div></div>' +
+          '<div class="cat-item-meta">' +
+            "<span>" + c.share.toFixed(1) + "% " + escapeHtml(t("shareWord")) + "</span>" +
+            "<span>" + escapeHtml(t("avgViewsWord")) + " " + fmtNum(c.avg_views) + "</span>" +
+          "</div>" +
+        "</button>"
+      );
+    }).join("");
+
+    els.catList.querySelectorAll(".cat-item").forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectCategory(btn.getAttribute("data-cid"), true);
+        setMobileDrawer(false);
+      });
+    });
+
+    const totalCases = (state.rankedData && state.rankedData.total_cases) || 0;
+    const allPill =
+      '<button type="button" class="m-cat-pill' + (!state.selectedCaseId ? " active" : "") + '" data-cid="">' +
+        "<span>" + escapeHtml(t("scopeAll")) + '</span><span class="cnt">' + fmtNum(totalCases) + "</span>" +
+      "</button>";
+
+    const catPills = cats.map(c => {
+      const active = state.selectedCaseId === c.id;
+      return (
+        '<button type="button" class="m-cat-pill' + (active ? " active" : "") + '" data-cid="' + escapeHtml(c.id) + '" title="' + escapeHtml(c.displayName) + '">' +
+          "<span>" + escapeHtml(shortCaseLabel(c.displayName)) + '</span><span class="cnt">' + fmtNum(c.total_cases) + "</span>" +
+        "</button>"
+      );
+    }).join("");
+
+    els.mobileCatStrip.innerHTML = allPill + catPills;
+    els.mobileCatStrip.querySelectorAll(".m-cat-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const cid = btn.getAttribute("data-cid");
+        if (!cid) {
+          if (state.selectedCaseId) {
+            state.selectedCaseId = null;
+            state.selectedChip = null;
+            syncCategoryUi(false);
+            runFilter();
+          }
+        } else {
+          selectCategory(cid, true);
+        }
+      });
+    });
+
+    if (scrollMobilePill) {
+      const activePill = els.mobileCatStrip.querySelector(".m-cat-pill.active");
+      if (activePill) activePill.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+    }
+  }
+
+  function updateScopeButtons() {
+    els.scopeList.querySelectorAll(".scope-btn").forEach(btn => {
+      const active = !state.selectedCaseId && btn.getAttribute("data-scope") === state.scopeMode;
+      btn.classList.toggle("active", active);
+    });
+  }
+
+  function renderUniqueKeywords(caseObj) {
+    const ukws = (caseObj && Array.isArray(caseObj.unique_keywords)) ? caseObj.unique_keywords : [];
+    if (!ukws.length) {
+      els.uniqueKwWrap.classList.add("hidden");
+      els.uniqueKwStrip.innerHTML = "";
+      return;
+    }
+
+    els.uniqueKwStrip.innerHTML = ukws.map(k => {
+      const tip = t("ukwChipTip")
+        .replace("{count}", fmtNum(k.count))
+        .replace("{pct}", String(k.pct))
+        .replace("{score}", String(k.score));
+      return (
+        '<button type="button" class="ukw-chip" data-term="' + escapeHtml(k.term) + '" title="' + escapeHtml(tip) + '" aria-pressed="false">' +
+          "<span>" + escapeHtml(k.term) + "</span>" +
+          '<span class="ukw-chip-cnt">' + fmtNum(k.count) + "</span>" +
+        "</button>"
+      );
+    }).join("");
+
+    els.uniqueKwStrip.querySelectorAll(".ukw-chip").forEach((btn, idx) => {
+      btn.addEventListener("click", () => toggleUniqueKeywordChip(ukws[idx]));
+    });
+
+    els.uniqueKwWrap.classList.remove("hidden");
+    updateActiveChipStates();
+  }
+
+  function toggleUniqueKeywordChip(chipObj) {
+    if (!chipObj) return;
+    if (state.selectedChip && state.selectedChip.term === chipObj.term) {
+      state.selectedChip = null;
+    } else {
+      const variants = (Array.isArray(chipObj.variants) && chipObj.variants.length)
+        ? chipObj.variants.map(v => String(v).toLowerCase())
+        : [String(chipObj.term || "").toLowerCase()];
+      state.selectedChip = { term: chipObj.term, variants };
+    }
+    runFilter();
+  }
+
+  function updateActiveChipStates() {
+    const activeTerm = state.selectedChip ? state.selectedChip.term.toLowerCase() : "";
+    els.uniqueKwStrip.querySelectorAll(".ukw-chip").forEach(btn => {
+      const term = (btn.getAttribute("data-term") || "").toLowerCase();
+      const on = Boolean(activeTerm && term === activeTerm);
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  function selectCategory(cid, scrollMobilePill) {
+    const nextId = (state.selectedCaseId === cid) ? null : cid;
+    if (nextId !== state.selectedCaseId) {
+      state.selectedChip = null;
+    }
+    state.selectedCaseId = nextId;
+    if (state.selectedCaseId && state.scopeMode === "unmatched") {
+      state.scopeMode = "all";
+    }
+    syncCategoryUi(scrollMobilePill);
+    runFilter();
+  }
+
+  function syncCategoryUi(scrollMobilePill) {
+    updateScopeButtons();
+    renderCategoryLists(scrollMobilePill);
+
+    if (state.selectedCaseId && state.caseById.has(state.selectedCaseId)) {
+      const c = state.caseById.get(state.selectedCaseId);
+      const totalAll = (state.rankedData && state.rankedData.total_cases) || 1;
+      const share = ((c.total_cases || 0) / totalAll * 100).toFixed(1);
+      els.ctxCatName.textContent = getCatName(c);
+      els.ctxCatStats.textContent =
+        fmtNum(c.total_cases || 0) + " " + t("casesWord") + " (" + share + "% " + t("shareWord") + ")  |  " +
+        fmtNum(c.video_ids ? c.video_ids.length : 0) + " " + t("videosWord") + "  |  " +
+        t("avgViewsWord") + " " + fmtNum(c.avg_views || 0) + " " + t("viewsWord");
+      renderUniqueKeywords(c);
+      els.contextCard.classList.remove("hidden");
+    } else {
+      els.contextCard.classList.add("hidden");
+      els.uniqueKwWrap.classList.add("hidden");
+      els.uniqueKwStrip.innerHTML = "";
+    }
+  }
+
+  function setMobileDrawer(open) {
+    els.sidebar.classList.toggle("mobile-open", open);
+    els.closeMobileDrawerBtn.classList.toggle("hidden", !open);
+  }
+
+  function updateSearchClearVisibility() {
+    const hasText = els.search.value.length > 0;
+    els.clearSearchBtn.classList.toggle("hidden", !hasText);
+    els.kbdHint.classList.toggle("hidden", hasText);
+  }
+
+  function renderActiveFilterPills(caseObj) {
+    const pills = [];
+    if (caseObj) {
+      pills.push('<button type="button" class="filter-pill pill-cat" data-clear="cat">' + escapeHtml(shortCaseLabel(getCatName(caseObj))) + " &times;</button>");
+    } else if (state.scopeMode !== "all") {
+      const lbl = state.scopeMode === "unmatched" ? t("pillUnmatched") : t("pillMatched");
+      pills.push('<button type="button" class="filter-pill" data-clear="scope">' + escapeHtml(lbl) + " &times;</button>");
+    }
+    if (state.selectedChip) {
+      pills.push('<button type="button" class="filter-pill pill-search" data-clear="chip">' + escapeHtml(t("pillContext")) + ": " + escapeHtml(state.selectedChip.term) + " &times;</button>");
+    }
+    if (state.selectedYear !== "all") {
+      pills.push('<button type="button" class="filter-pill" data-clear="year">' + escapeHtml(t("pillYear")) + ": " + escapeHtml(state.selectedYear) + " &times;</button>");
+    }
+    if (state.minDurSec > 0) {
+      pills.push('<button type="button" class="filter-pill" data-clear="dur">' + Math.round(state.minDurSec / 60) + "m+ &times;</button>");
+    }
+
+    els.activePills.innerHTML = pills.join("");
+    els.activePills.querySelectorAll(".filter-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const type = btn.getAttribute("data-clear");
+        if (type === "cat") {
+          state.selectedCaseId = null;
+          state.selectedChip = null;
+          syncCategoryUi(false);
+        } else if (type === "scope") {
+          state.scopeMode = "all";
+          updateScopeButtons();
+        } else if (type === "chip") {
+          state.selectedChip = null;
+        } else if (type === "year") {
+          state.selectedYear = "all";
+          els.yearSelect.value = "all";
+        } else if (type === "dur") {
+          state.minDurSec = 0;
+          els.durSelect.value = "0";
+        }
+        runFilter();
+      });
+    });
+
+    const anyFilter = Boolean(
+      state.selectedCaseId ||
+      state.selectedChip ||
+      state.scopeMode !== "all" ||
+      state.selectedYear !== "all" ||
+      state.minDurSec > 0 ||
+      els.search.value.trim()
+    );
+    els.resetAllBtn.classList.toggle("hidden", !anyFilter);
+  }
+
+  function runFilter(preserveLimit) {
+    const t0 = performance.now();
+    const { includes, excludes } = parseQuery(els.search.value);
+    updateSearchClearVisibility();
+    updateActiveChipStates();
+
+    const sortMode = state.videoSortKey;
+    let totalMentions = 0;
+
+    const caseObj = state.selectedCaseId ? state.caseById.get(state.selectedCaseId) : null;
+    const allowedSet = caseObj ? new Set(caseObj.video_ids || []) : null;
+
+    const matches = [];
+    for (const v of state.allVideos) {
+      if (state.minDurSec > 0 && (v.dur_sec || 0) < state.minDurSec) continue;
+      if (state.selectedYear !== "all" && v._year !== state.selectedYear) continue;
+
+      if (allowedSet) {
+        if (!allowedSet.has(v.id)) continue;
+      } else {
+        if (state.scopeMode === "matched" && !v._matched) continue;
+        if (state.scopeMode === "unmatched" && v._matched) continue;
+      }
+
+      if (excludes.length) {
+        let excluded = false;
+        for (const ex of excludes) {
+          if (v._titleLow.includes(ex) || v._textLow.includes(ex)) {
+            excluded = true;
+            break;
+          }
+        }
+        if (excluded) continue;
+      }
+
+      let score = 0;
+      if (state.selectedChip) {
+        let chipHits = 0;
+        for (const vr of state.selectedChip.variants) {
+          if (v._titleLow.includes(vr)) score += 5;
+          let pos = v._textLow.indexOf(vr);
+          while (pos !== -1) {
+            chipHits++;
+            pos = v._textLow.indexOf(vr, pos + vr.length);
+          }
+        }
+        if (chipHits === 0 && score === 0) continue;
+        score += chipHits;
+        totalMentions += chipHits;
+      }
+
+      if (includes.length) {
+        let allFound = true;
+        for (const term of includes) {
+          const inTitle = v._titleLow.includes(term);
+          const firstIdx = v._textLow.indexOf(term);
+          if (!inTitle && firstIdx === -1) {
+            allFound = false;
+            break;
+          }
+          if (inTitle) score += 5;
+          if (firstIdx !== -1) {
+            let count = 0;
+            let pos = firstIdx;
+            while (pos !== -1) {
+              count++;
+              pos = v._textLow.indexOf(term, pos + term.length);
+            }
+            score += count;
+            totalMentions += count;
+          }
+        }
+        if (!allFound) continue;
+      }
+
+      matches.push({ video: v, score });
+    }
+
+    matches.sort((a, b) => {
+      if (sortMode === "relevance" && (includes.length || state.selectedChip)) {
+        return (b.score - a.score) || ((b.video.views || 0) - (a.video.views || 0));
+      }
+      if (sortMode === "views") return (b.video.views || 0) - (a.video.views || 0);
+      if (sortMode === "duration") return (b.video.dur_sec || 0) - (a.video.dur_sec || 0);
+      if (sortMode === "oldest") {
+        return (a.video.date || "99999999").localeCompare(b.video.date || "99999999") || (a.video.num - b.video.num);
+      }
+      return (b.video.date || "").localeCompare(a.video.date || "") || (b.video.num - a.video.num);
+    });
+
+    const targetCount = preserveLimit ? Math.max(PAGE_SIZE, preserveLimit) : PAGE_SIZE;
+    state.filteredResults = matches;
+    state.renderedCount = 0;
+    els.resultsList.innerHTML = "";
+
+    const ms = Math.max(1, Math.round(performance.now() - t0));
+    const mentionPart = (includes.length || state.selectedChip)
+      ? " | " + fmtNum(totalMentions) + " " + t("mentionsWord")
+      : "";
+    els.resultSummary.textContent =
+      fmtNum(matches.length) + " " + t("videosWord") + mentionPart + " (" + ms + " ms)";
+
+    renderActiveFilterPills(caseObj);
+
+    if (!matches.length) {
+      els.resultsList.innerHTML = '<div class="empty-state">' + t("emptyState") + "</div>";
+      els.loadMoreBtn.classList.add("hidden");
+      return;
+    }
+
+    const activeTerms = state.selectedChip ? [...includes, ...state.selectedChip.variants] : includes;
+    renderNextPage(activeTerms, targetCount);
+  }
+
+  function renderNextPage(searchTerms, batchSize) {
+    const countToRender = batchSize || PAGE_SIZE;
+    const catTerms = getActiveCategoryTerms();
+    const slice = state.filteredResults.slice(state.renderedCount, state.renderedCount + countToRender);
+    const frag = document.createDocumentFragment();
+
+    for (const item of slice) {
+      const v = item.video;
+      const isOpen = state.openVideoIds.has(v.id);
+      const card = document.createElement("article");
+      card.className = isOpen ? "video-card is-open" : "video-card";
+
+      const caseIds = state.videoCaseMap.get(v.id) || [];
+      const tagsHtml = caseIds.map(cid => {
+        const cObj = state.caseById.get(cid) || { id: cid, name: cid };
+        const label = getCatName(cObj);
+        const cls = (state.selectedCaseId && cid === state.selectedCaseId) ? "ghost-tag is-active" : "ghost-tag";
+        return '<button type="button" class="' + cls + '" data-tag-cid="' + escapeHtml(cid) + '" title="' + escapeHtml(t("filterByPrefix") + label) + '">' + escapeHtml(label) + "</button>";
+      }).join("");
+
+      const snippets = buildSnippets(v, searchTerms, catTerms);
+      const snippetsHtml = snippets.length ? '<div class="snippets-wrap">' + snippets.join("") + "</div>" : "";
+      const titleHtml = highlightPlainText(v.title || "", searchTerms, catTerms);
+
+      card.innerHTML =
+        '<div class="card-top-meta">' +
+          '<div class="meta-facts">' +
+            "<span>#" + String(v.num).padStart(4, "0") + "</span>" +
+            "<span>" + formatDate(v.date) + "</span>" +
+            "<span>" + escapeHtml(v.dur || "NA") + "</span>" +
+            "<span>" + fmtNum(v.views || 0) + " " + escapeHtml(t("viewsWord")) + "</span>" +
+            (searchTerms.length ? '<span class="meta-score">' + escapeHtml(t("scoreWord")) + " " + item.score + "</span>" : "") +
+          "</div>" +
+        "</div>" +
+        '<h3 class="card-title"><a href="' + escapeHtml(v.url) + '" target="_blank" rel="noopener">' + titleHtml + "</a></h3>" +
+        (tagsHtml ? '<div class="tag-row">' + tagsHtml + "</div>" : "") +
+        snippetsHtml +
+        '<div class="card-actions">' +
+          '<button type="button" class="ctrl-btn toggle-full-btn' + (isOpen ? " active-toggle" : "") + '">' + escapeHtml(isOpen ? t("hideTranscript") : t("showTranscript")) + "</button>" +
+          '<button type="button" class="ctrl-btn ghost copy-url-btn">' + escapeHtml(t("copyLink")) + "</button>" +
+          '<button type="button" class="ctrl-btn ghost copy-text-btn">' + escapeHtml(t("copyTranscript")) + "</button>" +
+        "</div>" +
+        '<div class="full-text' + (isOpen ? "" : " hidden") + '"></div>';
+
+      card.querySelectorAll("[data-tag-cid]").forEach(tagEl => {
+        tagEl.addEventListener("click", () => {
+          selectCategory(tagEl.getAttribute("data-tag-cid"), true);
+        });
+      });
+
+      const toggleBtn = card.querySelector(".toggle-full-btn");
+      const fullBox = card.querySelector(".full-text");
+      if (isOpen) {
+        fullBox.innerHTML = linkifyFullTranscript(v, searchTerms, catTerms);
+        fullBox.dataset.loaded = "1";
+      }
+
+      toggleBtn.addEventListener("click", () => {
+        const opening = fullBox.classList.contains("hidden");
+        if (opening && !fullBox.dataset.loaded) {
+          fullBox.innerHTML = linkifyFullTranscript(v, searchTerms, catTerms);
+          fullBox.dataset.loaded = "1";
+        }
+        fullBox.classList.toggle("hidden");
+        card.classList.toggle("is-open", opening);
+        toggleBtn.classList.toggle("active-toggle", opening);
+        toggleBtn.textContent = opening ? t("hideTranscript") : t("showTranscript");
+        if (opening) state.openVideoIds.add(v.id);
+        else state.openVideoIds.delete(v.id);
+      });
+
+      const copyBtn = card.querySelector(".copy-url-btn");
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(v.url);
+          copyBtn.textContent = t("copiedLink");
+          setTimeout(() => { copyBtn.textContent = t("copyLink"); }, 1400);
+        } catch (_) {
+          copyBtn.textContent = t("copyFailed");
+        }
+      });
+
+      const copyTextBtn = card.querySelector(".copy-text-btn");
+      copyTextBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(v.text || "");
+          copyTextBtn.textContent = t("copiedTranscript");
+          setTimeout(() => { copyTextBtn.textContent = t("copyTranscript"); }, 1400);
+        } catch (_) {
+          copyTextBtn.textContent = t("copyFailed");
+        }
+      });
+
+      frag.appendChild(card);
+    }
+
+    els.resultsList.appendChild(frag);
+    state.renderedCount += slice.length;
+    els.loadMoreBtn.classList.toggle("hidden", state.renderedCount >= state.filteredResults.length);
+  }
+
+  function exportFilteredCsv() {
+    if (!state.filteredResults.length) return;
+    const csvCell = val => '"' + String(val === null || val === undefined ? "" : val).replace(/"/g, '""') + '"';
+    const headers = t("csvHeaders");
+    const rows = [headers.map(csvCell).join(",")];
+    for (const item of state.filteredResults) {
+      const v = item.video;
+      const cats = (state.videoCaseMap.get(v.id) || [])
+        .map(cid => getCatName(state.caseById.get(cid) || { id: cid, name: cid }))
+        .join("; ");
+      rows.push([
+        v.num,
+        formatDate(v.date),
+        v.dur || "",
+        v.dur_sec || 0,
+        v.views || 0,
+        cats,
+        v.title || "",
+        v.url || ""
+      ].map(csvCell).join(","));
+    }
+    const blob = new Blob(["\uFEFF" + rows.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "arsip_kasus_" + new Date().toISOString().slice(0, 10) + ".csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  function enableWheelScroll(containerEl) {
+    if (!containerEl) return;
+    containerEl.addEventListener("wheel", e => {
+      if (containerEl.scrollWidth <= containerEl.clientWidth) return;
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        e.preventDefault();
+        containerEl.scrollLeft += e.deltaY;
+      }
+    }, { passive: false });
+  }
+
+  function switchLanguage() {
+    const prevRendered = state.renderedCount;
+    const prevScrollY = window.pageYOffset || window.scrollY;
+    state.lang = state.lang === "id" ? "en" : "id";
+    updateStaticLabels();
+    syncCategoryUi(false);
+    if (state.loaded) {
+      runFilter(prevRendered);
+      window.scrollTo({ top: prevScrollY, behavior: "instant" });
+    }
+  }
+
+  async function init() {
+    els.searchIconSlot.innerHTML = SVGS.search;
+    els.clearSearchBtn.innerHTML = SVGS.close;
+    els.exportCsvBtn.innerHTML = SVGS.download + "<span>CSV</span>";
+    els.scrollTopBtn.innerHTML = SVGS.up;
+
+    applyFontScale();
+    updateStaticLabels();
+
+    try {
+      const [mRes, rRes] = await Promise.all([
+        fetch("manifest.json", { cache: "no-cache" }),
+        fetch("ranked_cases.json", { cache: "no-cache" })
+      ]);
+      if (!mRes.ok) throw new Error("manifest.json HTTP " + mRes.status);
+      const manifest = await mRes.json();
+
+      if (rRes.ok) {
+        state.rankedData = await rRes.json();
+        for (const c of (state.rankedData.cases || [])) {
+          state.caseById.set(c.id, c);
+          for (const vid of (c.video_ids || [])) {
+            if (!state.videoCaseMap.has(vid)) state.videoCaseMap.set(vid, []);
+            state.videoCaseMap.get(vid).push(c.id);
+          }
+        }
+      }
+
+      syncCategoryUi(false);
+
+      const chunks = manifest.chunks || [];
+      let done = 0;
+      const totalChunks = chunks.length || 1;
+      els.progressText.textContent = t("loadingChunks").replace("{n}", String(chunks.length));
+
+      const chunkArrays = await Promise.all(
+        chunks.map(async ch => {
+          const res = await fetch(ch.file);
+          if (!res.ok) throw new Error(ch.file + " HTTP " + res.status);
+          const data = await res.json();
+          done++;
+          const pct = Math.round((done / totalChunks) * 100);
+          els.progressFill.style.width = pct + "%";
+          els.progressPct.textContent = pct + "%";
+          els.progressText.textContent = t("loadedChunk")
+            .replace("{done}", String(done))
+            .replace("{total}", String(chunks.length));
+          return data;
+        })
+      );
+
+      state.allVideos = chunkArrays.flat().map(v => ({
+        ...v,
+        _titleLow: (v.title || "").toLowerCase(),
+        _textLow: (v.text || "").toLowerCase(),
+        _year: (v.date && v.date.length === 8) ? v.date.slice(0, 4) : "",
+        _matched: state.videoCaseMap.has(v.id)
+      }));
+
+      state.loaded = true;
+      els.progressWrap.classList.add("hidden");
+      updateHeaderStatsText();
+      populateYearDropdown();
+      runFilter();
+    } catch (err) {
+      els.progressWrap.classList.add("hidden");
+      els.errorBox.classList.remove("hidden");
+      els.errorBox.innerHTML =
+        "<strong>" + escapeHtml(t("errTitle")) + "</strong> (" + escapeHtml(err.message) + ")<br>" +
+        t("errHint");
+      els.headerStats.textContent = t("loadFailed");
+    }
+  }
+
+  /* EVENT BINDINGS */
+  enableWheelScroll(els.uniqueKwStrip);
+  enableWheelScroll(els.mobileCatStrip);
+
+  els.langToggle.addEventListener("click", switchLanguage);
+
+  els.themeToggle.addEventListener("click", () => {
+    state.theme = state.theme === "dark" ? "light" : "dark";
+    syncThemeAndLangClasses();
+  });
+
+  window.addEventListener("pageshow", e => {
+    if (e.persisted) syncThemeAndLangClasses();
+  });
+  if (mobileMQ) {
+    if (mobileMQ.addEventListener) mobileMQ.addEventListener("change", syncThemeAndLangClasses);
+    else if (mobileMQ.addListener) mobileMQ.addListener(syncThemeAndLangClasses);
+  }
+
+  els.fontDec.addEventListener("click", () => {
+    state.fontStep = Math.max(0, state.fontStep - 1);
+    applyFontScale();
+  });
+  els.fontInc.addEventListener("click", () => {
+    state.fontStep = Math.min(FONT_STEPS.length - 1, state.fontStep + 1);
+    applyFontScale();
+  });
+  els.fontReset.addEventListener("click", () => {
+    state.fontStep = 1;
+    applyFontScale();
+  });
+
+  els.exportCsvBtn.addEventListener("click", exportFilteredCsv);
+
+  els.search.addEventListener("input", () => {
+    updateSearchClearVisibility();
+    clearTimeout(state.debounceTimer);
+    state.debounceTimer = setTimeout(() => runFilter(), 150);
+  });
+  els.clearSearchBtn.addEventListener("click", () => {
+    els.search.value = "";
+    runFilter();
+    els.search.focus();
+  });
+
+  els.scopeList.querySelectorAll(".scope-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.scopeMode = btn.getAttribute("data-scope") || "all";
+      state.selectedCaseId = null;
+      state.selectedChip = null;
+      syncCategoryUi(false);
+      setMobileDrawer(false);
+      runFilter();
+    });
+  });
+
+  els.catSortSelect.addEventListener("change", () => {
+    state.catSortKey = els.catSortSelect.value;
+    renderCategoryLists(false);
+  });
+
+  els.toggleCatHighlightBtn.addEventListener("click", () => {
+    state.highlightCategoryTerms = !state.highlightCategoryTerms;
+    els.toggleCatHighlightBtn.classList.toggle("active-toggle", state.highlightCategoryTerms);
+    els.toggleCatHighlightBtn.textContent = state.highlightCategoryTerms ? t("highlightOn") : t("highlightOff");
+    runFilter();
+  });
+
+  els.clearCatBtn.addEventListener("click", () => {
+    state.selectedCaseId = null;
+    state.selectedChip = null;
+    syncCategoryUi(false);
+    runFilter();
+  });
+
+  els.yearSelect.addEventListener("change", () => {
+    state.selectedYear = els.yearSelect.value;
+    runFilter();
+  });
+  els.durSelect.addEventListener("change", () => {
+    state.minDurSec = parseInt(els.durSelect.value, 10) || 0;
+    runFilter();
+  });
+  els.sortSelect.addEventListener("change", () => {
+    state.videoSortKey = els.sortSelect.value;
+    runFilter();
+  });
+
+  els.resetAllBtn.addEventListener("click", () => {
+    els.search.value = "";
+    state.selectedCaseId = null;
+    state.selectedChip = null;
+    state.scopeMode = "all";
+    state.selectedYear = "all";
+    state.minDurSec = 0;
+    state.videoSortKey = "relevance";
+    els.yearSelect.value = "all";
+    els.durSelect.value = "0";
+    els.sortSelect.value = "relevance";
+    syncCategoryUi(false);
+    runFilter();
+  });
+
+  els.loadMoreBtn.addEventListener("click", () => {
+    const includes = parseQuery(els.search.value).includes;
+    renderNextPage(state.selectedChip ? [...includes, ...state.selectedChip.variants] : includes);
+  });
+
+  els.mobileDrawerBtn.addEventListener("click", () => {
+    setMobileDrawer(!els.sidebar.classList.contains("mobile-open"));
+  });
+  els.closeMobileDrawerBtn.addEventListener("click", () => setMobileDrawer(false));
+
+  window.addEventListener("scroll", () => {
+    els.scrollTopBtn.classList.toggle("visible", window.scrollY > 450);
+  }, { passive: true });
+  els.scrollTopBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  document.addEventListener("keydown", e => {
+    const ae = document.activeElement;
+    const isEditable = ae && (ae.tagName === "INPUT" || ae.tagName === "TEXTAREA" || ae.tagName === "SELECT" || ae.isContentEditable);
+    if (e.key === "/" && !isEditable && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      e.preventDefault();
+      els.search.focus();
+    } else if (e.key === "Escape") {
+      if (els.sidebar.classList.contains("mobile-open")) {
+        setMobileDrawer(false);
+      } else if (ae === els.search && els.search.value) {
+        els.search.value = "";
+        runFilter();
+      }
+    }
+  });
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
