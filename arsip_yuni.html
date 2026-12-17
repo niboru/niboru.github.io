@@ -2580,11 +2580,7 @@
         })
       );
 
-      if (totalChunks > 0) {
-        await Promise.all(Array.from({ length: maxWorkers }, () => worker()));
-      }
-
-      // Low-RAM in-place batched indexing (85% -> 99%) so spinner stays smooth on smartphones
+      // Low-RAM in-place batched indexing (86% -> 99%) so spinner stays smooth on smartphones
       let totalToIndex = 0;
       for (let i = 0; i < totalChunks; i++) {
         if (Array.isArray(orderedChunks[i])) totalToIndex += orderedChunks[i].length;
@@ -2601,7 +2597,7 @@
 
       for (let cIdx = 0; cIdx < totalChunks; cIdx++) {
         const arr = orderedChunks[cIdx];
-        orderedChunks[cIdx] = null; // Free slot reference as we move forward
+        orderedChunks[cIdx] = null;
         if (!Array.isArray(arr)) continue;
 
         for (let i = 0; i < arr.length; i++) {
