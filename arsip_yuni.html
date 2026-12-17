@@ -1233,7 +1233,7 @@
   const PAGE_SIZE = 40;
   const INDEX_BATCH_SIZE = 500;
   const GZIP_RATIO_EST = 2.9; // Measured GitHub Pages gzip ratio (137.6 MB raw -> 47.3 MB wire)
-  const CACHE_PREFIX = "arsip-transkrip-v1-";
+  const CACHE_PREFIX = "arsip-yuni-v1-";
   const ANCHOR_RE = /\[(?:(\d+):)?(\d{2}):(\d{2})\]/g;
   const FONT_STEPS = [0.85, 1, 1.1, 1.2, 1.35, 1.5];
 
@@ -2926,10 +2926,10 @@
 
     try {
       const [mRes, rRes] = await Promise.all([
-        fetch("manifest.json", { cache: "no-cache" }),
-        fetch("ranked_cases.json", { cache: "no-cache" })
+        fetch("manifest_yuni.json", { cache: "no-cache" }),
+        fetch("ranked_cases_yuni.json", { cache: "no-cache" })
       ]);
-      if (!mRes.ok) throw new Error("manifest.json HTTP " + mRes.status);
+      if (!mRes.ok) throw new Error("manifest_yuni.json HTTP " + mRes.status);
       const manifest = await mRes.json();
       state.manifest = manifest;
       state.manifestChunks = Array.isArray(manifest.chunks) ? manifest.chunks : [];

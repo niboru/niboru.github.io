@@ -1,18 +1,18 @@
 {
   "version": 3,
-  "generated_at": "2026-12-05 21:37:04",
-  "total_videos": 13838,
-  "total_segments": 15179,
-  "multi_case_videos": 4330,
-  "matched_videos": 11544,
-  "unmatched_videos": 2294,
-  "total_cases": 15874,
+  "generated_at": "2026-12-17 17:49:10",
+  "total_videos": 13863,
+  "total_segments": 15207,
+  "multi_case_videos": 4339,
+  "matched_videos": 11565,
+  "unmatched_videos": 2298,
+  "total_cases": 15904,
   "cases": [
     {
       "id": "medical_death",
       "name": "Medical Emergency / Rumah Sakit / Meninggal",
-      "total_cases": 3645,
-      "avg_views": 3072,
+      "total_cases": 3648,
+      "avg_views": 3070,
       "highlight_terms": [
         "rumah sakit",
         "sakit parah",
@@ -41,7 +41,7 @@
           ],
           "count": 1079,
           "pct": 30.9,
-          "score": 25.98
+          "score": 25.97
         },
         {
           "term": "pemulangan jenazah",
@@ -53,7 +53,7 @@
           ],
           "count": 456,
           "pct": 13.1,
-          "score": 18.33
+          "score": 18.34
         },
         {
           "term": "dokter",
@@ -62,9 +62,9 @@
             "dokternya",
             "dokterku"
           ],
-          "count": 843,
-          "pct": 24.1,
-          "score": 16.34
+          "count": 844,
+          "pct": 24.2,
+          "score": 16.32
         },
         {
           "term": "almarhum",
@@ -75,7 +75,7 @@
           ],
           "count": 450,
           "pct": 12.9,
-          "score": 15.51
+          "score": 15.52
         },
         {
           "term": "sembuh",
@@ -86,7 +86,7 @@
           ],
           "count": 658,
           "pct": 18.8,
-          "score": 15.12
+          "score": 15.14
         },
         {
           "term": "donasi",
@@ -96,8 +96,8 @@
             "donasimu"
           ],
           "count": 641,
-          "pct": 18.4,
-          "score": 15.0
+          "pct": 18.3,
+          "score": 15.01
         },
         {
           "term": "masuk rumah",
@@ -106,9 +106,9 @@
             "masuk rumahmu",
             "masuk rumahnya"
           ],
-          "count": 485,
+          "count": 486,
           "pct": 13.9,
-          "score": 14.45
+          "score": 14.46
         },
         {
           "term": "penyakit",
@@ -120,7 +120,7 @@
           ],
           "count": 646,
           "pct": 18.5,
-          "score": 13.5
+          "score": 13.49
         },
         {
           "term": "memulangkan jenazah",
@@ -131,7 +131,7 @@
           ],
           "count": 203,
           "pct": 5.8,
-          "score": 12.25
+          "score": 12.26
         },
         {
           "term": "ambulans",
@@ -151,7 +151,7 @@
           ],
           "count": 221,
           "pct": 6.3,
-          "score": 12.75
+          "score": 12.76
         },
         {
           "term": "mayat",
@@ -163,7 +163,7 @@
           ],
           "count": 306,
           "pct": 8.8,
-          "score": 12.5
+          "score": 12.51
         },
         {
           "term": "kematian",
@@ -174,7 +174,7 @@
           ],
           "count": 273,
           "pct": 7.8,
-          "score": 12.03
+          "score": 12.04
         },
         {
           "term": "kesehatan",
@@ -186,7 +186,7 @@
           ],
           "count": 591,
           "pct": 16.9,
-          "score": 11.37
+          "score": 11.38
         }
       ],
       "video_ids": [
@@ -3680,14 +3680,17 @@
         "uxGvGAhMnoI",
         "_i6iScIVvXA",
         "ttQYdlrJ-y8",
-        "K3xpWlBWOPU"
+        "K3xpWlBWOPU",
+        "uNJhOPs0_L0",
+        "Mnq_gY_9fIg",
+        "wTsxaAehQHk"
       ]
     },
     {
       "id": "scam_sindikat",
       "name": "Sindikat / Penipuan / Love Scam / Beacukai / Calo",
-      "total_cases": 3139,
-      "avg_views": 2924,
+      "total_cases": 3148,
+      "avg_views": 2918,
       "highlight_terms": [
         "investasi bodong",
         "salah transfer",
@@ -3722,9 +3725,9 @@
             "kena tertipu",
             "kena ditipu"
           ],
-          "count": 545,
+          "count": 547,
           "pct": 18.1,
-          "score": 21.77
+          "score": 21.81
         },
         {
           "term": "ditipu oleh",
@@ -3736,7 +3739,7 @@
           ],
           "count": 247,
           "pct": 8.2,
-          "score": 13.99
+          "score": 13.98
         },
         {
           "term": "palsu",
@@ -3744,9 +3747,9 @@
             "palsu",
             "palsunya"
           ],
-          "count": 619,
-          "pct": 20.5,
-          "score": 13.78
+          "count": 622,
+          "pct": 20.6,
+          "score": 13.85
         },
         {
           "term": "mudah percaya",
@@ -3754,9 +3757,9 @@
             "mudah percaya",
             "mudahnya percaya"
           ],
-          "count": 296,
+          "count": 297,
           "pct": 9.8,
-          "score": 13.31
+          "score": 13.34
         },
         {
           "term": "tentang penipuan",
@@ -3776,9 +3779,9 @@
             "modus",
             "modusnya"
           ],
-          "count": 268,
+          "count": 270,
           "pct": 8.9,
-          "score": 12.97
+          "score": 13.05
         },
         {
           "term": "nomor rekening",
@@ -3790,9 +3793,9 @@
             "nomornya rekening",
             "nomornya rekeningnya"
           ],
-          "count": 409,
+          "count": 411,
           "pct": 13.6,
-          "score": 11.53
+          "score": 11.57
         },
         {
           "term": "scammer",
@@ -3802,7 +3805,7 @@
           ],
           "count": 365,
           "pct": 12.1,
-          "score": 12.58
+          "score": 12.57
         },
         {
           "term": "juta",
@@ -3812,9 +3815,9 @@
             "jutamu",
             "jutaku"
           ],
-          "count": 1779,
-          "pct": 58.9,
-          "score": 12.42
+          "count": 1785,
+          "pct": 59.0,
+          "score": 12.48
         },
         {
           "term": "ngaku",
@@ -3822,9 +3825,9 @@
             "ngaku",
             "ngakunya"
           ],
-          "count": 615,
-          "pct": 20.4,
-          "score": 12.35
+          "count": 619,
+          "pct": 20.5,
+          "score": 12.42
         },
         {
           "term": "job cowok",
@@ -3833,7 +3836,7 @@
           ],
           "count": 224,
           "pct": 7.4,
-          "score": 12.33
+          "score": 12.32
         },
         {
           "term": "oleh penipu",
@@ -3841,18 +3844,9 @@
             "oleh penipu",
             "oleh penipuan"
           ],
-          "count": 151,
+          "count": 152,
           "pct": 5.0,
-          "score": 11.7
-        },
-        {
-          "term": "diblok",
-          "variants": [
-            "diblok"
-          ],
-          "count": 443,
-          "pct": 14.7,
-          "score": 11.65
+          "score": 11.74
         },
         {
           "term": "tamak",
@@ -3861,8 +3855,17 @@
             "tamakmu",
             "tamaknya"
           ],
-          "count": 209,
+          "count": 210,
           "pct": 6.9,
+          "score": 11.69
+        },
+        {
+          "term": "diblok",
+          "variants": [
+            "diblok"
+          ],
+          "count": 444,
+          "pct": 14.7,
           "score": 11.65
         }
       ],
@@ -6884,14 +6887,22 @@
         "n4zkRkvlcEE",
         "Mtt55YmJO5I",
         "yq31aOB-WkU",
-        "BaNH1IkdxYQ"
+        "BaNH1IkdxYQ",
+        "6Bc1P_orpBI",
+        "VnE1v5b0dlE",
+        "YSHmjmyMVSw",
+        "6knBusiwnEc",
+        "neCmGTJKXUk",
+        "wTsxaAehQHk",
+        "9CsUiKY_j9A",
+        "K14VCQgKm84"
       ]
     },
     {
       "id": "overstay_immigration",
       "name": "Overstay (OS) / Ilegal / Imigrasi / Serah Diri",
-      "total_cases": 2301,
-      "avg_views": 2788,
+      "total_cases": 2308,
+      "avg_views": 2780,
       "highlight_terms": [
         "menyerahkan diri",
         "pekerja ilegal",
@@ -6914,9 +6925,9 @@
             "visamu",
             "visaku"
           ],
-          "count": 1056,
-          "pct": 46.5,
-          "score": 18.9
+          "count": 1061,
+          "pct": 46.6,
+          "score": 18.98
         },
         {
           "term": "ditangkap",
@@ -6926,9 +6937,9 @@
             "ditangkapnya",
             "tertangkapnya"
           ],
-          "count": 460,
-          "pct": 20.3,
-          "score": 14.46
+          "count": 461,
+          "pct": 20.2,
+          "score": 14.45
         },
         {
           "term": "ketangkap",
@@ -6936,9 +6947,9 @@
             "ketangkap",
             "ketangkapnya"
           ],
-          "count": 319,
+          "count": 320,
           "pct": 14.1,
-          "score": 14.42
+          "score": 14.45
         },
         {
           "term": "kriminal",
@@ -6959,7 +6970,7 @@
             "extend visanya"
           ],
           "count": 108,
-          "pct": 4.8,
+          "pct": 4.7,
           "score": 10.9
         },
         {
@@ -6968,9 +6979,9 @@
             "dipenjara",
             "dipenjaranya"
           ],
-          "count": 444,
-          "pct": 19.6,
-          "score": 12.67
+          "count": 445,
+          "pct": 19.5,
+          "score": 12.69
         },
         {
           "term": "pihak imigrasi",
@@ -6979,7 +6990,7 @@
             "pihak imigrasinya"
           ],
           "count": 126,
-          "pct": 5.6,
+          "pct": 5.5,
           "score": 12.61
         },
         {
@@ -6991,8 +7002,8 @@
             "sidangku"
           ],
           "count": 294,
-          "pct": 13.0,
-          "score": 11.94
+          "pct": 12.9,
+          "score": 11.9
         },
         {
           "term": "paspor",
@@ -7010,9 +7021,9 @@
             "pasportmu",
             "passportku"
           ],
-          "count": 920,
+          "count": 923,
           "pct": 40.5,
-          "score": 11.47
+          "score": 11.53
         },
         {
           "term": "paper",
@@ -7023,7 +7034,7 @@
             "paperku"
           ],
           "count": 142,
-          "pct": 6.3,
+          "pct": 6.2,
           "score": 11.25
         },
         {
@@ -7033,9 +7044,9 @@
             "tanggalnya",
             "tanggalmu"
           ],
-          "count": 958,
+          "count": 962,
           "pct": 42.2,
-          "score": 10.51
+          "score": 10.55
         },
         {
           "term": "paperan",
@@ -7045,7 +7056,7 @@
             "paperanmu"
           ],
           "count": 124,
-          "pct": 5.5,
+          "pct": 5.4,
           "score": 10.43
         },
         {
@@ -7066,9 +7077,9 @@
             "kaburnya",
             "kaburmu"
           ],
-          "count": 466,
+          "count": 467,
           "pct": 20.5,
-          "score": 10.24
+          "score": 10.26
         }
       ],
       "video_ids": [
@@ -9341,14 +9352,21 @@
         "1JtoUeZruMA",
         "263ExGzfyTw",
         "zgGvKabbTdw",
-        "X3-t6VUqq7E"
+        "X3-t6VUqq7E",
+        "p3qFB4bPjXc",
+        "fw_pEzTdLjk",
+        "p-Ke_trV_V0",
+        "rRbq_Kz5Lqs",
+        "v7BW9fGQDxo",
+        "neCmGTJKXUk",
+        "RodBIxZffdE"
       ]
     },
     {
       "id": "contract_termination",
       "name": "Termination / Break Kontrak / Interminate / Pindah PT",
-      "total_cases": 1457,
-      "avg_views": 2288,
+      "total_cases": 1458,
+      "avg_views": 2287,
       "highlight_terms": [
         "pindah majikan",
         "finish kontrak",
@@ -9380,9 +9398,9 @@
             "cari tuannya",
             "cari majikanmu"
           ],
-          "count": 486,
-          "pct": 33.6,
-          "score": 19.51
+          "count": 487,
+          "pct": 33.7,
+          "score": 19.54
         },
         {
           "term": "agen",
@@ -9402,9 +9420,9 @@
             "agensimu",
             "agencymu"
           ],
-          "count": 829,
-          "pct": 57.3,
-          "score": 14.64
+          "count": 830,
+          "pct": 57.4,
+          "score": 14.62
         },
         {
           "term": "pulang indonesia",
@@ -9415,7 +9433,7 @@
           ],
           "count": 542,
           "pct": 37.5,
-          "score": 13.42
+          "score": 13.39
         },
         {
           "term": "pembantu",
@@ -9427,7 +9445,7 @@
           ],
           "count": 485,
           "pct": 33.5,
-          "score": 12.45
+          "score": 12.44
         },
         {
           "term": "een",
@@ -9436,7 +9454,7 @@
           ],
           "count": 440,
           "pct": 30.4,
-          "score": 12.42
+          "score": 12.43
         },
         {
           "term": "bertahan",
@@ -9445,8 +9463,8 @@
             "bertahannya"
           ],
           "count": 397,
-          "pct": 27.5,
-          "score": 12.02
+          "pct": 27.4,
+          "score": 12.01
         },
         {
           "term": "maji",
@@ -9456,7 +9474,7 @@
           ],
           "count": 274,
           "pct": 18.9,
-          "score": 11.96
+          "score": 11.97
         },
         {
           "term": "diinterminate",
@@ -9475,9 +9493,9 @@
             "notismu",
             "notisku"
           ],
-          "count": 213,
-          "pct": 14.7,
-          "score": 11.71
+          "count": 214,
+          "pct": 14.8,
+          "score": 11.76
         },
         {
           "term": "diinterminit",
@@ -9499,7 +9517,7 @@
           ],
           "count": 265,
           "pct": 18.3,
-          "score": 11.24
+          "score": 11.22
         },
         {
           "term": "potongan",
@@ -9510,7 +9528,7 @@
             "potonganku"
           ],
           "count": 329,
-          "pct": 22.8,
+          "pct": 22.7,
           "score": 11.19
         },
         {
@@ -9521,9 +9539,9 @@
             "visamu",
             "visaku"
           ],
-          "count": 529,
+          "count": 530,
           "pct": 36.6,
-          "score": 10.18
+          "score": 10.17
         },
         {
           "term": "peraturan",
@@ -9532,7 +9550,7 @@
             "peraturannya"
           ],
           "count": 361,
-          "pct": 25.0,
+          "pct": 24.9,
           "score": 10.09
         }
       ],
@@ -10982,14 +11000,15 @@
         "eUGoGl3DYNY",
         "w469SR4759Q",
         "6chfp2-vXkA",
-        "ZeaOgXtivlo"
+        "ZeaOgXtivlo",
+        "p-Ke_trV_V0"
       ]
     },
     {
       "id": "family_spouse",
       "name": "Family / Spouse / Cross-Culture Marriage / Remittance",
-      "total_cases": 1432,
-      "avg_views": 3681,
+      "total_cases": 1433,
+      "avg_views": 3678,
       "highlight_terms": [
         "kawin kontrak",
         "duwit kiriman",
@@ -11028,7 +11047,7 @@
           ],
           "count": 196,
           "pct": 14.2,
-          "score": 16.79
+          "score": 16.8
         },
         {
           "term": "rumah tangga",
@@ -11039,7 +11058,7 @@
             "rumah tanggaku"
           ],
           "count": 474,
-          "pct": 34.3,
+          "pct": 34.2,
           "score": 15.98
         },
         {
@@ -11052,7 +11071,7 @@
           ],
           "count": 270,
           "pct": 19.5,
-          "score": 14.42
+          "score": 14.43
         },
         {
           "term": "perempuan",
@@ -11063,8 +11082,8 @@
             "perempuanku"
           ],
           "count": 832,
-          "pct": 60.2,
-          "score": 14.31
+          "pct": 60.1,
+          "score": 14.29
         },
         {
           "term": "wanita",
@@ -11075,7 +11094,7 @@
           ],
           "count": 387,
           "pct": 28.0,
-          "score": 13.98
+          "score": 13.99
         },
         {
           "term": "menikah",
@@ -11084,7 +11103,7 @@
             "menikahnya"
           ],
           "count": 611,
-          "pct": 44.2,
+          "pct": 44.1,
           "score": 13.36
         },
         {
@@ -11096,7 +11115,7 @@
           ],
           "count": 118,
           "pct": 8.5,
-          "score": 12.89
+          "score": 12.9
         },
         {
           "term": "pisah",
@@ -11107,7 +11126,7 @@
           ],
           "count": 215,
           "pct": 15.5,
-          "score": 11.95
+          "score": 11.96
         },
         {
           "term": "perselingkuhan",
@@ -11147,7 +11166,7 @@
           ],
           "count": 88,
           "pct": 6.4,
-          "score": 10.7
+          "score": 10.71
         },
         {
           "term": "bojomu",
@@ -11158,7 +11177,7 @@
             "bojonya"
           ],
           "count": 496,
-          "pct": 35.9,
+          "pct": 35.8,
           "score": 10.69
         },
         {
@@ -12557,14 +12576,15 @@
         "BEN1ZPmgEVk",
         "NhrKtDKOJMw",
         "P5Z02Ad_xzU",
-        "66Ki1PwelRk"
+        "66Ki1PwelRk",
+        "DB_f5j6eMPI"
       ]
     },
     {
       "id": "defamation_legal",
       "name": "Defamation / Creator Drama / Police Threat",
-      "total_cases": 811,
-      "avg_views": 1679,
+      "total_cases": 813,
+      "avg_views": 1682,
       "highlight_terms": [
         "pencemaran nama baik",
         "mengviralkan",
@@ -12587,9 +12607,9 @@
             "konten kreator",
             "konten kreatornya"
           ],
-          "count": 135,
-          "pct": 16.8,
-          "score": 12.39
+          "count": 136,
+          "pct": 16.9,
+          "score": 12.47
         },
         {
           "term": "terjadi fitnah",
@@ -12598,8 +12618,8 @@
             "terjadinya fitnah"
           ],
           "count": 51,
-          "pct": 6.4,
-          "score": 9.63
+          "pct": 6.3,
+          "score": 9.62
         },
         {
           "term": "jatuhnya fitnah",
@@ -12631,7 +12651,7 @@
           ],
           "count": 20,
           "pct": 2.5,
-          "score": 5.93
+          "score": 5.92
         },
         {
           "term": "pencemaran nama",
@@ -12660,7 +12680,7 @@
           ],
           "count": 31,
           "pct": 3.9,
-          "score": 4.49
+          "score": 4.48
         },
         {
           "term": "contonent kreator",
@@ -12679,7 +12699,7 @@
           ],
           "count": 98,
           "pct": 12.2,
-          "score": 4.25
+          "score": 4.24
         },
         {
           "term": "dituduh",
@@ -12689,7 +12709,7 @@
           ],
           "count": 90,
           "pct": 11.2,
-          "score": 4.23
+          "score": 4.22
         },
         {
           "term": "viral",
@@ -12698,9 +12718,9 @@
             "viralnya",
             "viralmu"
           ],
-          "count": 205,
-          "pct": 25.6,
-          "score": 4.13
+          "count": 207,
+          "pct": 25.7,
+          "score": 4.2
         },
         {
           "term": "bukti",
@@ -12709,9 +12729,9 @@
             "buktinya",
             "buktiku"
           ],
-          "count": 227,
-          "pct": 28.3,
-          "score": 3.81
+          "count": 229,
+          "pct": 28.5,
+          "score": 3.87
         },
         {
           "term": "menyebarkan",
@@ -12721,7 +12741,7 @@
           ],
           "count": 57,
           "pct": 7.1,
-          "score": 3.59
+          "score": 3.58
         }
       ],
       "video_ids": [
@@ -13526,14 +13546,16 @@
         "lRj9jlu4bjg",
         "fkJ9xCVHoWw",
         "3d1WR-hET1Q",
-        "q68vgvAC_KM"
+        "q68vgvAC_KM",
+        "unaw6lMNuxk",
+        "K14VCQgKm84"
       ]
     },
     {
       "id": "tppo_trafficking",
       "name": "TPPO / Human Trafficking / Scam Compound",
-      "total_cases": 677,
-      "avg_views": 2642,
+      "total_cases": 678,
+      "avg_views": 2639,
       "highlight_terms": [
         "perdagangan orang",
         "scam compound",
@@ -13550,8 +13572,8 @@
             "tentang kamboja"
           ],
           "count": 181,
-          "pct": 27.1,
-          "score": 20.12
+          "pct": 27.0,
+          "score": 20.11
         },
         {
           "term": "disetrum",
@@ -13590,9 +13612,9 @@
             "vietnam",
             "vietnamnya"
           ],
-          "count": 75,
-          "pct": 11.2,
-          "score": 10.68
+          "count": 76,
+          "pct": 11.3,
+          "score": 10.79
         },
         {
           "term": "kbri",
@@ -13600,7 +13622,7 @@
             "kbri"
           ],
           "count": 161,
-          "pct": 24.1,
+          "pct": 24.0,
           "score": 10.19
         },
         {
@@ -13631,7 +13653,7 @@
           ],
           "count": 100,
           "pct": 14.9,
-          "score": 8.71
+          "score": 8.69
         },
         {
           "term": "bahas kamboja",
@@ -13641,7 +13663,7 @@
           ],
           "count": 33,
           "pct": 4.9,
-          "score": 8.62
+          "score": 8.61
         },
         {
           "term": "perusahaan",
@@ -14353,14 +14375,15 @@
         "VLRXy_UcImM",
         "6X9jghA9uO0",
         "Ci9EeW47jkE",
-        "Yk8PwfzFWtU"
+        "Yk8PwfzFWtU",
+        "9CsUiKY_j9A"
       ]
     },
     {
       "id": "employer_abuse",
       "name": "Employer Conflict / Abuse / Overwork",
-      "total_cases": 575,
-      "avg_views": 2284,
+      "total_cases": 577,
+      "avg_views": 2276,
       "highlight_terms": [
         "enggak dikasih makan",
         "tidak dikasih makan",
@@ -14411,7 +14434,7 @@
             "dikasih makan"
           ],
           "count": 96,
-          "pct": 16.8,
+          "pct": 16.7,
           "score": 9.04
         },
         {
@@ -14420,9 +14443,9 @@
             "mukul",
             "mukulnya"
           ],
-          "count": 80,
-          "pct": 14.0,
-          "score": 8.73
+          "count": 81,
+          "pct": 14.1,
+          "score": 8.84
         },
         {
           "term": "dipukulin",
@@ -14430,18 +14453,18 @@
             "dipukulin",
             "dipukulinnya"
           ],
-          "count": 78,
-          "pct": 13.6,
-          "score": 7.94
+          "count": 79,
+          "pct": 13.8,
+          "score": 8.03
         },
         {
           "term": "bentak",
           "variants": [
             "bentak"
           ],
-          "count": 74,
-          "pct": 12.9,
-          "score": 7.42
+          "count": 75,
+          "pct": 13.1,
+          "score": 7.53
         },
         {
           "term": "pelecehan seksual",
@@ -14459,7 +14482,7 @@
             "dilecehkannya"
           ],
           "count": 33,
-          "pct": 5.8,
+          "pct": 5.7,
           "score": 5.95
         },
         {
@@ -14468,9 +14491,9 @@
             "disiksa majikan",
             "disiksa majikannya"
           ],
-          "count": 12,
-          "pct": 2.1,
-          "score": 5.17
+          "count": 13,
+          "pct": 2.3,
+          "score": 5.43
         },
         {
           "term": "memar",
@@ -14483,6 +14506,18 @@
           "score": 5.14
         },
         {
+          "term": "dipukul majikan",
+          "variants": [
+            "dipukul majikan",
+            "dipukuli majikan",
+            "pukul majikannya",
+            "pukul majikan"
+          ],
+          "count": 17,
+          "pct": 3.0,
+          "score": 5.11
+        },
+        {
           "term": "tentang pelecehan",
           "variants": [
             "tentang pelecehan",
@@ -14491,18 +14526,6 @@
           "count": 11,
           "pct": 1.9,
           "score": 4.97
-        },
-        {
-          "term": "dipukul majikan",
-          "variants": [
-            "dipukul majikan",
-            "dipukuli majikan",
-            "pukul majikannya",
-            "pukul majikan"
-          ],
-          "count": 16,
-          "pct": 2.8,
-          "score": 4.87
         },
         {
           "term": "pemukulan",
@@ -14532,9 +14555,9 @@
             "kuat",
             "kuatnya"
           ],
-          "count": 225,
-          "pct": 39.3,
-          "score": 4.75
+          "count": 226,
+          "pct": 39.4,
+          "score": 4.78
         },
         {
           "term": "malam suruh",
@@ -15118,14 +15141,16 @@
         "0kDq7crxEz8",
         "EbKEAZdIpcg",
         "2SBCJIm7xyk",
-        "BNZ9dhpFB-w"
+        "BNZ9dhpFB-w",
+        "uNJhOPs0_L0",
+        "AR5sKJFnQjQ"
       ]
     },
     {
       "id": "missing_person",
       "name": "Missing Person / Hilang Kontak / Cari Keluarga",
-      "total_cases": 573,
-      "avg_views": 1731,
+      "total_cases": 575,
+      "avg_views": 1726,
       "highlight_terms": [
         "enggak ada kabar",
         "mencari keluarga",
@@ -15158,7 +15183,7 @@
           ],
           "count": 77,
           "pct": 13.5,
-          "score": 8.62
+          "score": 8.58
         },
         {
           "term": "ngasih kabar",
@@ -15178,7 +15203,7 @@
             "sedang mencarinya"
           ],
           "count": 55,
-          "pct": 9.7,
+          "pct": 9.6,
           "score": 6.59
         },
         {
@@ -15188,8 +15213,8 @@
             "nyarinya"
           ],
           "count": 245,
-          "pct": 43.1,
-          "score": 6.52
+          "pct": 42.9,
+          "score": 6.51
         },
         {
           "term": "foto",
@@ -15199,9 +15224,9 @@
             "fotomu",
             "fotoku"
           ],
-          "count": 234,
-          "pct": 41.1,
-          "score": 6.1
+          "count": 236,
+          "pct": 41.3,
+          "score": 6.18
         },
         {
           "term": "pegang fotonya",
@@ -15222,8 +15247,8 @@
             "menghubungiku"
           ],
           "count": 156,
-          "pct": 27.4,
-          "score": 5.75
+          "pct": 27.3,
+          "score": 5.74
         },
         {
           "term": "adik",
@@ -15233,9 +15258,9 @@
             "adikmu",
             "adikku"
           ],
-          "count": 204,
+          "count": 205,
           "pct": 35.9,
-          "score": 5.68
+          "score": 5.71
         },
         {
           "term": "dicari",
@@ -15243,8 +15268,8 @@
             "dicari"
           ],
           "count": 137,
-          "pct": 24.1,
-          "score": 5.66
+          "pct": 24.0,
+          "score": 5.65
         },
         {
           "term": "tuanya",
@@ -15252,7 +15277,7 @@
             "tuanya"
           ],
           "count": 120,
-          "pct": 21.1,
+          "pct": 21.0,
           "score": 5.65
         },
         {
@@ -15273,8 +15298,8 @@
             "terakhirmu"
           ],
           "count": 169,
-          "pct": 29.7,
-          "score": 5.46
+          "pct": 29.6,
+          "score": 5.45
         },
         {
           "term": "menghubungi keluarga",
@@ -15296,8 +15321,8 @@
             "kakakku"
           ],
           "count": 180,
-          "pct": 31.6,
-          "score": 5.25
+          "pct": 31.5,
+          "score": 5.24
         }
       ],
       "video_ids": [
@@ -15869,7 +15894,9 @@
         "wq39e6tNofk",
         "3d1WR-hET1Q",
         "Gz9kKXNzK6k",
-        "EhX6KSgAt3Y"
+        "EhX6KSgAt3Y",
+        "fw_pEzTdLjk",
+        "WVayqVl-Cfk"
       ]
     },
     {
@@ -15932,7 +15959,7 @@
           ],
           "count": 147,
           "pct": 39.9,
-          "score": 5.92
+          "score": 5.91
         },
         {
           "term": "masalah utang",
@@ -15942,7 +15969,7 @@
           ],
           "count": 47,
           "pct": 12.8,
-          "score": 5.45
+          "score": 5.44
         },
         {
           "term": "pinjam bank",
@@ -15974,7 +16001,7 @@
           ],
           "count": 25,
           "pct": 6.8,
-          "score": 4.94
+          "score": 4.92
         },
         {
           "term": "nagih",
@@ -15994,7 +16021,7 @@
           ],
           "count": 49,
           "pct": 13.3,
-          "score": 4.7
+          "score": 4.69
         },
         {
           "term": "pinjamin",
@@ -16013,7 +16040,7 @@
           ],
           "count": 45,
           "pct": 12.2,
-          "score": 4.34
+          "score": 4.35
         },
         {
           "term": "utang piutang",
@@ -16023,7 +16050,7 @@
           ],
           "count": 33,
           "pct": 9.0,
-          "score": 3.98
+          "score": 3.97
         },
         {
           "term": "minjamin",
@@ -16442,8 +16469,8 @@
     {
       "id": "pinjol_finance",
       "name": "Pinjol / Finance Loan / Rentenir",
-      "total_cases": 325,
-      "avg_views": 3632,
+      "total_cases": 326,
+      "avg_views": 3622,
       "highlight_terms": [
         "berhutang finance",
         "pinjaman online",
@@ -16472,9 +16499,9 @@
             "minjamnya",
             "minjem"
           ],
-          "count": 190,
-          "pct": 59.2,
-          "score": 10.13
+          "count": 191,
+          "pct": 59.3,
+          "score": 10.18
         },
         {
           "term": "utang rentenir",
@@ -16494,7 +16521,7 @@
             "utang bangnya"
           ],
           "count": 22,
-          "pct": 6.9,
+          "pct": 6.8,
           "score": 6.2
         },
         {
@@ -16541,8 +16568,8 @@
             "bungamu"
           ],
           "count": 59,
-          "pct": 18.4,
-          "score": 5.58
+          "pct": 18.3,
+          "score": 5.59
         },
         {
           "term": "tentang pinjol",
@@ -16569,7 +16596,7 @@
             "berani utang"
           ],
           "count": 14,
-          "pct": 4.4,
+          "pct": 4.3,
           "score": 5.35
         },
         {
@@ -16583,8 +16610,8 @@
             "minjam duit"
           ],
           "count": 71,
-          "pct": 22.1,
-          "score": 5.23
+          "pct": 22.0,
+          "score": 5.22
         },
         {
           "term": "bayar bunganya",
@@ -16597,17 +16624,14 @@
           "score": 5.07
         },
         {
-          "term": "masalah utang",
+          "term": "bayar bank",
           "variants": [
-            "masalah utang",
-            "masalah hutang",
-            "masalahnya utangmu",
-            "masalahku utang",
-            "masalah utangnya"
+            "bayar bank",
+            "bayar banknya"
           ],
-          "count": 44,
-          "pct": 13.7,
-          "score": 5.07
+          "count": 19,
+          "pct": 5.9,
+          "score": 5.06
         }
       ],
       "video_ids": [
@@ -16931,14 +16955,15 @@
         "HDXYWLfLNhw",
         "MDuXVZ72Zp4",
         "dw0C65hlwWQ",
-        "Gz9kKXNzK6k"
+        "Gz9kKXNzK6k",
+        "6Bc1P_orpBI"
       ]
     },
     {
       "id": "salary_dispute",
       "name": "Salary Unpaid / Underpaid / Uang Makan / Libur",
-      "total_cases": 272,
-      "avg_views": 2213,
+      "total_cases": 273,
+      "avg_views": 2205,
       "highlight_terms": [
         "gajian tidak dibayar",
         "gajian belum dibayar",
@@ -16982,7 +17007,7 @@
             "dapat long"
           ],
           "count": 58,
-          "pct": 21.6,
+          "pct": 21.5,
           "score": 11.1
         },
         {
@@ -17003,8 +17028,8 @@
             "long servisku"
           ],
           "count": 49,
-          "pct": 18.2,
-          "score": 9.53
+          "pct": 18.1,
+          "score": 9.52
         },
         {
           "term": "long serv",
@@ -17013,7 +17038,7 @@
             "long servnya"
           ],
           "count": 37,
-          "pct": 13.8,
+          "pct": 13.7,
           "score": 8.81
         },
         {
@@ -17023,7 +17048,7 @@
             "dikasihnya longnya"
           ],
           "count": 29,
-          "pct": 10.8,
+          "pct": 10.7,
           "score": 8.66
         },
         {
@@ -17032,7 +17057,7 @@
             "tentang long"
           ],
           "count": 23,
-          "pct": 8.6,
+          "pct": 8.5,
           "score": 7.86
         },
         {
@@ -17041,8 +17066,18 @@
             "memberikan long"
           ],
           "count": 19,
-          "pct": 7.1,
+          "pct": 7.0,
           "score": 7.18
+        },
+        {
+          "term": "pulang pergi",
+          "variants": [
+            "pulang pergi",
+            "pulang perginya"
+          ],
+          "count": 51,
+          "pct": 18.9,
+          "score": 6.85
         },
         {
           "term": "ngasih long",
@@ -17052,16 +17087,6 @@
           "count": 20,
           "pct": 7.4,
           "score": 6.74
-        },
-        {
-          "term": "pulang pergi",
-          "variants": [
-            "pulang pergi",
-            "pulang perginya"
-          ],
-          "count": 50,
-          "pct": 18.6,
-          "score": 6.73
         },
         {
           "term": "masalah long",
@@ -17091,23 +17116,23 @@
           "score": 5.83
         },
         {
-          "term": "wajib",
-          "variants": [
-            "wajib"
-          ],
-          "count": 99,
-          "pct": 36.8,
-          "score": 5.77
-        },
-        {
           "term": "berhak mendapatkan",
           "variants": [
             "berhak mendapatkan",
             "berhak mendapatkannya"
           ],
-          "count": 23,
-          "pct": 8.6,
-          "score": 5.55
+          "count": 24,
+          "pct": 8.9,
+          "score": 5.76
+        },
+        {
+          "term": "wajib",
+          "variants": [
+            "wajib"
+          ],
+          "count": 99,
+          "pct": 36.7,
+          "score": 5.76
         }
       ],
       "video_ids": [
@@ -17379,7 +17404,8 @@
         "-zQLhoV_lW4",
         "TlWVj1YFJL4",
         "2k7SHbjn_Yc",
-        "hiCf_1nrE6g"
+        "hiCf_1nrE6g",
+        "qPoisLwlNwc"
       ]
     },
     {
@@ -17430,7 +17456,7 @@
           ],
           "count": 30,
           "pct": 17.2,
-          "score": 5.56
+          "score": 5.54
         },
         {
           "term": "pakai baju",
