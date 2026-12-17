@@ -1792,41 +1792,6 @@
     }
     const loadedUnmatched = Math.max(0, loadedVids - loadedMatched);
 
-    els.cntAll.textContent = fmtNum(loadedVids);
-    els.cntMatched.textContent = fmtNum(loadedMatched);
-    els.cntUnmatched.textContent = fmtNum(loadedUnmatched);
-
-    const totalChunks = state.manifestChunks.length;
-    const loadedChunks = state.loadedChunkIndices.size;
-    const totalArchiveVids = (state.manifest && state.manifest.total_videos) || loadedVids;
-    const totalCases = (state.rankedData && state.rankedData.total_cases) || 0;
-
-    if (totalChunks > 0 && loadedChunks < totalChunks) {
-      els.headerStats.textContent =
-        fmtNum(loadedVids) + " / " + fmtNum(totalArchiveVids) + " " + t("videosWord") +
-        "  |  " + loadedChunks + "/" + totalChunks + " " + t("partsWord");
-    } else {
-      const covPct = loadedVids ? ((loadedMatched / loadedVids) * 100).toFixed(1) : "0.0";
-      els.headerStats.textContent =
-        fmtNum(loadedVids) + " " + t("videosWord") + "  |  " +
-        covPct + "% " + t("matchedWord") + "  |  " +
-        fmtNum(totalCases) + " " + t("casesWord");
-    }
-  }
-
-  function updateHeaderStatsText() {
-    if (!state.booted) {
-      els.headerStats.textContent = t("loadingLatest");
-      return;
-    }
-
-    const loadedVids = state.allVideos.length;
-    let loadedMatched = 0;
-    for (let i = 0; i < loadedVids; i++) {
-      if (state.allVideos[i]._matched) loadedMatched++;
-    }
-    const loadedUnmatched = Math.max(0, loadedVids - loadedMatched);
-
     const totalChunks = state.manifestChunks.length;
     const loadedChunks = state.loadedChunkIndices.size;
     const isPartial = totalChunks > 0 && loadedChunks < totalChunks;
@@ -1857,6 +1822,97 @@
         covPct + "% " + t("matchedWord") + "  |  " +
         fmtNum(totalCases) + " " + t("casesWord");
     }
+  }
+
+  function updateStatusBanner() {
+    const totalChunks = state.manifestChunks.length;
+    const loadedChunks = state.loadedChunkIndices.size;
+    const unloaded = getUnloadedIndices();
+
+    if (state.booted && !state.isBusy && unloaded.length === 0) {
+      els.statusBar.classList.add("hidden");
+      return;
+    }
+
+    els.statusBar.classList.remove("hidden");
+
+    if (!state.booted) {
+      els.statusTitle.textContent = t("statusInitialTitle");
+      els.statusDesc.textContent = t("statusInitialDesc");
+      els.statusHint.classList.add("hidden");
+      els.statusActions.classList.add("hidden");
+      els.statusProgressWrap.classList.remove("hidden");
+      return;
+    }
+
+    if (state.isBusy) {
+      els.statusTitle.textContent = t("statusBusyTitle")
+        .replace("{loaded}", String(loadedChunks))
+        .replace("{total}", String(totalChunks));
+      els.statusDesc.textContent = t("statusBusyDesc");
+      els.statusHint.classList.add("hidden");
+      els.statusActions.classList.remove("hidden");
+      els.loadNextChunkBtn.classList.add("hidden");
+      els.loadAllChunksBtn.classList.add("hidden");
+      els.stopLoadBtn.classList.remove("hidden");
+      els.stopLoadBtn.textContent = t("btnStop");
+      els.statusProgressWrap.classList.remove("hidden");
+      return;
+    }
+
+    const totalVids = (state.manifest && state.manifest.total_videos) || state.allVideos.length;
+    const dateSpan = getLoadedDateSpan();
+    const rangePart = dateSpan ? " (" + dateSpan + ")" : "";
+
+    els.statusTitle.textContent = t("statusPartialTitle")
+      .replace("{loaded}", String(loadedChunks))
+      .replace("{total}", String(totalChunks));
+    els.statusDesc.textContent = t("statusPartialDesc")
+      .replace("{loadedVids}", fmtNum(state.allVideos.length))
+      .replace("{totalVids}", fmtNum(totalVids))
+      .replace("{rangePart}", rangePart);
+
+    const hasSearch = Boolean(els.search.value.trim() || state.selectedChip || state.selectedYear !== "all");
+    if (state.selectedCaseId && state.caseById.has(state.selectedCaseId)) {
+      const catObj = state.caseById.get(state.selectedCaseId);
+      const catSet = new Set(catObj.video_ids || []);
+      let catLoaded = 0;
+      for (let i = 0; i < state.allVideos.length; i++) {
+        if (catSet.has(state.allVideos[i].id)) catLoaded++;
+      }
+      els.statusHint.textContent = t("statusHintCat")
+        .replace("{catTotal}", fmtNum(catSet.size))
+        .replace("{catLoaded}", fmtNum(catLoaded));
+      els.statusHint.classList.remove("hidden");
+    } else if (hasSearch) {
+      els.statusHint.textContent = t("statusHintSearch")
+        .replace("{loaded}", String(loadedChunks))
+        .replace("{total}", String(totalChunks));
+      els.statusHint.classList.remove("hidden");
+    } else {
+      els.statusHint.classList.add("hidden");
+    }
+
+    const nextChunk = state.manifestChunks[unloaded[0]];
+    const nextMb = estWireMB(nextChunk ? nextChunk.bytes : 0);
+    const remBytes = unloaded.reduce((sum, idx) => sum + ((state.manifestChunks[idx] && state.manifestChunks[idx].bytes) || 0), 0);
+    const remMb = estWireMB(remBytes);
+
+    els.loadNextChunkBtn.textContent = t("btnLoadNext").replace("{mb}", nextMb);
+    els.loadNextChunkBtn.classList.remove("hidden");
+
+    if (unloaded.length > 1) {
+      els.loadAllChunksBtn.textContent = t("btnLoadAll")
+        .replace("{rem}", String(unloaded.length))
+        .replace("{mb}", remMb);
+      els.loadAllChunksBtn.classList.remove("hidden");
+    } else {
+      els.loadAllChunksBtn.classList.add("hidden");
+    }
+
+    els.stopLoadBtn.classList.add("hidden");
+    els.statusActions.classList.remove("hidden");
+    els.statusProgressWrap.classList.add("hidden");
   }
 
   function updateStaticLabels() {
@@ -2207,17 +2263,10 @@
       const c = state.caseById.get(state.selectedCaseId);
       const totalAll = (state.rankedData && state.rankedData.total_cases) || 1;
       const share = ((c.total_cases || 0) / totalAll * 100).toFixed(1);
-      const totalVidsInCat = Array.isArray(c.video_ids) ? c.video_ids.length : 0;
-      const isPartial = state.booted && !isArchiveComplete();
-      const loadedInCat = isPartial ? (getLoadedCountsByCategory().get(c.id) || 0) : totalVidsInCat;
-      const vidPart = isPartial
-        ? fmtNum(loadedInCat) + "/" + fmtNum(totalVidsInCat) + " " + t("videosWord")
-        : fmtNum(totalVidsInCat) + " " + t("videosWord");
-
       els.ctxCatName.textContent = getCatName(c);
       els.ctxCatStats.textContent =
         fmtNum(c.total_cases || 0) + " " + t("casesWord") + " (" + share + "% " + t("shareWord") + ")  |  " +
-        vidPart + "  |  " +
+        fmtNum(c.video_ids ? c.video_ids.length : 0) + " " + t("videosWord") + "  |  " +
         t("avgViewsWord") + " " + fmtNum(c.avg_views || 0) + " " + t("viewsWord");
       renderUniqueKeywords(c);
       els.contextCard.classList.remove("hidden");
@@ -2300,27 +2349,6 @@
     runFilter();
   }
 
-  function syncCategoryUi(scrollMobilePill) {
-    updateScopeButtons();
-    renderCategoryLists(scrollMobilePill);
-
-    if (state.selectedCaseId && state.caseById.has(state.selectedCaseId)) {
-      const c = state.caseById.get(state.selectedCaseId);
-      const totalAll = (state.rankedData && state.rankedData.total_cases) || 1;
-      const share = ((c.total_cases || 0) / totalAll * 100).toFixed(1);
-      els.ctxCatName.textContent = getCatName(c);
-      els.ctxCatStats.textContent =
-        fmtNum(c.total_cases || 0) + " " + t("casesWord") + " (" + share + "% " + t("shareWord") + ")  |  " +
-        fmtNum(c.video_ids ? c.video_ids.length : 0) + " " + t("videosWord") + "  |  " +
-        t("avgViewsWord") + " " + fmtNum(c.avg_views || 0) + " " + t("viewsWord");
-      renderUniqueKeywords(c);
-      els.contextCard.classList.remove("hidden");
-    } else {
-      els.contextCard.classList.add("hidden");
-      els.uniqueKwWrap.classList.add("hidden");
-      els.uniqueKwStrip.innerHTML = "";
-    }
-  }
 
   function setMobileDrawer(open) {
     els.sidebar.classList.toggle("mobile-open", open);
