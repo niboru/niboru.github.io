@@ -665,6 +665,90 @@
     font-variant-numeric: tabular-nums;
   }
   .m-cat-pill.active span.cnt { color: var(--text-title); }
+  
+  /* ALWAYS-VISIBLE MOBILE HORIZONTAL SCROLL CUES (EDGE FADE + CHEVRON + 3PX TRACK) */
+  .mobile-pill-wrap {
+    position: relative;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .mobile-pill-wrap::before,
+  .mobile-pill-wrap::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 4px;
+    width: 34px;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0;
+    transition: opacity 0.18s ease;
+  }
+  .mobile-pill-wrap::before {
+    left: 0;
+    background: linear-gradient(to right, var(--bg-panel) 20%, transparent);
+  }
+  .mobile-pill-wrap::after {
+    right: 0;
+    width: 46px;
+    background: linear-gradient(to left, var(--bg-panel) 42%, transparent);
+  }
+  .mobile-pill-wrap.can-scroll-left::before { opacity: 1; }
+  .mobile-pill-wrap.can-scroll-right::after { opacity: 1; }
+
+  .mobile-pill-strip {
+    scrollbar-width: none;
+    padding-right: 34px;
+  }
+  .mobile-pill-strip::-webkit-scrollbar { display: none; }
+
+  .mobile-scroll-cue {
+    position: absolute;
+    right: 2px;
+    top: 50%;
+    transform: translateY(-56%);
+    z-index: 3;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid var(--border-active) !important;
+    background-color: var(--bg-card) !important;
+    color: var(--accent-blue) !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.15s ease;
+  }
+  .mobile-pill-wrap.can-scroll-right .mobile-scroll-cue {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .mobile-scroll-cue:active {
+    transform: translateY(-56%) scale(0.92);
+  }
+
+  .mobile-scroll-track {
+    position: relative;
+    height: 3px;
+    width: 100%;
+    margin-top: 5px;
+    border-radius: 99px;
+    background-color: var(--raw-bg);
+    overflow: hidden;
+  }
+  .mobile-scroll-thumb {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 28%;
+    border-radius: 99px;
+    background-color: var(--border-active);
+  }
 
   /* ZONE 3: RIGHT MAIN STREAM */
   .main-pane {
@@ -1518,7 +1602,13 @@
         <span class="sidebar-label" id="mobileCatLabel">Kategori</span>
         <button type="button" class="ctrl-btn" id="mobileDrawerBtn">Daftar Lengkap</button>
       </div>
-      <div id="mobileCatStrip" class="mobile-pill-strip" aria-label="Kategori"></div>
+      <div class="mobile-pill-wrap" id="mobilePillWrap">
+        <div id="mobileCatStrip" class="mobile-pill-strip" aria-label="Kategori"></div>
+        <button type="button" class="mobile-scroll-cue" id="mobileCatScrollHint" aria-label="Geser kategori ke kanan" title="Geser kategori ke kanan"></button>
+      </div>
+      <div class="mobile-scroll-track" id="mobileCatTrack" aria-hidden="true">
+        <div class="mobile-scroll-thumb" id="mobileCatThumb"></div>
+      </div>
     </div>
 
     <!-- ZONE 2: LEFT CATEGORY RAIL (DESKTOP) / FULL-SCREEN SHEET (MOBILE) -->
@@ -1630,6 +1720,7 @@
     up: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>',
     download: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>',
     filter: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>',
+    chevRight: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>',
     enFlag: '<svg width="16" height="11" viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg" style="border:1px solid rgba(128,128,128,0.4);border-radius:2px;vertical-align:middle;"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#ffffff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="3"/><path d="M30,0 v30 M0,15 h60" stroke="#ffffff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg>',
     idFlag: '<svg width="16" height="11" viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg" style="border:1px solid rgba(128,128,128,0.4);border-radius:2px;vertical-align:middle;"><rect width="60" height="15" fill="#e11d48"/><rect y="15" width="60" height="15" fill="#ffffff"/></svg>'
   };
@@ -1962,6 +2053,10 @@
     mobileSheetTitle: document.getElementById("mobileSheetTitle"),
     mobileCatLabel: document.getElementById("mobileCatLabel"),
     mobileCatStrip: document.getElementById("mobileCatStrip"),
+    mobilePillWrap: document.getElementById("mobilePillWrap"),
+    mobileCatScrollHint: document.getElementById("mobileCatScrollHint"),
+    mobileCatTrack: document.getElementById("mobileCatTrack"),
+    mobileCatThumb: document.getElementById("mobileCatThumb"),
     mobileDrawerBtn: document.getElementById("mobileDrawerBtn"),
     scopeHeading: document.getElementById("scopeHeading"),
     closeMobileDrawerBtn: document.getElementById("closeMobileDrawerBtn"),
@@ -2102,6 +2197,7 @@
     const scale = FONT_STEPS[state.fontStep];
     els.wrapper.style.setProperty("--font-scale", String(scale));
     els.fontReset.textContent = Math.round(scale * 100) + "%";
+    requestAnimationFrame(updateMobileStripScrollUi);
   }
 
   function escapeHtml(str) {
@@ -2577,6 +2673,33 @@
     return list;
   }
 
+  function updateMobileStripScrollUi() {
+    const strip = els.mobileCatStrip;
+    const wrap = els.mobilePillWrap;
+    const track = els.mobileCatTrack;
+    const thumb = els.mobileCatThumb;
+    if (!strip || !wrap || !track || !thumb) return;
+
+    const sw = strip.scrollWidth;
+    const cw = strip.clientWidth;
+    if (cw <= 0 || sw <= cw + 2) {
+      wrap.classList.remove("can-scroll-left", "can-scroll-right");
+      track.classList.add("hidden");
+      return;
+    }
+
+    const maxScroll = sw - cw;
+    const sl = strip.scrollLeft;
+    wrap.classList.toggle("can-scroll-left", sl > 6);
+    wrap.classList.toggle("can-scroll-right", sl < maxScroll - 6);
+
+    track.classList.remove("hidden");
+    const thumbPct = Math.max(18, Math.min(100, (cw / sw) * 100));
+    const leftPct = (sl / maxScroll) * (100 - thumbPct);
+    thumb.style.width = thumbPct.toFixed(1) + "%";
+    thumb.style.left = leftPct.toFixed(1) + "%";
+  }
+  
   function renderCategoryLists(scrollMobilePill) {
     const cats = getSortedCategories();
     if (!cats.length) {
@@ -2667,6 +2790,8 @@
       const activePill = els.mobileCatStrip.querySelector(".m-cat-pill.active");
       if (activePill) activePill.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
     }
+    
+    requestAnimationFrame(updateMobileStripScrollUi);
   }
 
   function updateScopeButtons() {
@@ -3493,6 +3618,13 @@
     els.clearSearchBtn.innerHTML = SVGS.close;
     els.exportCsvBtn.innerHTML = SVGS.download + "<span>CSV</span>";
     els.scrollTopBtn.innerHTML = SVGS.up;
+    
+    els.mobileCatScrollHint.innerHTML = SVGS.chevRight;
+    els.mobileCatScrollHint.addEventListener("click", () => {
+      els.mobileCatStrip.scrollBy({ left: 180, behavior: "smooth" });
+    });
+    els.mobileCatStrip.addEventListener("scroll", updateMobileStripScrollUi, { passive: true });
+    window.addEventListener("resize", updateMobileStripScrollUi, { passive: true });
 
     applyFontScale();
     updateStaticLabels();
