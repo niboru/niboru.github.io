@@ -2,7 +2,7 @@
 <html lang="id" class="theme-dark lang-mode-id">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="robots" content="noindex, nofollow, nosnippet" />
 <title>Arsip Riset Kasus Transkrip</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -96,17 +96,26 @@
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     transition: font-size 0.22s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  html { scroll-behavior: smooth; }
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
   body {
     margin: 0;
+    overflow-x: clip;
     background-color: var(--bg-base) !important;
     color: var(--text-main) !important;
     -webkit-font-smoothing: antialiased;
   }
+  body.drawer-open {
+    overflow: hidden;
+  }
 
   #appWrapper {
     width: 100%;
+    max-width: 100%;
     min-height: 100vh;
+    overflow-x: clip;
     background-color: var(--bg-base) !important;
     color: var(--text-main) !important;
     font-size: calc(0.95rem * var(--font-scale, 1));
@@ -148,6 +157,7 @@
     justify-content: center;
     gap: 5px;
     white-space: nowrap;
+    max-width: 100%;
     transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   }
   button.ctrl-btn:hover:not(:disabled), select.ctrl-select:hover {
@@ -190,7 +200,7 @@
     padding: 10px 16px;
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
     min-width: 0;
   }
   .brand-block {
@@ -212,7 +222,7 @@
   }
 
   .search-box-wrap {
-    flex: 1 1 300px;
+    flex: 1 1 280px;
     max-width: 520px;
     min-width: 0;
     position: relative;
@@ -229,7 +239,7 @@
   #searchInput {
     width: 100%;
     height: 36px;
-    padding: 0 58px 0 34px;
+    padding: 0 40px 0 34px;
     border-radius: 7px;
     font-size: calc(0.86rem * var(--font-scale, 1));
     font-weight: 500;
@@ -267,13 +277,20 @@
   }
   #clearSearchBtn:hover { color: var(--text-title) !important; background: var(--bg-card-hover) !important; }
 
-  .header-tools {
+  .header-extra-tools {
     display: flex;
     align-items: center;
     gap: 6px;
     margin-left: auto;
     flex-shrink: 0;
   }
+  .header-primary-tools {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  #mobileToolsBtn { display: none; }
   .font-group { display: flex; gap: 3px; }
   #fontReset {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -282,7 +299,7 @@
     padding: 0 6px;
   }
   #fontReset:hover { color: var(--accent-green) !important; }
-  #langToggle { padding: 0 9px; min-width: 58px; }
+  #langToggle { padding: 0 9px; min-width: 56px; }
 
   /* NON-BLOCKING YELLOW PARTIAL-ARCHIVE BANNER + ERROR BANNER */
   .banner-shell {
@@ -301,6 +318,8 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
+    max-width: 100%;
+    overflow: hidden;
   }
   .status-banner-row {
     display: flex;
@@ -308,9 +327,10 @@
     align-items: center;
     justify-content: space-between;
     gap: 10px;
+    min-width: 0;
   }
   .status-copy {
-    flex: 1 1 320px;
+    flex: 1 1 280px;
     min-width: 0;
   }
   .status-title {
@@ -318,6 +338,7 @@
     font-weight: 700;
     color: var(--amber-title) !important;
     line-height: 1.35;
+    overflow-wrap: break-word;
   }
   .status-desc {
     font-size: calc(0.79rem * var(--font-scale, 1));
@@ -325,6 +346,7 @@
     line-height: 1.45;
     margin-top: 2px;
     font-variant-numeric: tabular-nums;
+    overflow-wrap: break-word;
   }
   .status-hint {
     font-size: calc(0.76rem * var(--font-scale, 1));
@@ -332,21 +354,27 @@
     color: var(--amber-muted) !important;
     margin-top: 4px;
     line-height: 1.4;
+    overflow-wrap: break-word;
   }
   .status-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 6px;
-    flex-shrink: 0;
+    max-width: 100%;
+    min-width: 0;
   }
   button.ctrl-btn.amber-btn {
     background-color: var(--amber-btn-bg) !important;
     color: var(--amber-btn-text) !important;
     border-color: var(--amber-border) !important;
-    height: 30px;
-    padding: 0 11px;
+    min-height: 32px;
+    height: auto;
+    padding: 5px 11px;
     font-size: calc(0.76rem * var(--font-scale, 1));
+    white-space: normal;
+    text-align: center;
+    line-height: 1.3;
   }
   button.ctrl-btn.amber-btn:hover:not(:disabled) {
     background-color: var(--amber-btn-hover) !important;
@@ -392,6 +420,7 @@
     border-radius: 8px;
     padding: 12px 14px;
     font-size: calc(0.86rem * var(--font-scale, 1));
+    overflow-wrap: break-word;
   }
   .error-box code {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -416,7 +445,7 @@
     align-items: start;
   }
 
-  /* ZONE 2: LEFT SIDEBAR */
+  /* ZONE 2: LEFT SIDEBAR (DESKTOP) / FULL-SCREEN SHEET (MOBILE) */
   .sidebar {
     position: sticky;
     top: 68px;
@@ -427,6 +456,9 @@
     border: 1px solid var(--silver-border) !important;
     border-radius: 10px;
     overflow: hidden;
+  }
+  .mobile-sheet-header {
+    display: none;
   }
   .sidebar-section {
     padding: 10px 10px 8px;
@@ -455,7 +487,7 @@
 
   .scope-list {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 5px;
   }
   .scope-btn {
@@ -473,6 +505,7 @@
     font-size: calc(0.73rem * var(--font-scale, 1));
     font-weight: 600;
     transition: all 0.14s ease;
+    min-width: 0;
   }
   .scope-btn:hover {
     background-color: var(--bg-card-hover) !important;
@@ -536,6 +569,7 @@
     color: var(--text-title) !important;
     line-height: 1.3;
     min-width: 0;
+    overflow-wrap: break-word;
   }
   .cat-item.active .cat-item-name { color: var(--accent-green) !important; }
   .cat-item-rank {
@@ -582,16 +616,17 @@
     background-color: var(--bg-panel) !important;
     border: 1px solid var(--silver-border) !important;
     border-radius: 9px;
-    padding: 8px 10px;
-    margin-bottom: 12px;
+    padding: 9px 10px;
+    margin-bottom: 10px;
     min-width: 0;
+    max-width: 100%;
   }
   .mobile-cat-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
   }
   .mobile-pill-strip {
     display: flex;
@@ -600,7 +635,7 @@
     overflow-x: auto;
     overflow-y: hidden;
     white-space: nowrap;
-    padding-bottom: 6px;
+    padding-bottom: 4px;
     min-width: 0;
     max-width: 100%;
     -webkit-overflow-scrolling: touch;
@@ -609,10 +644,10 @@
     flex: 0 0 auto;
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    padding: 5px 10px;
+    gap: 6px;
+    padding: 6px 11px;
     border-radius: 99px;
-    font-size: calc(0.76rem * var(--font-scale, 1));
+    font-size: calc(0.82rem * var(--font-scale, 1));
     font-weight: 600;
     background-color: var(--bg-card) !important;
     color: var(--text-main) !important;
@@ -625,7 +660,7 @@
     border-color: var(--border-active) !important;
   }
   .m-cat-pill span.cnt {
-    font-size: calc(0.69rem * var(--font-scale, 1));
+    font-size: calc(0.75rem * var(--font-scale, 1));
     color: var(--text-muted);
     font-variant-numeric: tabular-nums;
   }
@@ -634,6 +669,7 @@
   /* ZONE 3: RIGHT MAIN STREAM */
   .main-pane {
     min-width: 0;
+    max-width: 100%;
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -647,6 +683,7 @@
     border-radius: 10px;
     padding: 13px 15px;
     min-width: 0;
+    max-width: 100%;
   }
   .context-head {
     display: flex;
@@ -683,11 +720,13 @@
     font-weight: 700;
     color: var(--text-title) !important;
     line-height: 1.3;
+    overflow-wrap: break-word;
   }
   .context-stats {
     font-size: calc(0.77rem * var(--font-scale, 1));
     color: var(--text-muted) !important;
     font-variant-numeric: tabular-nums;
+    overflow-wrap: break-word;
   }
   .context-actions {
     display: flex;
@@ -772,6 +811,8 @@
     align-items: center;
     justify-content: space-between;
     gap: 10px;
+    min-width: 0;
+    max-width: 100%;
   }
   .filter-left {
     display: flex;
@@ -780,6 +821,13 @@
     gap: 8px;
     min-width: 0;
   }
+  .filter-summary-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  #mobileFilterBtn { display: none; }
   .result-summary {
     font-size: calc(0.84rem * var(--font-scale, 1));
     font-weight: 600;
@@ -804,6 +852,7 @@
     color: var(--text-title) !important;
     border: 1px solid var(--border-active) !important;
     cursor: pointer;
+    max-width: 100%;
   }
   .filter-pill.pill-search {
     background-color: var(--mark-bg) !important;
@@ -818,6 +867,7 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 6px;
+    min-width: 0;
   }
 
   /* VIDEO CARDS */
@@ -825,6 +875,7 @@
     display: flex;
     flex-direction: column;
     gap: 12px;
+    min-width: 0;
   }
   .video-card {
     background-color: var(--bg-card) !important;
@@ -833,6 +884,9 @@
     padding: 14px 16px;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.10);
     transition: border-color 0.18s ease, background-color 0.15s ease;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
   }
   .video-card:hover,
   .video-card.is-open {
@@ -867,6 +921,7 @@
     font-weight: 700;
     line-height: 1.4;
     margin-bottom: 8px;
+    overflow-wrap: anywhere;
   }
   .card-title a {
     color: var(--text-title) !important;
@@ -897,6 +952,9 @@
     color: var(--text-muted) !important;
     border: 1px solid rgba(128, 128, 128, 0.28) !important;
     cursor: pointer;
+    max-width: 100%;
+    white-space: normal;
+    text-align: left;
     transition: all 0.14s ease;
   }
   .ghost-tag:hover {
@@ -925,6 +983,7 @@
     font-size: calc(0.86rem * var(--font-scale, 1));
     color: var(--text-main) !important;
     line-height: 1.55;
+    overflow-wrap: anywhere;
   }
   .snippet.snippet-cat {
     border-left-color: var(--accent-green) !important;
@@ -992,11 +1051,12 @@
 
   .empty-state {
     text-align: center;
-    padding: 36px 20px;
+    padding: 32px 16px;
     background-color: var(--bg-panel) !important;
     border: 1px dashed var(--silver-border) !important;
     border-radius: 10px;
     color: var(--text-muted) !important;
+    overflow-wrap: break-word;
   }
   .empty-actions {
     margin-top: 12px;
@@ -1006,7 +1066,7 @@
     gap: 8px;
   }
   .load-more-wrap { text-align: center; margin-top: 8px; }
-  #loadMoreBtn { height: 36px; padding: 0 18px; }
+  #loadMoreBtn { height: 38px; padding: 0 18px; }
 
   /* FLOATING TOP BUTTON */
   #scrollTopBtn {
@@ -1041,38 +1101,350 @@
 
   .hidden { display: none !important; }
 
-  /* RESPONSIVE BREAKPOINT (<= 850px) */
+  /* =========================================================
+     SMARTPHONE REDESIGN (<= 850px): CLEAN, READABLE, ZERO OVERFLOW
+     ========================================================= */
   @media screen and (max-width: 850px) {
+    #appWrapper {
+      font-size: calc(1rem * var(--font-scale, 1));
+    }
+
+    /* Compact 2-row sticky header; extra tools tuck into Aa tray */
     .header-inner {
       flex-wrap: wrap;
-      padding: 8px 10px;
+      padding: 8px 12px 10px;
       gap: 8px;
     }
-    .brand-block { flex: 1 1 auto; }
-    .search-box-wrap { order: 3; flex: 1 1 100%; max-width: 100%; }
-    .header-tools { order: 2; }
-    .kbd-hint { display: none; }
-    .banner-shell { padding: 0 10px; }
-    .status-banner { padding: 10px 11px; }
-    .workspace {
-      grid-template-columns: 1fr;
-      padding: 10px 10px 72px;
-      gap: 0;
+    .brand-block {
+      order: 1;
+      flex: 1 1 0;
+      min-width: 0;
     }
+    .brand-title {
+      font-size: calc(0.98rem * var(--font-scale, 1));
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: calc(0.76rem * var(--font-scale, 1));
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .header-primary-tools {
+      order: 2;
+      gap: 5px;
+    }
+    #mobileToolsBtn {
+      display: inline-flex;
+      padding: 0 9px;
+      height: 34px;
+      font-size: calc(0.8rem * var(--font-scale, 1));
+    }
+    #langToggle {
+      height: 34px;
+      min-width: 50px;
+      padding: 0 7px;
+      font-size: calc(0.78rem * var(--font-scale, 1));
+    }
+    #themeToggle {
+      width: 34px;
+      height: 34px;
+    }
+    .header-extra-tools {
+      display: none;
+      order: 3;
+      width: 100%;
+      margin-left: 0;
+      padding-top: 6px;
+      border-top: 1px solid var(--border-color);
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .header-inner.show-extra-tools .header-extra-tools {
+      display: flex;
+    }
+    .header-extra-tools .ctrl-btn {
+      height: 36px;
+      font-size: calc(0.84rem * var(--font-scale, 1));
+    }
+    .search-box-wrap {
+      order: 4;
+      flex: 1 1 100%;
+      max-width: 100%;
+    }
+    #searchInput {
+      height: 40px;
+      font-size: 16px;
+      padding: 0 38px 0 36px;
+    }
+    .kbd-hint { display: none; }
+
+    /* Yellow partial-archive banner: stacked full-width buttons, zero bleed */
+    .banner-shell {
+      padding: 0 12px;
+    }
+    .status-banner {
+      margin-top: 10px;
+      padding: 11px 12px;
+      gap: 10px;
+    }
+    .status-banner-row {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+    }
+    .status-copy {
+      flex: none;
+      width: 100%;
+    }
+    .status-title {
+      font-size: calc(0.9rem * var(--font-scale, 1));
+    }
+    .status-desc {
+      font-size: calc(0.84rem * var(--font-scale, 1));
+    }
+    .status-hint {
+      font-size: calc(0.82rem * var(--font-scale, 1));
+    }
+    .status-actions {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 7px;
+    }
+    button.ctrl-btn.amber-btn,
+    #stopLoadBtn {
+      width: 100%;
+      min-height: 40px;
+      height: auto;
+      padding: 8px 12px;
+      font-size: calc(0.85rem * var(--font-scale, 1));
+      white-space: normal;
+      line-height: 1.3;
+    }
+    .empty-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    /* Single-column zero-overflow workspace */
+    .workspace {
+      display: block;
+      padding: 10px 12px 76px;
+    }
+    .mobile-cat-bar {
+      display: block;
+      padding: 10px 11px;
+      margin-bottom: 10px;
+    }
+    .mobile-cat-head .sidebar-label {
+      font-size: calc(0.78rem * var(--font-scale, 1));
+    }
+    #mobileDrawerBtn {
+      height: 32px !important;
+      padding: 0 11px !important;
+      font-size: calc(0.82rem * var(--font-scale, 1));
+    }
+    .m-cat-pill {
+      padding: 7px 12px;
+      font-size: calc(0.84rem * var(--font-scale, 1));
+    }
+    .m-cat-pill span.cnt {
+      font-size: calc(0.78rem * var(--font-scale, 1));
+    }
+
+    /* Full-screen readable "Daftar Lengkap" category sheet */
     .sidebar { display: none; }
     .sidebar.mobile-open {
       display: flex;
       position: fixed;
-      inset: 58px 10px 14px 10px;
-      top: 58px;
+      inset: 0;
+      top: 0;
+      width: 100%;
+      height: 100dvh;
       max-height: none;
-      z-index: 500;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      border-radius: 0;
+      border: none !important;
+      z-index: 1200;
+      box-shadow: none;
     }
-    .mobile-cat-bar { display: block; }
-    .ukw-block { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .sidebar.mobile-open .mobile-sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      background-color: var(--bg-panel) !important;
+      border-bottom: 1px solid var(--silver-border);
+      flex-shrink: 0;
+    }
+    .mobile-sheet-title {
+      font-size: calc(1rem * var(--font-scale, 1));
+      font-weight: 700;
+      color: var(--text-title) !important;
+    }
+    #closeMobileDrawerBtn {
+      height: 36px !important;
+      padding: 0 14px !important;
+      font-size: calc(0.86rem * var(--font-scale, 1));
+    }
+    .sidebar.mobile-open .sidebar-section {
+      padding: 10px 14px;
+    }
+    .sidebar.mobile-open .sidebar-label {
+      font-size: calc(0.78rem * var(--font-scale, 1));
+    }
+    .sidebar.mobile-open #catSortSelect {
+      height: 34px;
+      padding: 0 10px;
+      font-size: calc(0.84rem * var(--font-scale, 1));
+    }
+    .sidebar.mobile-open .scope-btn {
+      padding: 9px 6px;
+      font-size: calc(0.84rem * var(--font-scale, 1));
+      gap: 3px;
+    }
+    .sidebar.mobile-open .scope-btn .scope-cnt {
+      font-size: calc(0.76rem * var(--font-scale, 1));
+    }
+    .sidebar.mobile-open .cat-list {
+      padding: 10px 14px 28px;
+      gap: 8px;
+    }
+    .sidebar.mobile-open .cat-item {
+      padding: 12px 12px;
+      gap: 6px;
+    }
+    .sidebar.mobile-open .cat-item-name {
+      font-size: calc(0.95rem * var(--font-scale, 1));
+      line-height: 1.35;
+    }
+    .sidebar.mobile-open .cat-item-rank {
+      font-size: calc(0.82rem * var(--font-scale, 1));
+    }
+    .sidebar.mobile-open .cat-item-count {
+      font-size: calc(0.86rem * var(--font-scale, 1));
+    }
+    .sidebar.mobile-open .cat-item-meta {
+      font-size: calc(0.8rem * var(--font-scale, 1));
+    }
+
+    /* Active Category Context Card */
+    .context-card {
+      padding: 12px;
+    }
+    .context-name {
+      font-size: calc(1rem * var(--font-scale, 1));
+    }
+    .context-stats {
+      font-size: calc(0.83rem * var(--font-scale, 1));
+    }
+    .context-actions {
+      width: 100%;
+    }
+    .context-actions .ctrl-btn {
+      flex: 1 1 auto;
+      height: 36px;
+      font-size: calc(0.82rem * var(--font-scale, 1));
+    }
+    .ukw-block {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
     .ukw-strip { width: 100%; }
-    #scrollTopBtn { width: 34px; height: 34px; bottom: 14px; right: 14px; }
+    .ukw-chip {
+      padding: 6px 11px;
+      font-size: calc(0.82rem * var(--font-scale, 1));
+    }
+
+    /* Collapsible Filter Strip on Mobile */
+    .filter-strip {
+      flex-direction: column;
+      align-items: stretch;
+      padding: 10px 12px;
+      gap: 8px;
+    }
+    .filter-left {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+    }
+    .filter-summary-row {
+      justify-content: space-between;
+      width: 100%;
+    }
+    .result-summary {
+      font-size: calc(0.9rem * var(--font-scale, 1));
+    }
+    #mobileFilterBtn {
+      display: inline-flex;
+      height: 34px;
+      padding: 0 11px;
+      font-size: calc(0.82rem * var(--font-scale, 1));
+    }
+    .filter-pill {
+      padding: 4px 10px;
+      font-size: calc(0.78rem * var(--font-scale, 1));
+    }
+    .filter-right {
+      display: none;
+      width: 100%;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-color);
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .filter-strip.filters-open .filter-right {
+      display: grid;
+    }
+    .filter-right select.ctrl-select {
+      width: 100%;
+      height: 38px;
+      font-size: calc(0.86rem * var(--font-scale, 1));
+    }
+    #sortSelect {
+      grid-column: 1 / -1;
+    }
+    #resetAllBtn {
+      grid-column: 1 / -1;
+      width: 100%;
+      height: 36px;
+      font-size: calc(0.84rem * var(--font-scale, 1));
+    }
+
+    /* Readable Touch-Friendly Video Cards */
+    .video-card {
+      padding: 13px 12px;
+    }
+    .meta-facts {
+      font-size: calc(0.78rem * var(--font-scale, 1));
+      gap: 8px;
+    }
+    .card-title {
+      font-size: calc(1.03rem * var(--font-scale, 1));
+    }
+    .ghost-tag {
+      font-size: calc(0.75rem * var(--font-scale, 1));
+      padding: 3px 8px;
+    }
+    .snippet {
+      font-size: calc(0.91rem * var(--font-scale, 1));
+    }
+    .card-actions .ctrl-btn {
+      height: 36px;
+      padding: 0 11px;
+      font-size: calc(0.82rem * var(--font-scale, 1));
+    }
+    .full-text {
+      font-size: calc(0.92rem * var(--font-scale, 1));
+      padding: 12px;
+    }
+    #scrollTopBtn { width: 38px; height: 38px; bottom: 16px; right: 14px; }
   }
 </style>
 </head>
@@ -1080,7 +1452,7 @@
 
 <div id="appWrapper" class="theme-dark lang-mode-id">
   <header class="app-header" id="appHeader">
-    <div class="header-inner">
+    <div class="header-inner" id="headerInner">
       <div class="brand-block">
         <div class="brand-title" id="brandTitle">Arsip Riset Kasus</div>
         <div id="headerStats" class="brand-sub">Memuat arsip terbaru...</div>
@@ -1093,13 +1465,17 @@
         <button type="button" class="ctrl-btn hidden" id="clearSearchBtn" aria-label="Hapus pencarian" title="Hapus pencarian"></button>
       </div>
 
-      <div class="header-tools">
+      <div class="header-extra-tools" id="headerExtraTools">
         <button type="button" class="ctrl-btn" id="exportCsvBtn" title="Ekspor video yang difilter ke CSV">CSV</button>
         <div class="font-group">
           <button type="button" class="ctrl-btn" id="fontDec" aria-label="Perkecil teks" title="Perkecil ukuran teks">A&minus;</button>
           <button type="button" class="ctrl-btn" id="fontReset" aria-label="Reset ukuran teks" title="Kembalikan ukuran teks ke 100%">100%</button>
           <button type="button" class="ctrl-btn" id="fontInc" aria-label="Perbesar teks" title="Perbesar ukuran teks">A+</button>
         </div>
+      </div>
+
+      <div class="header-primary-tools">
+        <button type="button" class="ctrl-btn" id="mobileToolsBtn" aria-expanded="false" aria-label="Ukuran teks &amp; ekspor CSV" title="Ukuran teks &amp; ekspor CSV">Aa</button>
         <button type="button" class="ctrl-btn" id="langToggle" aria-label="Ganti bahasa ke Inggris (EN)" title="Ganti bahasa ke Inggris (EN)"></button>
         <button type="button" class="ctrl-btn icon-only" id="themeToggle" aria-label="Ganti ke tema terang Warm Paper" title="Ganti ke tema terang Warm Paper"></button>
       </div>
@@ -1140,17 +1516,21 @@
     <div class="mobile-cat-bar" id="mobileCatBar">
       <div class="mobile-cat-head">
         <span class="sidebar-label" id="mobileCatLabel">Kategori</span>
-        <button type="button" class="ctrl-btn" id="mobileDrawerBtn" style="height:26px;padding:0 8px;">Daftar Lengkap</button>
+        <button type="button" class="ctrl-btn" id="mobileDrawerBtn">Daftar Lengkap</button>
       </div>
       <div id="mobileCatStrip" class="mobile-pill-strip" aria-label="Kategori"></div>
     </div>
 
-    <!-- ZONE 2: LEFT CATEGORY RAIL -->
+    <!-- ZONE 2: LEFT CATEGORY RAIL (DESKTOP) / FULL-SCREEN SHEET (MOBILE) -->
     <aside class="sidebar" id="sidebar" aria-label="Cakupan arsip dan kategori kasus">
+      <div class="mobile-sheet-header">
+        <span class="mobile-sheet-title" id="mobileSheetTitle">Daftar Kategori</span>
+        <button type="button" class="ctrl-btn" id="closeMobileDrawerBtn">Tutup</button>
+      </div>
+
       <div class="sidebar-section">
         <div class="sidebar-heading-row">
           <span class="sidebar-label" id="scopeHeading">Cakupan</span>
-          <button type="button" class="ctrl-btn ghost hidden" id="closeMobileDrawerBtn" style="height:22px;padding:0 6px;">Tutup</button>
         </div>
         <div class="scope-list" id="scopeList">
           <button type="button" class="scope-btn active" data-scope="all">
@@ -1204,10 +1584,13 @@
 
       <div class="filter-strip" id="filterStrip">
         <div class="filter-left">
-          <span id="resultSummary" class="result-summary">Memuat arsip terbaru...</span>
+          <div class="filter-summary-row">
+            <span id="resultSummary" class="result-summary">Memuat arsip terbaru...</span>
+            <button type="button" class="ctrl-btn" id="mobileFilterBtn" aria-expanded="false">Filter &amp; Urut</button>
+          </div>
           <div id="activePills" class="active-pills"></div>
         </div>
-        <div class="filter-right">
+        <div class="filter-right" id="filterRight">
           <select id="yearSelect" class="ctrl-select" aria-label="Filter tahun"></select>
           <select id="durSelect" class="ctrl-select" aria-label="Filter durasi"></select>
           <select id="sortSelect" class="ctrl-select" aria-label="Urutkan video"></select>
@@ -1246,6 +1629,7 @@
     play: '<svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>',
     up: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>',
     download: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>',
+    filter: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>',
     enFlag: '<svg width="16" height="11" viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg" style="border:1px solid rgba(128,128,128,0.4);border-radius:2px;vertical-align:middle;"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#ffffff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="3"/><path d="M30,0 v30 M0,15 h60" stroke="#ffffff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg>',
     idFlag: '<svg width="16" height="11" viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg" style="border:1px solid rgba(128,128,128,0.4);border-radius:2px;vertical-align:middle;"><rect width="60" height="15" fill="#e11d48"/><rect y="15" width="60" height="15" fill="#ffffff"/></svg>'
   };
@@ -1326,12 +1710,12 @@
       indexingChunk: "Menyiapkan indeks pencarian ({done}/{total} video)...",
       statusInitialTitle: "Memuat arsip terbaru...",
       statusInitialDesc: "Mengambil bagian transkrip terbaru terlebih dahulu agar cepat dibuka dan hemat kuota.",
-      statusPartialTitle: "Arsip belum lengkap — baru memuat {loaded}/{total} bagian terbaru",
-      statusPartialDesc: "Menampilkan {loadedVids} dari {totalVids} video{rangePart}. Hemat kuota: bagian lebih lama hanya diunduh saat diminta dan tersimpan permanen di perangkat.",
-      statusBusyTitle: "Sedang memuat bagian arsip tambahan ({loaded}/{total} selesai)...",
+      statusPartialTitle: "Arsip belum lengkap ({loaded}/{total} bagian terbaru)",
+      statusPartialDesc: "Memuat {loadedVids} dari {totalVids} video{rangePart}. Arsip lama dimuat sesuai permintaan & tersimpan di perangkat.",
+      statusBusyTitle: "Memuat arsip tambahan ({loaded}/{total} selesai)...",
       statusBusyDesc: "Anda tetap bisa membaca dan mencari video yang sudah dimuat sambil menunggu.",
-      statusHintCat: "Kategori ini memiliki total {catTotal} video di seluruh arsip ({catLoaded} sudah dimuat). Muat bagian lama untuk melihat sisanya.",
-      statusHintSearch: "Pencarian/filter ini baru memeriksa {loaded}/{total} bagian terbaru. Muat bagian lama jika hasil belum ditemukan.",
+      statusHintCat: "Kategori ini punya {catTotal} video di seluruh arsip ({catLoaded} sudah dimuat). Muat bagian lama untuk sisanya.",
+      statusHintSearch: "Pencarian ini baru memeriksa {loaded}/{total} bagian terbaru. Muat bagian lama jika hasil belum muncul.",
       btnLoadNext: "Muat +1 Bagian Lama (~{mb} MB)",
       btnLoadAll: "Muat Semua Sisa ({rem} bagian, ~{mb} MB)",
       btnStop: "Hentikan",
@@ -1339,8 +1723,11 @@
       dateJoiner: " s/d ",
       loadFailed: "Gagal memuat arsip",
       retryBtn: "Coba Lagi",
-      searchPlaceholder: 'Cari transkrip & judul (pakai "frasa" atau -kecuali)...',
+      searchPlaceholder: 'Cari transkrip & judul ("frasa" atau -kecuali)...',
       clearSearch: "Hapus pencarian",
+      mobileToolsTitle: "Ukuran teks & ekspor CSV",
+      mobileFilterBtn: "Filter & Urut",
+      mobileSheetTitle: "Pilih Kategori & Cakupan",
       exportCsvTitle: "Ekspor video yang difilter ke CSV",
       fontDecTitle: "Perkecil ukuran teks",
       fontResTitle: "Kembalikan ukuran teks ke 100%",
@@ -1407,7 +1794,7 @@
       loadMore: "Muat Lebih Banyak",
       filterByPrefix: "Saring berdasarkan ",
       errTitle: "Gagal memuat data arsip.",
-      errHint: "Periksa koneksi internet Anda lalu klik <strong>Coba Lagi</strong>. Jika dijalankan lokal, pastikan <code>manifest_yuni.json tersedia.</code>.",
+      errHint: "Periksa koneksi internet Anda lalu klik <strong>Coba Lagi</strong>. Jika dijalankan lokal, pastikan <code>manifest_yuni.json</code> tersedia.",
       csvHeaders: ["No", "Tanggal", "Durasi", "Detik", "Tayangan", "Kategori", "Judul", "URL"]
     },
     en: {
@@ -1420,12 +1807,12 @@
       indexingChunk: "Preparing search index ({done}/{total} videos)...",
       statusInitialTitle: "Loading newest archive chunk...",
       statusInitialDesc: "Fetching the newest transcripts first for quick startup and lower mobile bandwidth.",
-      statusPartialTitle: "Partial archive — {loaded}/{total} newest chunks loaded",
-      statusPartialDesc: "Showing {loadedVids} of {totalVids} videos{rangePart}. Bandwidth saver: older chunks load on demand and stay cached on your device.",
+      statusPartialTitle: "Partial archive ({loaded}/{total} newest chunks)",
+      statusPartialDesc: "Loaded {loadedVids} of {totalVids} videos{rangePart}. Older chunks load on demand & stay cached on your device.",
       statusBusyTitle: "Loading additional archive chunks ({loaded}/{total} done)...",
       statusBusyDesc: "You can keep browsing and searching loaded videos while this finishes.",
-      statusHintCat: "This category has {catTotal} total videos across the full archive ({catLoaded} loaded so far). Load older chunks to see the rest.",
-      statusHintSearch: "This search/filter only checks the {loaded}/{total} newest chunks loaded so far. Load older chunks if you do not see older matches.",
+      statusHintCat: "This category has {catTotal} videos across the full archive ({catLoaded} loaded so far). Load older chunks to see the rest.",
+      statusHintSearch: "This search only checks the {loaded}/{total} newest chunks loaded so far. Load older chunks if you do not see older matches.",
       btnLoadNext: "Load +1 Older Chunk (~{mb} MB)",
       btnLoadAll: "Load All Remaining ({rem} chunks, ~{mb} MB)",
       btnStop: "Stop",
@@ -1433,8 +1820,11 @@
       dateJoiner: " to ",
       loadFailed: "Archive load failed",
       retryBtn: "Retry",
-      searchPlaceholder: 'Search transcripts & titles (use "quotes" or -exclude)...',
+      searchPlaceholder: 'Search transcripts & titles ("quotes" or -exclude)...',
       clearSearch: "Clear search",
+      mobileToolsTitle: "Text size & CSV export",
+      mobileFilterBtn: "Filter & Sort",
+      mobileSheetTitle: "Categories & Scope",
       exportCsvTitle: "Export filtered videos to CSV",
       fontDecTitle: "Decrease text size",
       fontResTitle: "Reset text size to 100%",
@@ -1501,7 +1891,7 @@
       loadMore: "Load More Videos",
       filterByPrefix: "Filter by ",
       errTitle: "Unable to load archive data.",
-      errHint: "Check your internet connection and tap <strong>Retry</strong>. If running locally, confirm <code>manifest_yuni.json exists.</code>.",
+      errHint: "Check your internet connection and tap <strong>Retry</strong>. If running locally, confirm <code>manifest_yuni.json</code> exists.",
       csvHeaders: ["Num", "Date", "Duration", "DurationSec", "Views", "Categories", "Title", "URL"]
     }
   };
@@ -1541,12 +1931,14 @@
 
   const els = {
     wrapper: document.getElementById("appWrapper"),
+    headerInner: document.getElementById("headerInner"),
     brandTitle: document.getElementById("brandTitle"),
     headerStats: document.getElementById("headerStats"),
     searchIconSlot: document.getElementById("searchIconSlot"),
     search: document.getElementById("searchInput"),
     kbdHint: document.getElementById("kbdHint"),
     clearSearchBtn: document.getElementById("clearSearchBtn"),
+    mobileToolsBtn: document.getElementById("mobileToolsBtn"),
     exportCsvBtn: document.getElementById("exportCsvBtn"),
     fontDec: document.getElementById("fontDec"),
     fontReset: document.getElementById("fontReset"),
@@ -1567,6 +1959,7 @@
     statusProgressFill: document.getElementById("statusProgressFill"),
     errorBox: document.getElementById("errorBox"),
     sidebar: document.getElementById("sidebar"),
+    mobileSheetTitle: document.getElementById("mobileSheetTitle"),
     mobileCatLabel: document.getElementById("mobileCatLabel"),
     mobileCatStrip: document.getElementById("mobileCatStrip"),
     mobileDrawerBtn: document.getElementById("mobileDrawerBtn"),
@@ -1591,7 +1984,9 @@
     ukwLabel: document.getElementById("ukwLabel"),
     uniqueKwWrap: document.getElementById("uniqueKwWrap"),
     uniqueKwStrip: document.getElementById("uniqueKwStrip"),
+    filterStrip: document.getElementById("filterStrip"),
     resultSummary: document.getElementById("resultSummary"),
+    mobileFilterBtn: document.getElementById("mobileFilterBtn"),
     activePills: document.getElementById("activePills"),
     yearSelect: document.getElementById("yearSelect"),
     durSelect: document.getElementById("durSelect"),
@@ -1778,7 +2173,7 @@
     }
     return map;
   }
-  
+
   function updateHeaderStatsText() {
     if (!state.booted) {
       els.headerStats.textContent = t("loadingLatest");
@@ -1808,8 +2203,8 @@
       els.catHeading.textContent = t("catHeading") + " · " + loadedChunks + "/" + totalChunks;
       els.mobileCatLabel.textContent = t("mobileCatLabel") + " (" + loadedChunks + "/" + totalChunks + ")";
       els.headerStats.textContent =
-        fmtNum(loadedVids) + " / " + fmtNum(totalArchiveVids) + " " + t("videosWord") +
-        "  |  " + loadedChunks + "/" + totalChunks + " " + t("partsWord");
+        fmtNum(loadedVids) + "/" + fmtNum(totalArchiveVids) + " " + t("videosWord") +
+        " · " + loadedChunks + "/" + totalChunks + " " + t("partsWord");
     } else {
       els.cntAll.textContent = fmtNum(loadedVids);
       els.cntMatched.textContent = fmtNum(loadedMatched);
@@ -1818,8 +2213,8 @@
       els.mobileCatLabel.textContent = t("mobileCatLabel");
       const covPct = loadedVids ? ((loadedMatched / loadedVids) * 100).toFixed(1) : "0.0";
       els.headerStats.textContent =
-        fmtNum(loadedVids) + " " + t("videosWord") + "  |  " +
-        covPct + "% " + t("matchedWord") + "  |  " +
+        fmtNum(loadedVids) + " " + t("videosWord") + " · " +
+        covPct + "% " + t("matchedWord") + " · " +
         fmtNum(totalCases) + " " + t("casesWord");
     }
   }
@@ -1829,6 +2224,7 @@
     const loadedChunks = state.loadedChunkIndices.size;
     const unloaded = getUnloadedIndices();
 
+    // Hide yellow banner completely once full archive is loaded and idle
     if (state.booted && !state.isBusy && unloaded.length === 0) {
       els.statusBar.classList.add("hidden");
       return;
@@ -1860,6 +2256,7 @@
       return;
     }
 
+    // Idle & Partial state -> show clear yellow info bar + on-demand buttons
     const totalVids = (state.manifest && state.manifest.total_videos) || state.allVideos.length;
     const dateSpan = getLoadedDateSpan();
     const rangePart = dateSpan ? " (" + dateSpan + ")" : "";
@@ -1872,6 +2269,7 @@
       .replace("{totalVids}", fmtNum(totalVids))
       .replace("{rangePart}", rangePart);
 
+    // Contextual hint if user is filtering/searching while partial
     const hasSearch = Boolean(els.search.value.trim() || state.selectedChip || state.selectedYear !== "all");
     if (state.selectedCaseId && state.caseById.has(state.selectedCaseId)) {
       const catObj = state.caseById.get(state.selectedCaseId);
@@ -1915,12 +2313,26 @@
     els.statusProgressWrap.classList.add("hidden");
   }
 
+  function updateMobileFilterBtnState() {
+    let activeCount = 0;
+    if (state.selectedYear !== "all") activeCount++;
+    if (state.minDurSec > 0) activeCount++;
+    if (state.videoSortKey !== "relevance") activeCount++;
+    const isOpen = els.filterStrip.classList.contains("filters-open");
+    els.mobileFilterBtn.classList.toggle("active-toggle", isOpen || activeCount > 0);
+    els.mobileFilterBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    const suffix = activeCount > 0 ? " (" + activeCount + ")" : "";
+    els.mobileFilterBtn.innerHTML = SVGS.filter + "<span>" + escapeHtml(t("mobileFilterBtn") + suffix) + "</span>";
+  }
+
   function updateStaticLabels() {
     document.title = t("docTitle");
     els.brandTitle.textContent = t("brandTitle");
     els.search.placeholder = t("searchPlaceholder");
     els.clearSearchBtn.title = t("clearSearch");
     els.clearSearchBtn.setAttribute("aria-label", t("clearSearch"));
+    els.mobileToolsBtn.title = t("mobileToolsTitle");
+    els.mobileToolsBtn.setAttribute("aria-label", t("mobileToolsTitle"));
     els.exportCsvBtn.title = t("exportCsvTitle");
     els.fontDec.title = t("fontDecTitle");
     els.fontDec.setAttribute("aria-label", t("fontDecTitle"));
@@ -1931,6 +2343,7 @@
     els.scrollTopBtn.title = t("scrollTopTitle");
     els.scrollTopBtn.setAttribute("aria-label", t("scrollTopTitle"));
 
+    els.mobileSheetTitle.textContent = t("mobileSheetTitle");
     els.mobileCatLabel.textContent = t("mobileCatLabel");
     els.mobileDrawerBtn.textContent = t("fullList");
     els.scopeHeading.textContent = t("scopeHeading");
@@ -1956,6 +2369,7 @@
     syncThemeAndLangClasses();
     updateHeaderStatsText();
     updateStatusBanner();
+    updateMobileFilterBtnState();
   }
 
   function getActiveCategoryTerms() {
@@ -2166,7 +2580,7 @@
   function renderCategoryLists(scrollMobilePill) {
     const cats = getSortedCategories();
     if (!cats.length) {
-      els.catList.innerHTML = '<div style="padding:12px;color:var(--text-muted);font-size:0.8rem;">' + escapeHtml(t("noCategories")) + "</div>";
+      els.catList.innerHTML = '<div style="padding:12px;color:var(--text-muted);font-size:0.85rem;">' + escapeHtml(t("noCategories")) + "</div>";
       els.mobileCatStrip.innerHTML = "";
       return;
     }
@@ -2255,28 +2669,6 @@
     }
   }
 
-  function syncCategoryUi(scrollMobilePill) {
-    updateScopeButtons();
-    renderCategoryLists(scrollMobilePill);
-
-    if (state.selectedCaseId && state.caseById.has(state.selectedCaseId)) {
-      const c = state.caseById.get(state.selectedCaseId);
-      const totalAll = (state.rankedData && state.rankedData.total_cases) || 1;
-      const share = ((c.total_cases || 0) / totalAll * 100).toFixed(1);
-      els.ctxCatName.textContent = getCatName(c);
-      els.ctxCatStats.textContent =
-        fmtNum(c.total_cases || 0) + " " + t("casesWord") + " (" + share + "% " + t("shareWord") + ")  |  " +
-        fmtNum(c.video_ids ? c.video_ids.length : 0) + " " + t("videosWord") + "  |  " +
-        t("avgViewsWord") + " " + fmtNum(c.avg_views || 0) + " " + t("viewsWord");
-      renderUniqueKeywords(c);
-      els.contextCard.classList.remove("hidden");
-    } else {
-      els.contextCard.classList.add("hidden");
-      els.uniqueKwWrap.classList.add("hidden");
-      els.uniqueKwStrip.innerHTML = "";
-    }
-  }
-
   function updateScopeButtons() {
     els.scopeList.querySelectorAll(".scope-btn").forEach(btn => {
       const active = !state.selectedCaseId && btn.getAttribute("data-scope") === state.scopeMode;
@@ -2349,10 +2741,38 @@
     runFilter();
   }
 
+  function syncCategoryUi(scrollMobilePill) {
+    updateScopeButtons();
+    renderCategoryLists(scrollMobilePill);
+
+    if (state.selectedCaseId && state.caseById.has(state.selectedCaseId)) {
+      const c = state.caseById.get(state.selectedCaseId);
+      const totalAll = (state.rankedData && state.rankedData.total_cases) || 1;
+      const share = ((c.total_cases || 0) / totalAll * 100).toFixed(1);
+      const totalVidsInCat = Array.isArray(c.video_ids) ? c.video_ids.length : 0;
+      const isPartial = state.booted && !isArchiveComplete();
+      const loadedInCat = isPartial ? (getLoadedCountsByCategory().get(c.id) || 0) : totalVidsInCat;
+      const vidPart = isPartial
+        ? fmtNum(loadedInCat) + "/" + fmtNum(totalVidsInCat) + " " + t("videosWord")
+        : fmtNum(totalVidsInCat) + " " + t("videosWord");
+
+      els.ctxCatName.textContent = getCatName(c);
+      els.ctxCatStats.textContent =
+        fmtNum(c.total_cases || 0) + " " + t("casesWord") + " (" + share + "% " + t("shareWord") + ")  |  " +
+        vidPart + "  |  " +
+        t("avgViewsWord") + " " + fmtNum(c.avg_views || 0) + " " + t("viewsWord");
+      renderUniqueKeywords(c);
+      els.contextCard.classList.remove("hidden");
+    } else {
+      els.contextCard.classList.add("hidden");
+      els.uniqueKwWrap.classList.add("hidden");
+      els.uniqueKwStrip.innerHTML = "";
+    }
+  }
 
   function setMobileDrawer(open) {
     els.sidebar.classList.toggle("mobile-open", open);
-    els.closeMobileDrawerBtn.classList.toggle("hidden", !open);
+    document.body.classList.toggle("drawer-open", open);
   }
 
   function updateSearchClearVisibility() {
@@ -2412,6 +2832,7 @@
       els.search.value.trim()
     );
     els.resetAllBtn.classList.toggle("hidden", !anyFilter);
+    updateMobileFilterBtnState();
   }
 
   function runFilter(preserveLimit) {
@@ -2519,7 +2940,7 @@
 
     const ms = Math.max(1, Math.round(performance.now() - t0));
     const mentionPart = (includes.length || state.selectedChip)
-      ? " | " + fmtNum(totalMentions) + " " + t("mentionsWord")
+      ? " · " + fmtNum(totalMentions) + " " + t("mentionsWord")
       : "";
     els.resultSummary.textContent =
       fmtNum(matches.length) + " " + t("videosWord") + mentionPart + " (" + ms + " ms)";
@@ -2688,7 +3109,7 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "arsip_kasus_" + new Date().toISOString().slice(0, 10) + ".csv";
+    a.download = "arsip_yuni_" + new Date().toISOString().slice(0, 10) + ".csv";
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -3078,6 +3499,17 @@
 
     enableWheelScroll(els.uniqueKwStrip);
     enableWheelScroll(els.mobileCatStrip);
+
+    els.mobileToolsBtn.addEventListener("click", () => {
+      const open = els.headerInner.classList.toggle("show-extra-tools");
+      els.mobileToolsBtn.classList.toggle("active-toggle", open);
+      els.mobileToolsBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+
+    els.mobileFilterBtn.addEventListener("click", () => {
+      els.filterStrip.classList.toggle("filters-open");
+      updateMobileFilterBtnState();
+    });
 
     els.loadNextChunkBtn.addEventListener("click", () => loadMoreChunks(1));
     els.loadAllChunksBtn.addEventListener("click", () => loadMoreChunks(getUnloadedIndices().length));
