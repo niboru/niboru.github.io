@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" class="theme-dark lang-mode-id is-loading">
+<html lang="id" class="theme-dark lang-mode-id">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -32,6 +32,14 @@
     --warn-bg: rgba(124, 45, 18, 0.45);
     --warn-border: #f97316;
     --warn-text: #ffedd5;
+    --amber-bg: rgba(245, 158, 11, 0.14);
+    --amber-border: #f59e0b;
+    --amber-title: #fde68a;
+    --amber-text: #fef3c7;
+    --amber-muted: #fcd34d;
+    --amber-btn-bg: rgba(245, 158, 11, 0.22);
+    --amber-btn-hover: rgba(245, 158, 11, 0.36);
+    --amber-btn-text: #fef3c7;
     --mark-bg: #fde047;
     --mark-text: #000000;
   }
@@ -58,6 +66,14 @@
     --warn-bg: #5C4A42;
     --warn-border: #D97746;
     --warn-text: #F0D5C9;
+    --amber-bg: #fef3c7;
+    --amber-border: #b45309;
+    --amber-title: #451a03;
+    --amber-text: #5c2808;
+    --amber-muted: #78350f;
+    --amber-btn-bg: #fde68a;
+    --amber-btn-hover: #fcd34d;
+    --amber-btn-text: #451a03;
     --mark-bg: #fde047;
     --mark-text: #000000;
   }
@@ -81,7 +97,6 @@
     transition: font-size 0.22s cubic-bezier(0.22, 1, 0.36, 1);
   }
   html { scroll-behavior: smooth; }
-  html.is-loading, body.is-loading { overflow: hidden; }
   body {
     margin: 0;
     background-color: var(--bg-base) !important;
@@ -159,92 +174,6 @@
   button:focus-visible, input:focus-visible, select:focus-visible {
     outline: 2px solid var(--border-active);
     outline-offset: 1px;
-  }
-
-  /* FULL-SCREEN LOADING MODAL */
-  .loading-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    overscroll-behavior: contain;
-    background-color: var(--bg-base) !important;
-    transition: opacity 0.22s ease, visibility 0.22s ease;
-  }
-  .loading-overlay.is-fading {
-    opacity: 0;
-    pointer-events: none;
-  }
-  .loading-card {
-    width: 100%;
-    max-width: 420px;
-    background-color: var(--bg-panel) !important;
-    border: 1px solid var(--border-active) !important;
-    border-radius: 12px;
-    padding: 24px 22px;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.40);
-    text-align: center;
-  }
-  .loading-spinner {
-    width: 34px;
-    height: 34px;
-    margin: 0 auto 14px;
-    border: 3px solid var(--border-color);
-    border-top-color: var(--accent-blue);
-    border-radius: 50%;
-    animation: archiveSpin 0.8s linear infinite;
-  }
-  @keyframes archiveSpin {
-    to { transform: rotate(360deg); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .loading-spinner { animation: none; }
-  }
-  .loading-title {
-    font-size: calc(1.04rem * var(--font-scale, 1));
-    font-weight: 700;
-    color: var(--text-title) !important;
-    margin-bottom: 6px;
-  }
-  .loading-desc {
-    font-size: calc(0.84rem * var(--font-scale, 1));
-    color: var(--text-muted) !important;
-    line-height: 1.5;
-    margin-bottom: 14px;
-  }
-  .loading-meta {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: calc(0.74rem * var(--font-scale, 1));
-    color: var(--accent-green) !important;
-    margin-bottom: 12px;
-    min-height: 1.2em;
-    font-variant-numeric: tabular-nums;
-  }
-  .progress-label {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    font-size: calc(0.78rem * var(--font-scale, 1));
-    color: var(--text-muted) !important;
-    margin-bottom: 7px;
-    font-variant-numeric: tabular-nums;
-  }
-  .progress-track {
-    height: 7px;
-    background-color: var(--raw-bg) !important;
-    border: 1px solid var(--border-color);
-    border-radius: 99px;
-    overflow: hidden;
-  }
-  .progress-fill {
-    height: 100%;
-    width: 3%;
-    background-color: var(--accent-blue);
-    border-radius: 99px;
-    transition: width 0.2s ease;
   }
 
   /* ZONE 1: SLIM STICKY TOP BAR */
@@ -355,12 +284,105 @@
   #fontReset:hover { color: var(--accent-green) !important; }
   #langToggle { padding: 0 9px; min-width: 58px; }
 
-  /* ERROR BANNER */
+  /* NON-BLOCKING YELLOW PARTIAL-ARCHIVE BANNER + ERROR BANNER */
   .banner-shell {
     max-width: 1320px;
     margin: 0 auto;
     padding: 0 16px;
   }
+  .status-banner {
+    margin-top: 12px;
+    background-color: var(--amber-bg) !important;
+    color: var(--amber-text) !important;
+    border: 1px solid var(--amber-border) !important;
+    border-left: 4px solid var(--amber-border) !important;
+    border-radius: 8px;
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .status-banner-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .status-copy {
+    flex: 1 1 320px;
+    min-width: 0;
+  }
+  .status-title {
+    font-size: calc(0.84rem * var(--font-scale, 1));
+    font-weight: 700;
+    color: var(--amber-title) !important;
+    line-height: 1.35;
+  }
+  .status-desc {
+    font-size: calc(0.79rem * var(--font-scale, 1));
+    color: var(--amber-text) !important;
+    line-height: 1.45;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  .status-hint {
+    font-size: calc(0.76rem * var(--font-scale, 1));
+    font-weight: 600;
+    color: var(--amber-muted) !important;
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+  .status-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  button.ctrl-btn.amber-btn {
+    background-color: var(--amber-btn-bg) !important;
+    color: var(--amber-btn-text) !important;
+    border-color: var(--amber-border) !important;
+    height: 30px;
+    padding: 0 11px;
+    font-size: calc(0.76rem * var(--font-scale, 1));
+  }
+  button.ctrl-btn.amber-btn:hover:not(:disabled) {
+    background-color: var(--amber-btn-hover) !important;
+    color: var(--amber-title) !important;
+    border-color: var(--amber-border) !important;
+  }
+  .status-progress-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding-top: 2px;
+  }
+  .status-progress-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: calc(0.73rem * var(--font-scale, 1));
+    color: var(--amber-title) !important;
+    font-variant-numeric: tabular-nums;
+  }
+  .status-progress-track {
+    height: 6px;
+    background-color: rgba(0, 0, 0, 0.22);
+    border: 1px solid var(--amber-border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .status-progress-fill {
+    height: 100%;
+    width: 4%;
+    background-color: var(--amber-border);
+    border-radius: 99px;
+    transition: width 0.2s ease;
+  }
+
   .error-box {
     margin-top: 12px;
     background-color: var(--warn-bg) !important;
@@ -387,7 +409,7 @@
   .workspace {
     max-width: 1320px;
     margin: 0 auto;
-    padding: 16px 16px 88px;
+    padding: 14px 16px 88px;
     display: grid;
     grid-template-columns: 300px minmax(0, 1fr);
     gap: 18px;
@@ -970,11 +992,18 @@
 
   .empty-state {
     text-align: center;
-    padding: 42px 20px;
+    padding: 36px 20px;
     background-color: var(--bg-panel) !important;
     border: 1px dashed var(--silver-border) !important;
     border-radius: 10px;
     color: var(--text-muted) !important;
+  }
+  .empty-actions {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
   }
   .load-more-wrap { text-align: center; margin-top: 8px; }
   #loadMoreBtn { height: 36px; padding: 0 18px; }
@@ -1023,6 +1052,8 @@
     .search-box-wrap { order: 3; flex: 1 1 100%; max-width: 100%; }
     .header-tools { order: 2; }
     .kbd-hint { display: none; }
+    .banner-shell { padding: 0 10px; }
+    .status-banner { padding: 10px 11px; }
     .workspace {
       grid-template-columns: 1fr;
       padding: 10px 10px 72px;
@@ -1045,33 +1076,14 @@
   }
 </style>
 </head>
-<body class="theme-dark lang-mode-id is-loading">
+<body class="theme-dark lang-mode-id">
 
 <div id="appWrapper" class="theme-dark lang-mode-id">
-  <!-- FULL-SCREEN LOADING MODAL -->
-  <div id="progressWrap" class="loading-overlay" role="dialog" aria-modal="true" aria-labelledby="loadingTitle">
-    <div class="loading-card">
-      <div class="loading-spinner" aria-hidden="true"></div>
-      <div id="loadingTitle" class="loading-title">Memuat Arsip Transkrip</div>
-      <p id="loadingDesc" class="loading-desc">
-        Data arsip berukuran besar. Mohon tunggu 10&ndash;20 detik hingga seluruh transkrip selesai dimuat dan siap dicari.
-      </p>
-      <div id="loadingMeta" class="loading-meta"></div>
-      <div class="progress-label">
-        <span id="progressText">Memuat manifes...</span>
-        <span id="progressPct">0%</span>
-      </div>
-      <div class="progress-track">
-        <div id="progressFill" class="progress-fill"></div>
-      </div>
-    </div>
-  </div>
-
   <header class="app-header" id="appHeader">
     <div class="header-inner">
       <div class="brand-block">
         <div class="brand-title" id="brandTitle">Arsip Riset Kasus</div>
-        <div id="headerStats" class="brand-sub">Memuat arsip...</div>
+        <div id="headerStats" class="brand-sub">Memuat arsip terbaru...</div>
       </div>
 
       <div class="search-box-wrap">
@@ -1095,6 +1107,31 @@
   </header>
 
   <div class="banner-shell">
+    <!-- NON-BLOCKING YELLOW PARTIAL-ARCHIVE STATUS BAR -->
+    <div id="archiveStatusBar" class="status-banner" role="status" aria-live="polite">
+      <div class="status-banner-row">
+        <div class="status-copy">
+          <div id="statusTitle" class="status-title">Memuat arsip terbaru...</div>
+          <div id="statusDesc" class="status-desc">Mengambil manifes dan bagian transkrip terbaru terlebih dahulu agar cepat dibuka dan hemat kuota.</div>
+          <div id="statusHint" class="status-hint hidden"></div>
+        </div>
+        <div id="statusActions" class="status-actions hidden">
+          <button type="button" class="ctrl-btn amber-btn" id="loadNextChunkBtn"></button>
+          <button type="button" class="ctrl-btn amber-btn" id="loadAllChunksBtn"></button>
+          <button type="button" class="ctrl-btn ghost hidden" id="stopLoadBtn">Hentikan</button>
+        </div>
+      </div>
+      <div id="statusProgressWrap" class="status-progress-wrap">
+        <div class="status-progress-label">
+          <span id="statusProgressText">Memuat manifes...</span>
+          <span id="statusProgressPct">5%</span>
+        </div>
+        <div class="status-progress-track">
+          <div id="statusProgressFill" class="status-progress-fill"></div>
+        </div>
+      </div>
+    </div>
+
     <div id="errorBox" class="error-box hidden" role="alert"></div>
   </div>
 
@@ -1167,7 +1204,7 @@
 
       <div class="filter-strip" id="filterStrip">
         <div class="filter-left">
-          <span id="resultSummary" class="result-summary">Menyiapkan arsip...</span>
+          <span id="resultSummary" class="result-summary">Memuat arsip terbaru...</span>
           <div id="activePills" class="active-pills"></div>
         </div>
         <div class="filter-right">
@@ -1188,12 +1225,15 @@
 </div>
 
 <button type="button" id="scrollTopBtn" aria-label="Gulir ke atas" title="Gulir ke atas"></button>
+
 <script>
 (() => {
   "use strict";
 
   const PAGE_SIZE = 40;
   const INDEX_BATCH_SIZE = 500;
+  const GZIP_RATIO_EST = 2.9; // Measured GitHub Pages gzip ratio (137.6 MB raw -> 47.3 MB wire)
+  const CACHE_PREFIX = "arsip-transkrip-v1-";
   const ANCHOR_RE = /\[(?:(\d+):)?(\d{2}):(\d{2})\]/g;
   const FONT_STEPS = [0.85, 1, 1.1, 1.2, 1.35, 1.5];
 
@@ -1279,14 +1319,24 @@
     id: {
       docTitle: "Arsip Riset Kasus Transkrip",
       brandTitle: "Arsip Riset Kasus",
-      loadingTitle: "Memuat Arsip Transkrip",
-      loadingDesc: "Data arsip berukuran besar. Mohon tunggu 10–20 detik hingga seluruh transkrip selesai dimuat dan siap dicari.",
-      loadingArchive: "Memuat arsip...",
-      loadingManifest: "Memuat manifes...",
-      loadingChunks: "Mengunduh {n} bagian data...",
-      downloadingProgress: "Mengunduh {done}/{total} bagian ({mb} / {totalMb} MB)...",
-      indexingData: "Menyiapkan indeks pencarian ({done}/{total} video)...",
-      archiveReady: "Arsip siap digunakan!",
+      loadingLatest: "Memuat arsip terbaru...",
+      loadingManifest: "Memuat manifes & daftar kategori...",
+      restoringCache: "Memulihkan {n} bagian tersimpan dari perangkat Anda...",
+      downloadingChunk: "Mengunduh bagian {step}/{total} ({file}, ~{mb} MB)...",
+      indexingChunk: "Menyiapkan indeks pencarian ({done}/{total} video)...",
+      statusInitialTitle: "Memuat arsip terbaru...",
+      statusInitialDesc: "Mengambil bagian transkrip terbaru terlebih dahulu agar cepat dibuka dan hemat kuota.",
+      statusPartialTitle: "Arsip belum lengkap — baru memuat {loaded}/{total} bagian terbaru",
+      statusPartialDesc: "Menampilkan {loadedVids} dari {totalVids} video{rangePart}. Hemat kuota: bagian lebih lama hanya diunduh saat diminta dan tersimpan permanen di perangkat.",
+      statusBusyTitle: "Sedang memuat bagian arsip tambahan ({loaded}/{total} selesai)...",
+      statusBusyDesc: "Anda tetap bisa membaca dan mencari video yang sudah dimuat sambil menunggu.",
+      statusHintCat: "Kategori ini memiliki total {catTotal} video di seluruh arsip ({catLoaded} sudah dimuat). Muat bagian lama untuk melihat sisanya.",
+      statusHintSearch: "Pencarian/filter ini baru memeriksa {loaded}/{total} bagian terbaru. Muat bagian lama jika hasil belum ditemukan.",
+      btnLoadNext: "Muat +1 Bagian Lama (~{mb} MB)",
+      btnLoadAll: "Muat Semua Sisa ({rem} bagian, ~{mb} MB)",
+      btnStop: "Hentikan",
+      partsWord: "bagian",
+      dateJoiner: " s/d ",
       loadFailed: "Gagal memuat arsip",
       retryBtn: "Coba Lagi",
       searchPlaceholder: 'Cari transkrip & judul (pakai "frasa" atau -kecuali)...',
@@ -1332,7 +1382,6 @@
       sortViews: "Urut: Terbanyak Ditonton",
       sortDur: "Urut: Terpanjang",
       reset: "Reset",
-      preparing: "Menyiapkan arsip...",
       videosWord: "video",
       matchedWord: "cocok",
       casesWord: "kasus",
@@ -1345,7 +1394,9 @@
       pillUnmatched: "Hanya Lainnya",
       pillContext: "Konteks",
       pillYear: "Tahun",
-      emptyState: 'Tidak ada video yang cocok dengan filter aktif. Klik label filter untuk menghapusnya atau klik <strong>Reset</strong>.',
+      emptyLoading: "Sedang memuat bagian arsip terbaru...",
+      emptyState: 'Tidak ada video yang cocok pada data yang sudah dimuat. Klik label filter untuk menghapusnya atau klik <strong>Reset</strong>.',
+      emptyPartialHint: "Masih ada {rem} bagian arsip lama yang belum dimuat.",
       showTranscript: "Tampilkan Transkrip",
       hideTranscript: "Sembunyikan Transkrip",
       copyLink: "Salin Tautan",
@@ -1362,14 +1413,24 @@
     en: {
       docTitle: "Channel Case Research Archive",
       brandTitle: "Case Research Archive",
-      loadingTitle: "Loading Transcript Archive",
-      loadingDesc: "This archive is large. Please wait 10–20 seconds until all transcripts finish downloading and indexing.",
-      loadingArchive: "Loading archive...",
-      loadingManifest: "Loading manifest...",
-      loadingChunks: "Downloading {n} data chunk(s)...",
-      downloadingProgress: "Downloading {done}/{total} chunks ({mb} / {totalMb} MB)...",
-      indexingData: "Preparing search index ({done}/{total} videos)...",
-      archiveReady: "Archive ready!",
+      loadingLatest: "Loading latest archive...",
+      loadingManifest: "Loading manifest & category index...",
+      restoringCache: "Restoring {n} cached chunk(s) from your device...",
+      downloadingChunk: "Downloading chunk {step}/{total} ({file}, ~{mb} MB)...",
+      indexingChunk: "Preparing search index ({done}/{total} videos)...",
+      statusInitialTitle: "Loading newest archive chunk...",
+      statusInitialDesc: "Fetching the newest transcripts first for quick startup and lower mobile bandwidth.",
+      statusPartialTitle: "Partial archive — {loaded}/{total} newest chunks loaded",
+      statusPartialDesc: "Showing {loadedVids} of {totalVids} videos{rangePart}. Bandwidth saver: older chunks load on demand and stay cached on your device.",
+      statusBusyTitle: "Loading additional archive chunks ({loaded}/{total} done)...",
+      statusBusyDesc: "You can keep browsing and searching loaded videos while this finishes.",
+      statusHintCat: "This category has {catTotal} total videos across the full archive ({catLoaded} loaded so far). Load older chunks to see the rest.",
+      statusHintSearch: "This search/filter only checks the {loaded}/{total} newest chunks loaded so far. Load older chunks if you do not see older matches.",
+      btnLoadNext: "Load +1 Older Chunk (~{mb} MB)",
+      btnLoadAll: "Load All Remaining ({rem} chunks, ~{mb} MB)",
+      btnStop: "Stop",
+      partsWord: "chunks",
+      dateJoiner: " to ",
       loadFailed: "Archive load failed",
       retryBtn: "Retry",
       searchPlaceholder: 'Search transcripts & titles (use "quotes" or -exclude)...',
@@ -1415,7 +1476,6 @@
       sortViews: "Sort: Most Views",
       sortDur: "Sort: Longest",
       reset: "Reset",
-      preparing: "Preparing archive...",
       videosWord: "videos",
       matchedWord: "matched",
       casesWord: "cases",
@@ -1428,7 +1488,9 @@
       pillUnmatched: "Unmatched Only",
       pillContext: "Context",
       pillYear: "Year",
-      emptyState: 'No videos match the active filters. Click a filter pill to remove it or click <strong>Reset</strong>.',
+      emptyLoading: "Loading newest archive chunk...",
+      emptyState: 'No videos match inside the loaded chunks. Click a filter pill to remove it or click <strong>Reset</strong>.',
+      emptyPartialHint: "{rem} older archive chunk(s) are not loaded yet.",
       showTranscript: "Show Transcript",
       hideTranscript: "Hide Transcript",
       copyLink: "Copy Link",
@@ -1444,13 +1506,21 @@
     }
   };
 
-  /* [PATCH: INDONESIAN DEFAULT + CLEAN DARK-DEFAULT BOOT + BFCACHE SYNC] */
+  /* [PATCH: INDONESIAN DEFAULT + CLEAN DARK-DEFAULT BOOT + IDEA 2 ON-DEMAND + CACHE API] */
   const state = {
     lang: "id",
     theme: "dark",
     fontStep: 1,
-    loaded: false,
-    loading: false,
+    booted: false,
+    isBusy: false,
+    stopRequested: false,
+    activeXhr: null,
+    manifest: null,
+    manifestChunks: [],
+    chunkOrder: [], // Newest-first indices: [N-1, N-2, ..., 0]
+    loadedChunkIndices: new Set(),
+    loadedVideoIds: new Set(),
+    cacheName: null,
     allVideos: [],
     rankedData: null,
     caseById: new Map(),
@@ -1483,14 +1553,19 @@
     fontInc: document.getElementById("fontInc"),
     langToggle: document.getElementById("langToggle"),
     themeToggle: document.getElementById("themeToggle"),
+    statusBar: document.getElementById("archiveStatusBar"),
+    statusTitle: document.getElementById("statusTitle"),
+    statusDesc: document.getElementById("statusDesc"),
+    statusHint: document.getElementById("statusHint"),
+    statusActions: document.getElementById("statusActions"),
+    loadNextChunkBtn: document.getElementById("loadNextChunkBtn"),
+    loadAllChunksBtn: document.getElementById("loadAllChunksBtn"),
+    stopLoadBtn: document.getElementById("stopLoadBtn"),
+    statusProgressWrap: document.getElementById("statusProgressWrap"),
+    statusProgressText: document.getElementById("statusProgressText"),
+    statusProgressPct: document.getElementById("statusProgressPct"),
+    statusProgressFill: document.getElementById("statusProgressFill"),
     errorBox: document.getElementById("errorBox"),
-    progressWrap: document.getElementById("progressWrap"),
-    loadingTitle: document.getElementById("loadingTitle"),
-    loadingDesc: document.getElementById("loadingDesc"),
-    loadingMeta: document.getElementById("loadingMeta"),
-    progressText: document.getElementById("progressText"),
-    progressPct: document.getElementById("progressPct"),
-    progressFill: document.getElementById("progressFill"),
     sidebar: document.getElementById("sidebar"),
     mobileCatLabel: document.getElementById("mobileCatLabel"),
     mobileCatStrip: document.getElementById("mobileCatStrip"),
@@ -1528,6 +1603,7 @@
   };
 
   const mobileMQ = window.matchMedia ? window.matchMedia("(max-width: 850px)") : null;
+  const canUseCacheApi = typeof caches !== "undefined" && Boolean(window.isSecureContext);
 
   function t(key) {
     return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
@@ -1537,8 +1613,9 @@
     return Number(n || 0).toLocaleString(state.lang === "id" ? "id-ID" : "en-US");
   }
 
-  function formatMB(bytes) {
-    return (Number(bytes || 0) / (1024 * 1024)).toFixed(1);
+  function estWireMB(rawBytes) {
+    const mb = (Number(rawBytes || 0) / GZIP_RATIO_EST) / (1024 * 1024);
+    return Math.max(0.5, mb).toFixed(1);
   }
 
   function yieldFrame() {
@@ -1551,16 +1628,36 @@
     });
   }
 
-  function setLoadingLock(locked) {
-    document.documentElement.classList.toggle("is-loading", locked);
-    if (document.body) document.body.classList.toggle("is-loading", locked);
+  function getUnloadedIndices() {
+    return state.chunkOrder.filter(idx => !state.loadedChunkIndices.has(idx));
   }
 
-  function setProgressUi(pct, text) {
+  function isArchiveComplete() {
+    return state.manifestChunks.length > 0 && state.loadedChunkIndices.size >= state.manifestChunks.length;
+  }
+
+  function getLoadedDateSpan() {
+    let minD = "";
+    let maxD = "";
+    for (let i = 0; i < state.allVideos.length; i++) {
+      const d = state.allVideos[i].date;
+      if (d && d.length === 8 && /^\d{8}$/.test(d)) {
+        if (!minD || d < minD) minD = d;
+        if (!maxD || d > maxD) maxD = d;
+      }
+    }
+    if (!minD || !maxD) return "";
+    const fmtYM = d => d.slice(0, 4) + "-" + d.slice(4, 6);
+    const a = fmtYM(minD);
+    const b = fmtYM(maxD);
+    return a === b ? a : a + t("dateJoiner") + b;
+  }
+
+  function setStatusProgress(pct, text) {
     const safePct = Math.max(0, Math.min(100, Math.round(pct)));
-    els.progressFill.style.width = Math.max(3, safePct) + "%";
-    els.progressPct.textContent = safePct + "%";
-    if (text !== undefined) els.progressText.textContent = text;
+    els.statusProgressFill.style.width = Math.max(3, safePct) + "%";
+    els.statusProgressPct.textContent = safePct + "%";
+    if (text !== undefined) els.statusProgressText.textContent = text;
   }
 
   function getCatName(catObj) {
@@ -1664,35 +1761,144 @@
     els.yearSelect.innerHTML =
       '<option value="all">' + escapeHtml(label) + "</option>" +
       years.map(y => '<option value="' + y + '">' + y + "</option>").join("");
+    if (state.selectedYear !== "all" && !years.includes(state.selectedYear)) {
+      state.selectedYear = "all";
+    }
     els.yearSelect.value = state.selectedYear;
   }
 
   function updateHeaderStatsText() {
-    if (!state.loaded) return;
-    const totalVids = state.allVideos.length;
-    const matched = (state.rankedData && state.rankedData.matched_videos) || 0;
-    const unmatched = (state.rankedData && state.rankedData.unmatched_videos) || Math.max(0, totalVids - matched);
-    const covPct = totalVids ? ((matched / totalVids) * 100).toFixed(1) : "0.0";
+    if (!state.booted) {
+      els.headerStats.textContent = t("loadingLatest");
+      return;
+    }
+
+    const loadedVids = state.allVideos.length;
+    let loadedMatched = 0;
+    for (let i = 0; i < loadedVids; i++) {
+      if (state.allVideos[i]._matched) loadedMatched++;
+    }
+    const loadedUnmatched = Math.max(0, loadedVids - loadedMatched);
+
+    els.cntAll.textContent = fmtNum(loadedVids);
+    els.cntMatched.textContent = fmtNum(loadedMatched);
+    els.cntUnmatched.textContent = fmtNum(loadedUnmatched);
+
+    const totalChunks = state.manifestChunks.length;
+    const loadedChunks = state.loadedChunkIndices.size;
+    const totalArchiveVids = (state.manifest && state.manifest.total_videos) || loadedVids;
     const totalCases = (state.rankedData && state.rankedData.total_cases) || 0;
 
-    els.cntAll.textContent = fmtNum(totalVids);
-    els.cntMatched.textContent = fmtNum(matched);
-    els.cntUnmatched.textContent = fmtNum(unmatched);
-    els.headerStats.textContent =
-      fmtNum(totalVids) + " " + t("videosWord") + "  |  " +
-      covPct + "% " + t("matchedWord") + "  |  " +
-      fmtNum(totalCases) + " " + t("casesWord");
+    if (totalChunks > 0 && loadedChunks < totalChunks) {
+      els.headerStats.textContent =
+        fmtNum(loadedVids) + " / " + fmtNum(totalArchiveVids) + " " + t("videosWord") +
+        "  |  " + loadedChunks + "/" + totalChunks + " " + t("partsWord");
+    } else {
+      const covPct = loadedVids ? ((loadedMatched / loadedVids) * 100).toFixed(1) : "0.0";
+      els.headerStats.textContent =
+        fmtNum(loadedVids) + " " + t("videosWord") + "  |  " +
+        covPct + "% " + t("matchedWord") + "  |  " +
+        fmtNum(totalCases) + " " + t("casesWord");
+    }
+  }
+
+  function updateStatusBanner() {
+    const totalChunks = state.manifestChunks.length;
+    const loadedChunks = state.loadedChunkIndices.size;
+    const unloaded = getUnloadedIndices();
+
+    // Hide yellow banner completely once full archive is loaded and idle
+    if (state.booted && !state.isBusy && unloaded.length === 0) {
+      els.statusBar.classList.add("hidden");
+      return;
+    }
+
+    els.statusBar.classList.remove("hidden");
+
+    if (!state.booted) {
+      els.statusTitle.textContent = t("statusInitialTitle");
+      els.statusDesc.textContent = t("statusInitialDesc");
+      els.statusHint.classList.add("hidden");
+      els.statusActions.classList.add("hidden");
+      els.statusProgressWrap.classList.remove("hidden");
+      return;
+    }
+
+    if (state.isBusy) {
+      els.statusTitle.textContent = t("statusBusyTitle")
+        .replace("{loaded}", String(loadedChunks))
+        .replace("{total}", String(totalChunks));
+      els.statusDesc.textContent = t("statusBusyDesc");
+      els.statusHint.classList.add("hidden");
+      els.statusActions.classList.remove("hidden");
+      els.loadNextChunkBtn.classList.add("hidden");
+      els.loadAllChunksBtn.classList.add("hidden");
+      els.stopLoadBtn.classList.remove("hidden");
+      els.stopLoadBtn.textContent = t("btnStop");
+      els.statusProgressWrap.classList.remove("hidden");
+      return;
+    }
+
+    // Idle & Partial state -> show clear yellow info bar + on-demand buttons
+    const totalVids = (state.manifest && state.manifest.total_videos) || state.allVideos.length;
+    const dateSpan = getLoadedDateSpan();
+    const rangePart = dateSpan ? " (" + dateSpan + ")" : "";
+
+    els.statusTitle.textContent = t("statusPartialTitle")
+      .replace("{loaded}", String(loadedChunks))
+      .replace("{total}", String(totalChunks));
+    els.statusDesc.textContent = t("statusPartialDesc")
+      .replace("{loadedVids}", fmtNum(state.allVideos.length))
+      .replace("{totalVids}", fmtNum(totalVids))
+      .replace("{rangePart}", rangePart);
+
+    // Contextual hint if user is filtering/searching while partial
+    const hasSearch = Boolean(els.search.value.trim() || state.selectedChip || state.selectedYear !== "all");
+    if (state.selectedCaseId && state.caseById.has(state.selectedCaseId)) {
+      const catObj = state.caseById.get(state.selectedCaseId);
+      const catSet = new Set(catObj.video_ids || []);
+      let catLoaded = 0;
+      for (let i = 0; i < state.allVideos.length; i++) {
+        if (catSet.has(state.allVideos[i].id)) catLoaded++;
+      }
+      els.statusHint.textContent = t("statusHintCat")
+        .replace("{catTotal}", fmtNum(catSet.size))
+        .replace("{catLoaded}", fmtNum(catLoaded));
+      els.statusHint.classList.remove("hidden");
+    } else if (hasSearch) {
+      els.statusHint.textContent = t("statusHintSearch")
+        .replace("{loaded}", String(loadedChunks))
+        .replace("{total}", String(totalChunks));
+      els.statusHint.classList.remove("hidden");
+    } else {
+      els.statusHint.classList.add("hidden");
+    }
+
+    const nextChunk = state.manifestChunks[unloaded[0]];
+    const nextMb = estWireMB(nextChunk ? nextChunk.bytes : 0);
+    const remBytes = unloaded.reduce((sum, idx) => sum + ((state.manifestChunks[idx] && state.manifestChunks[idx].bytes) || 0), 0);
+    const remMb = estWireMB(remBytes);
+
+    els.loadNextChunkBtn.textContent = t("btnLoadNext").replace("{mb}", nextMb);
+    els.loadNextChunkBtn.classList.remove("hidden");
+
+    if (unloaded.length > 1) {
+      els.loadAllChunksBtn.textContent = t("btnLoadAll")
+        .replace("{rem}", String(unloaded.length))
+        .replace("{mb}", remMb);
+      els.loadAllChunksBtn.classList.remove("hidden");
+    } else {
+      els.loadAllChunksBtn.classList.add("hidden");
+    }
+
+    els.stopLoadBtn.classList.add("hidden");
+    els.statusActions.classList.remove("hidden");
+    els.statusProgressWrap.classList.add("hidden");
   }
 
   function updateStaticLabels() {
     document.title = t("docTitle");
     els.brandTitle.textContent = t("brandTitle");
-    if (els.loadingTitle) els.loadingTitle.textContent = t("loadingTitle");
-    if (els.loadingDesc) els.loadingDesc.textContent = t("loadingDesc");
-    if (!state.loaded && state.loading) {
-      els.headerStats.textContent = t("loadingArchive");
-    }
-
     els.search.placeholder = t("searchPlaceholder");
     els.clearSearchBtn.title = t("clearSearch");
     els.clearSearchBtn.setAttribute("aria-label", t("clearSearch"));
@@ -1724,11 +1930,13 @@
     els.ukwLabel.title = t("ukwTitle");
     els.resetAllBtn.textContent = t("reset");
     els.loadMoreBtn.textContent = t("loadMore");
+    els.stopLoadBtn.textContent = t("btnStop");
 
     populateStaticSelects();
     populateYearDropdown();
     syncThemeAndLangClasses();
     updateHeaderStatsText();
+    updateStatusBanner();
   }
 
   function getActiveCategoryTerms() {
@@ -2169,11 +2377,19 @@
   }
 
   function runFilter(preserveLimit) {
-    const t0 = performance.now();
-    const { includes, excludes } = parseQuery(els.search.value);
     updateSearchClearVisibility();
     updateActiveChipStates();
+    updateStatusBanner();
 
+    if (!state.booted && state.allVideos.length === 0) {
+      els.resultSummary.textContent = t("loadingLatest");
+      els.resultsList.innerHTML = '<div class="empty-state">' + escapeHtml(t("emptyLoading")) + "</div>";
+      els.loadMoreBtn.classList.add("hidden");
+      return;
+    }
+
+    const t0 = performance.now();
+    const { includes, excludes } = parseQuery(els.search.value);
     const sortMode = state.videoSortKey;
     let totalMentions = 0;
 
@@ -2273,8 +2489,34 @@
     renderActiveFilterPills(caseObj);
 
     if (!matches.length) {
-      els.resultsList.innerHTML = '<div class="empty-state">' + t("emptyState") + "</div>";
+      const unloaded = getUnloadedIndices();
+      let extraHtml = "";
+      if (unloaded.length > 0 && !state.isBusy) {
+        const nextMb = estWireMB(state.manifestChunks[unloaded[0]].bytes);
+        const remBytes = unloaded.reduce((s, idx) => s + (state.manifestChunks[idx].bytes || 0), 0);
+        const remMb = estWireMB(remBytes);
+        extraHtml =
+          '<p style="margin-top:8px;color:var(--amber-muted);font-weight:600;">' +
+            escapeHtml(t("emptyPartialHint").replace("{rem}", String(unloaded.length))) +
+          "</p>" +
+          '<div class="empty-actions">' +
+            '<button type="button" class="ctrl-btn amber-btn" id="emptyLoadNextBtn">' +
+              escapeHtml(t("btnLoadNext").replace("{mb}", nextMb)) +
+            "</button>" +
+            (unloaded.length > 1
+              ? '<button type="button" class="ctrl-btn amber-btn" id="emptyLoadAllBtn">' +
+                  escapeHtml(t("btnLoadAll").replace("{rem}", String(unloaded.length)).replace("{mb}", remMb)) +
+                "</button>"
+              : "") +
+          "</div>";
+      }
+      els.resultsList.innerHTML = '<div class="empty-state">' + t("emptyState") + extraHtml + "</div>";
       els.loadMoreBtn.classList.add("hidden");
+
+      const emptyNext = document.getElementById("emptyLoadNextBtn");
+      const emptyAll = document.getElementById("emptyLoadAllBtn");
+      if (emptyNext) emptyNext.addEventListener("click", () => loadMoreChunks(1));
+      if (emptyAll) emptyAll.addEventListener("click", () => loadMoreChunks(getUnloadedIndices().length));
       return;
     }
 
@@ -2432,20 +2674,70 @@
     state.lang = state.lang === "id" ? "en" : "id";
     updateStaticLabels();
     syncCategoryUi(false);
-    if (state.loaded) {
+    if (state.booted) {
       runFilter(prevRendered);
       window.scrollTo({ top: prevScrollY, behavior: "instant" });
     }
   }
 
-  /* REAL-TIME STREAMING CHUNK READER WITH FALLBACK */
-  /* NATIVE C++ JSON LOADER WITH REAL DYNAMIC BYTE PROGRESS */
-  function fetchChunkXhr(ch, onFraction) {
+  /* PERSISTENT CACHE API HELPERS (BYPASSES GITHUB PAGES 10-MIN EXPIRY) */
+  function resolveChunkUrl(filePath) {
+    try {
+      return new URL(filePath, window.location.href).href;
+    } catch (_) {
+      return filePath;
+    }
+  }
+
+  async function pruneOldCaches(activeCacheName) {
+    if (!canUseCacheApi || !activeCacheName) return;
+    try {
+      const keys = await caches.keys();
+      await Promise.all(
+        keys
+          .filter(k => k.startsWith(CACHE_PREFIX) && k !== activeCacheName)
+          .map(k => caches.delete(k))
+      );
+    } catch (_) {
+      /* Ignore storage restrictions in private mode */
+    }
+  }
+
+  async function readChunkFromCache(ch) {
+    if (!canUseCacheApi || !state.cacheName) return null;
+    try {
+      const cache = await caches.open(state.cacheName);
+      const cached = await cache.match(resolveChunkUrl(ch.file));
+      if (!cached) return null;
+      return await cached.json();
+    } catch (_) {
+      return null;
+    }
+  }
+
+  async function writeChunkToCache(ch, rawJsonText) {
+    if (!canUseCacheApi || !state.cacheName || !rawJsonText) return;
+    try {
+      const cache = await caches.open(state.cacheName);
+      const resp = new Response(rawJsonText, {
+        status: 200,
+        headers: { "Content-Type": "application/json; charset=utf-8" }
+      });
+      await cache.put(resolveChunkUrl(ch.file), resp);
+    } catch (_) {
+      /* Ignore quota exceeded or private-browsing storage errors */
+    }
+  }
+
+  /* SINGLE-CHUNK NATIVE XHR DOWNLOADER WITH LIVE PROGRESS & CLEAN ABORT */
+  function downloadChunkTextXhr(ch, onFraction) {
     return new Promise((resolve, reject) => {
       const xhr = new XMLHttpRequest();
       const fallbackBytes = ch.bytes || 1;
+      state.activeXhr = xhr;
+
       xhr.open("GET", ch.file, true);
-      xhr.responseType = "json";
+      xhr.responseType = "text";
 
       xhr.onprogress = e => {
         let frac = 0;
@@ -2458,58 +2750,179 @@
       };
 
       xhr.onload = () => {
+        state.activeXhr = null;
         if (xhr.status < 200 || xhr.status >= 300) {
           reject(new Error(ch.file + " HTTP " + xhr.status));
           return;
         }
-        if (xhr.response === null) {
-          reject(new Error(ch.file + " invalid JSON"));
-          return;
-        }
         onFraction(1);
-        resolve(xhr.response);
+        resolve(xhr.responseText);
       };
 
-      xhr.onerror = () => reject(new Error(ch.file + " network error"));
-      xhr.onabort = () => reject(new Error(ch.file + " aborted"));
+      xhr.onerror = () => {
+        state.activeXhr = null;
+        reject(new Error(ch.file + " network error"));
+      };
+
+      xhr.onabort = () => {
+        state.activeXhr = null;
+        const abortErr = new Error("aborted");
+        abortErr.isAbort = true;
+        reject(abortErr);
+      };
+
       xhr.send();
     });
   }
 
-  function showLoadError(err) {
-    state.loading = false;
-    setLoadingLock(false);
-    els.progressWrap.classList.add("hidden");
-    els.progressWrap.classList.remove("is-fading");
+  async function indexAndAppendRecords(records) {
+    if (!Array.isArray(records) || !records.length) return;
+    const total = records.length;
+    for (let i = 0; i < total; i++) {
+      const v = records[i];
+      if (!v || !v.id || state.loadedVideoIds.has(v.id)) continue;
+      state.loadedVideoIds.add(v.id);
+      v._titleLow = (v.title || "").toLowerCase();
+      v._textLow = (v.text || "").toLowerCase();
+      v._year = (v.date && v.date.length === 8) ? v.date.slice(0, 4) : "";
+      v._matched = state.videoCaseMap.has(v.id);
+      state.allVideos.push(v);
+
+      if ((i + 1) % INDEX_BATCH_SIZE === 0) {
+        await yieldFrame();
+      }
+    }
+  }
+
+  function showLoadError(err, isInitialFailure) {
     els.errorBox.classList.remove("hidden");
     els.errorBox.innerHTML =
       "<strong>" + escapeHtml(t("errTitle")) + "</strong> (" + escapeHtml(err.message) + ")<br>" +
       t("errHint") +
       '<div class="error-actions"><button type="button" class="ctrl-btn" id="retryLoadBtn">' + escapeHtml(t("retryBtn")) + "</button></div>";
-    els.headerStats.textContent = t("loadFailed");
+
+    if (isInitialFailure) {
+      els.headerStats.textContent = t("loadFailed");
+      els.statusBar.classList.add("hidden");
+    }
 
     const retryBtn = document.getElementById("retryLoadBtn");
     if (retryBtn) {
-      retryBtn.addEventListener("click", () => loadArchive());
+      retryBtn.addEventListener("click", () => {
+        els.errorBox.classList.add("hidden");
+        els.errorBox.innerHTML = "";
+        if (isInitialFailure || !state.booted) {
+          bootArchive();
+        } else {
+          loadMoreChunks(1);
+        }
+      });
     }
   }
 
-  async function loadArchive() {
-    if (state.loading) return;
-    state.loading = true;
-    state.loaded = false;
+  /* ON-DEMAND SEQUENTIAL CHUNK LOADER (1 CHUNK AT A TIME -> NO 8-WAY STARVATION) */
+  async function loadMoreChunks(maxCount) {
+    if (state.isBusy || !state.booted) return;
+    const queue = getUnloadedIndices().slice(0, Math.max(1, maxCount));
+    if (!queue.length) {
+      updateStatusBanner();
+      return;
+    }
+
+    state.isBusy = true;
+    state.stopRequested = false;
+    els.errorBox.classList.add("hidden");
+    els.errorBox.innerHTML = "";
+    updateStatusBanner();
+
+    const totalQueueBytes = queue.reduce((s, idx) => s + ((state.manifestChunks[idx] && state.manifestChunks[idx].bytes) || 1), 0) || 1;
+    let completedQueueBytes = 0;
+
+    try {
+      for (let qPos = 0; qPos < queue.length; qPos++) {
+        if (state.stopRequested) break;
+        const chunkIdx = queue[qPos];
+        const ch = state.manifestChunks[chunkIdx];
+        const chBytes = ch.bytes || 1;
+        const fname = ch.file.split("/").pop();
+        const chMb = estWireMB(chBytes);
+
+        // Check persistent Cache API first before touching network
+        let records = await readChunkFromCache(ch);
+        if (!records) {
+          let lastPaint = 0;
+          const dlLabel = t("downloadingChunk")
+            .replace("{step}", String(qPos + 1))
+            .replace("{total}", String(queue.length))
+            .replace("{file}", fname)
+            .replace("{mb}", chMb);
+
+          setStatusProgress((completedQueueBytes / totalQueueBytes) * 95, dlLabel);
+
+          const rawText = await downloadChunkTextXhr(ch, frac => {
+            const now = performance.now();
+            if (now - lastPaint < 80 && frac < 1) return;
+            lastPaint = now;
+            const overallPct = ((completedQueueBytes + frac * chBytes) / totalQueueBytes) * 95;
+            setStatusProgress(overallPct, dlLabel);
+          });
+
+          records = JSON.parse(rawText);
+          await writeChunkToCache(ch, rawText);
+        }
+
+        const idxPct = Math.min(98, ((completedQueueBytes + chBytes * 0.96) / totalQueueBytes) * 98);
+        setStatusProgress(
+          idxPct,
+          t("indexingChunk")
+            .replace("{done}", fmtNum(state.allVideos.length + (records ? records.length : 0)))
+            .replace("{total}", fmtNum((state.manifest && state.manifest.total_videos) || 0))
+        );
+        await yieldFrame();
+
+        await indexAndAppendRecords(records);
+        state.loadedChunkIndices.add(chunkIdx);
+        completedQueueBytes += chBytes;
+
+        updateHeaderStatsText();
+        populateYearDropdown();
+        runFilter(state.renderedCount);
+      }
+    } catch (err) {
+      if (!err || !err.isAbort) {
+        showLoadError(err, false);
+      }
+    } finally {
+      state.isBusy = false;
+      state.stopRequested = false;
+      state.activeXhr = null;
+      updateHeaderStatsText();
+      updateStatusBanner();
+      if (state.filteredResults.length === 0) {
+        runFilter(state.renderedCount);
+      }
+    }
+  }
+
+  /* INITIAL BOOT: MANIFEST + RANKED CASES + CACHED CHUNKS OR SINGLE NEWEST CHUNK */
+  async function bootArchive() {
+    if (state.isBusy) return;
+    state.isBusy = true;
+    state.booted = false;
+    state.stopRequested = false;
     state.allVideos = [];
+    state.loadedChunkIndices.clear();
+    state.loadedVideoIds.clear();
     state.rankedData = null;
     state.caseById.clear();
     state.videoCaseMap.clear();
 
     els.errorBox.classList.add("hidden");
     els.errorBox.innerHTML = "";
-    els.progressWrap.classList.remove("hidden", "is-fading");
-    setLoadingLock(true);
-    els.headerStats.textContent = t("loadingArchive");
-    els.loadingMeta.textContent = "";
-    setProgressUi(3, t("loadingManifest"));
+    updateHeaderStatsText();
+    updateStatusBanner();
+    setStatusProgress(5, t("loadingManifest"));
+    runFilter();
 
     try {
       const [mRes, rRes] = await Promise.all([
@@ -2518,6 +2931,15 @@
       ]);
       if (!mRes.ok) throw new Error("manifest.json HTTP " + mRes.status);
       const manifest = await mRes.json();
+      state.manifest = manifest;
+      state.manifestChunks = Array.isArray(manifest.chunks) ? manifest.chunks : [];
+      // Newest-first order: [N-1, N-2, ..., 0]
+      state.chunkOrder = state.manifestChunks.map((_, idx) => idx).reverse();
+
+      const versionTag = String(manifest.generated_at || manifest.total_videos || "latest")
+        .replace(/[^a-zA-Z0-9_-]/g, "_");
+      state.cacheName = CACHE_PREFIX + versionTag;
+      await pruneOldCaches(state.cacheName);
 
       if (rRes.ok) {
         state.rankedData = await rRes.json();
@@ -2530,113 +2952,78 @@
         }
       }
 
+      // Sidebar & categories become visible immediately at ~1.5s
       syncCategoryUi(false);
 
-      const chunks = manifest.chunks || [];
-      const totalChunks = chunks.length;
-      const chunkExpected = chunks.map(ch => ch.bytes || 1);
-      const totalBytes = chunkExpected.reduce((s, b) => s + b, 0) || 1;
-      const totalMbStr = formatMB(totalBytes);
-
-      if (els.loadingMeta && manifest.total_videos) {
-        els.loadingMeta.textContent =
-          fmtNum(manifest.total_videos) + " " + t("videosWord") + "  |  " + totalMbStr + " MB";
-      }
-
-      setProgressUi(5, t("loadingChunks").replace("{n}", String(totalChunks)));
-
-      const chunkFractions = new Array(totalChunks).fill(0);
-      let doneChunks = 0;
-      let lastPaint = 0;
-
-      function paintDownloadProgress(force) {
-        const now = performance.now();
-        if (!force && now - lastPaint < 80) return;
-        lastPaint = now;
-        let weightedBytes = 0;
-        for (let i = 0; i < totalChunks; i++) {
-          weightedBytes += chunkFractions[i] * chunkExpected[i];
+      if (state.chunkOrder.length > 0) {
+        // 1. Restore any chunks already saved in persistent Cache API (0 MB network)
+        const cachedHits = [];
+        for (let i = 0; i < state.chunkOrder.length; i++) {
+          const cIdx = state.chunkOrder[i];
+          const cachedData = await readChunkFromCache(state.manifestChunks[cIdx]);
+          if (cachedData) cachedHits.push({ idx: cIdx, data: cachedData });
         }
-        const ratio = Math.min(1, weightedBytes / totalBytes);
-        const pct = 5 + ratio * 80;
-        const msg = t("downloadingProgress")
-          .replace("{done}", String(doneChunks))
-          .replace("{total}", String(totalChunks))
-          .replace("{mb}", formatMB(weightedBytes))
-          .replace("{totalMb}", totalMbStr);
-        setProgressUi(pct, msg);
-      }
 
-      const orderedChunks = await Promise.all(
-        chunks.map(async (ch, idx) => {
-          const data = await fetchChunkXhr(ch, frac => {
-            chunkFractions[idx] = frac;
-            paintDownloadProgress(false);
-          });
-          doneChunks++;
-          chunkFractions[idx] = 1;
-          paintDownloadProgress(true);
-          return data;
-        })
-      );
-
-      // Low-RAM in-place batched indexing (86% -> 99%) so spinner stays smooth on smartphones
-      let totalToIndex = 0;
-      for (let i = 0; i < totalChunks; i++) {
-        if (Array.isArray(orderedChunks[i])) totalToIndex += orderedChunks[i].length;
-      }
-
-      const indexed = [];
-      let indexedCount = 0;
-
-      setProgressUi(
-        86,
-        t("indexingData").replace("{done}", "0").replace("{total}", fmtNum(totalToIndex))
-      );
-      await yieldFrame();
-
-      for (let cIdx = 0; cIdx < totalChunks; cIdx++) {
-        const arr = orderedChunks[cIdx];
-        orderedChunks[cIdx] = null;
-        if (!Array.isArray(arr)) continue;
-
-        for (let i = 0; i < arr.length; i++) {
-          const v = arr[i];
-          v._titleLow = (v.title || "").toLowerCase();
-          v._textLow = (v.text || "").toLowerCase();
-          v._year = (v.date && v.date.length === 8) ? v.date.slice(0, 4) : "";
-          v._matched = state.videoCaseMap.has(v.id);
-          indexed.push(v);
-          indexedCount++;
-
-          if (indexedCount % INDEX_BATCH_SIZE === 0) {
-            const pct = 86 + (indexedCount / Math.max(1, totalToIndex)) * 13;
-            setProgressUi(
-              pct,
-              t("indexingData")
-                .replace("{done}", fmtNum(indexedCount))
-                .replace("{total}", fmtNum(totalToIndex))
-            );
-            await yieldFrame();
+        if (cachedHits.length > 0) {
+          setStatusProgress(55, t("restoringCache").replace("{n}", String(cachedHits.length)));
+          await yieldFrame();
+          for (const hit of cachedHits) {
+            await indexAndAppendRecords(hit.data);
+            state.loadedChunkIndices.add(hit.idx);
           }
         }
+
+        // 2. Ensure ONLY the single newest chunk is downloaded if not yet cached
+        const newestIdx = state.chunkOrder[0];
+        if (!state.loadedChunkIndices.has(newestIdx)) {
+          const newestCh = state.manifestChunks[newestIdx];
+          const fname = newestCh.file.split("/").pop();
+          const chMb = estWireMB(newestCh.bytes);
+          const dlLabel = t("downloadingChunk")
+            .replace("{step}", "1")
+            .replace("{total}", "1")
+            .replace("{file}", fname)
+            .replace("{mb}", chMb);
+
+          let lastPaint = 0;
+          setStatusProgress(12, dlLabel);
+
+          const rawText = await downloadChunkTextXhr(newestCh, frac => {
+            const now = performance.now();
+            if (now - lastPaint < 80 && frac < 1) return;
+            lastPaint = now;
+            setStatusProgress(12 + frac * 76, dlLabel);
+          });
+
+          const parsed = JSON.parse(rawText);
+          await writeChunkToCache(newestCh, rawText);
+
+          setStatusProgress(
+            92,
+            t("indexingChunk")
+              .replace("{done}", fmtNum(parsed.length))
+              .replace("{total}", fmtNum(manifest.total_videos || parsed.length))
+          );
+          await yieldFrame();
+
+          await indexAndAppendRecords(parsed);
+          state.loadedChunkIndices.add(newestIdx);
+        }
       }
 
-      state.allVideos = indexed;
-      state.loaded = true;
-      state.loading = false;
-
+      state.booted = true;
+      state.isBusy = false;
+      setStatusProgress(100, "");
       updateHeaderStatsText();
       populateYearDropdown();
+      updateStatusBanner();
       runFilter();
-
-      setProgressUi(100, t("archiveReady"));
-      await yieldFrame();
-      setLoadingLock(false);
-      els.progressWrap.classList.add("is-fading");
-      setTimeout(() => els.progressWrap.classList.add("hidden"), 230);
     } catch (err) {
-      showLoadError(err);
+      state.isBusy = false;
+      state.activeXhr = null;
+      if (!err || !err.isAbort) {
+        showLoadError(err, true);
+      }
     }
   }
 
@@ -2651,6 +3038,15 @@
 
     enableWheelScroll(els.uniqueKwStrip);
     enableWheelScroll(els.mobileCatStrip);
+
+    els.loadNextChunkBtn.addEventListener("click", () => loadMoreChunks(1));
+    els.loadAllChunksBtn.addEventListener("click", () => loadMoreChunks(getUnloadedIndices().length));
+    els.stopLoadBtn.addEventListener("click", () => {
+      state.stopRequested = true;
+      if (state.activeXhr) {
+        state.activeXhr.abort();
+      }
+    });
 
     els.langToggle.addEventListener("click", switchLanguage);
 
@@ -2787,7 +3183,7 @@
 
   function boot() {
     setupUiAndEvents();
-    loadArchive();
+    bootArchive();
   }
 
   if (document.readyState === "loading") {
