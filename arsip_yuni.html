@@ -2439,36 +2439,41 @@
   }
 
   /* REAL-TIME STREAMING CHUNK READER WITH FALLBACK */
-  async function fetchChunkWithProgress(ch, onBytes) {
-    const res = await fetch(ch.file);
-    if (!res.ok) throw new Error(ch.file + " HTTP " + res.status);
+  /* NATIVE C++ JSON LOADER WITH REAL DYNAMIC BYTE PROGRESS */
+  function fetchChunkXhr(ch, onFraction) {
+    return new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      const fallbackBytes = ch.bytes || 1;
+      xhr.open("GET", ch.file, true);
+      xhr.responseType = "json";
 
-    const expected = ch.bytes || Number(res.headers.get("Content-Length")) || 1;
-    if (!res.body || typeof res.body.getReader !== "function" || typeof TextDecoder === "undefined") {
-      const data = await res.json();
-      onBytes(expected);
-      return data;
-    }
+      xhr.onprogress = e => {
+        let frac = 0;
+        if (e.lengthComputable && e.total > 0) {
+          frac = Math.min(1, e.loaded / e.total);
+        } else if (e.loaded > 0) {
+          frac = Math.min(0.99, e.loaded / fallbackBytes);
+        }
+        onFraction(frac);
+      };
 
-    const reader = res.body.getReader();
-    const decoder = new TextDecoder("utf-8");
-    const parts = [];
-    let received = 0;
+      xhr.onload = () => {
+        if (xhr.status < 200 || xhr.status >= 300) {
+          reject(new Error(ch.file + " HTTP " + xhr.status));
+          return;
+        }
+        if (xhr.response === null) {
+          reject(new Error(ch.file + " invalid JSON"));
+          return;
+        }
+        onFraction(1);
+        resolve(xhr.response);
+      };
 
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      received += value.byteLength;
-      onBytes(Math.min(expected, received));
-      parts.push(decoder.decode(value, { stream: true }));
-    }
-    const tail = decoder.decode();
-    if (tail) parts.push(tail);
-
-    onBytes(expected);
-    const jsonText = parts.join("");
-    parts.length = 0;
-    return JSON.parse(jsonText);
+      xhr.onerror = () => reject(new Error(ch.file + " network error"));
+      xhr.onabort = () => reject(new Error(ch.file + " aborted"));
+      xhr.send();
+    });
   }
 
   function showLoadError(err) {
@@ -2540,47 +2545,40 @@
 
       setProgressUi(5, t("loadingChunks").replace("{n}", String(totalChunks)));
 
-      const chunkProgress = new Array(totalChunks).fill(0);
-      const orderedChunks = new Array(totalChunks);
+      const chunkFractions = new Array(totalChunks).fill(0);
       let doneChunks = 0;
       let lastPaint = 0;
 
       function paintDownloadProgress(force) {
         const now = performance.now();
-        if (!force && now - lastPaint < 70) return;
+        if (!force && now - lastPaint < 80) return;
         lastPaint = now;
-        let sumBytes = 0;
-        for (let i = 0; i < totalChunks; i++) sumBytes += chunkProgress[i];
-        const ratio = Math.min(1, sumBytes / totalBytes);
-        const pct = 5 + ratio * 80; // 5% -> 85% reserved for streaming download
+        let weightedBytes = 0;
+        for (let i = 0; i < totalChunks; i++) {
+          weightedBytes += chunkFractions[i] * chunkExpected[i];
+        }
+        const ratio = Math.min(1, weightedBytes / totalBytes);
+        const pct = 5 + ratio * 80;
         const msg = t("downloadingProgress")
           .replace("{done}", String(doneChunks))
           .replace("{total}", String(totalChunks))
-          .replace("{mb}", formatMB(sumBytes))
+          .replace("{mb}", formatMB(weightedBytes))
           .replace("{totalMb}", totalMbStr);
         setProgressUi(pct, msg);
       }
 
-      // Bounded concurrency keeps peak smartphone RAM safe while saturating mobile bandwidth
-      const isMobile = mobileMQ ? mobileMQ.matches : window.innerWidth <= 850;
-      const maxWorkers = Math.max(1, Math.min(totalChunks, isMobile ? 2 : 3));
-      let nextIdx = 0;
-
-      async function worker() {
-        while (true) {
-          const idx = nextIdx++;
-          if (idx >= totalChunks) break;
-          const ch = chunks[idx];
-          const data = await fetchChunkWithProgress(ch, bytesLoaded => {
-            chunkProgress[idx] = bytesLoaded;
+      const orderedChunks = await Promise.all(
+        chunks.map(async (ch, idx) => {
+          const data = await fetchChunkXhr(ch, frac => {
+            chunkFractions[idx] = frac;
             paintDownloadProgress(false);
           });
-          orderedChunks[idx] = data;
           doneChunks++;
-          chunkProgress[idx] = chunkExpected[idx];
+          chunkFractions[idx] = 1;
           paintDownloadProgress(true);
-        }
-      }
+          return data;
+        })
+      );
 
       if (totalChunks > 0) {
         await Promise.all(Array.from({ length: maxWorkers }, () => worker()));
