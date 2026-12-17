@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" class="theme-dark lang-mode-id">
+<html lang="id" class="theme-dark lang-mode-id is-loading">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -81,6 +81,7 @@
     transition: font-size 0.22s cubic-bezier(0.22, 1, 0.36, 1);
   }
   html { scroll-behavior: smooth; }
+  html.is-loading, body.is-loading { overflow: hidden; }
   body {
     margin: 0;
     background-color: var(--bg-base) !important;
@@ -158,6 +159,92 @@
   button:focus-visible, input:focus-visible, select:focus-visible {
     outline: 2px solid var(--border-active);
     outline-offset: 1px;
+  }
+
+  /* FULL-SCREEN LOADING MODAL */
+  .loading-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overscroll-behavior: contain;
+    background-color: var(--bg-base) !important;
+    transition: opacity 0.22s ease, visibility 0.22s ease;
+  }
+  .loading-overlay.is-fading {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .loading-card {
+    width: 100%;
+    max-width: 420px;
+    background-color: var(--bg-panel) !important;
+    border: 1px solid var(--border-active) !important;
+    border-radius: 12px;
+    padding: 24px 22px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.40);
+    text-align: center;
+  }
+  .loading-spinner {
+    width: 34px;
+    height: 34px;
+    margin: 0 auto 14px;
+    border: 3px solid var(--border-color);
+    border-top-color: var(--accent-blue);
+    border-radius: 50%;
+    animation: archiveSpin 0.8s linear infinite;
+  }
+  @keyframes archiveSpin {
+    to { transform: rotate(360deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .loading-spinner { animation: none; }
+  }
+  .loading-title {
+    font-size: calc(1.04rem * var(--font-scale, 1));
+    font-weight: 700;
+    color: var(--text-title) !important;
+    margin-bottom: 6px;
+  }
+  .loading-desc {
+    font-size: calc(0.84rem * var(--font-scale, 1));
+    color: var(--text-muted) !important;
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+  .loading-meta {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: calc(0.74rem * var(--font-scale, 1));
+    color: var(--accent-green) !important;
+    margin-bottom: 12px;
+    min-height: 1.2em;
+    font-variant-numeric: tabular-nums;
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: calc(0.78rem * var(--font-scale, 1));
+    color: var(--text-muted) !important;
+    margin-bottom: 7px;
+    font-variant-numeric: tabular-nums;
+  }
+  .progress-track {
+    height: 7px;
+    background-color: var(--raw-bg) !important;
+    border: 1px solid var(--border-color);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 3%;
+    background-color: var(--accent-blue);
+    border-radius: 99px;
+    transition: width 0.2s ease;
   }
 
   /* ZONE 1: SLIM STICKY TOP BAR */
@@ -268,38 +355,14 @@
   #fontReset:hover { color: var(--accent-green) !important; }
   #langToggle { padding: 0 9px; min-width: 58px; }
 
-  /* PROGRESS & ERROR BANNERS */
+  /* ERROR BANNER */
   .banner-shell {
     max-width: 1320px;
-    margin: 12px auto 0;
+    margin: 0 auto;
     padding: 0 16px;
   }
-  .progress-wrap {
-    background-color: var(--bg-panel) !important;
-    border: 1px solid var(--border-color) !important;
-    border-radius: 8px;
-    padding: 10px 14px;
-  }
-  .progress-label {
-    display: flex;
-    justify-content: space-between;
-    font-size: calc(0.78rem * var(--font-scale, 1));
-    color: var(--text-muted);
-    margin-bottom: 6px;
-  }
-  .progress-track {
-    height: 5px;
-    background-color: var(--raw-bg);
-    border-radius: 99px;
-    overflow: hidden;
-  }
-  .progress-fill {
-    height: 100%;
-    width: 0%;
-    background-color: var(--accent-blue);
-    transition: width 0.2s ease;
-  }
   .error-box {
+    margin-top: 12px;
     background-color: var(--warn-bg) !important;
     color: var(--warn-text) !important;
     border: 1px solid var(--warn-border) !important;
@@ -313,6 +376,11 @@
     padding: 1px 5px;
     border-radius: 4px;
     background: rgba(0, 0, 0, 0.25);
+  }
+  .error-actions {
+    margin-top: 10px;
+    display: flex;
+    gap: 8px;
   }
 
   /* MAIN 2-COLUMN WORKSPACE */
@@ -977,9 +1045,28 @@
   }
 </style>
 </head>
-<body class="theme-dark lang-mode-id">
+<body class="theme-dark lang-mode-id is-loading">
 
 <div id="appWrapper" class="theme-dark lang-mode-id">
+  <!-- FULL-SCREEN LOADING MODAL -->
+  <div id="progressWrap" class="loading-overlay" role="dialog" aria-modal="true" aria-labelledby="loadingTitle">
+    <div class="loading-card">
+      <div class="loading-spinner" aria-hidden="true"></div>
+      <div id="loadingTitle" class="loading-title">Memuat Arsip Transkrip</div>
+      <p id="loadingDesc" class="loading-desc">
+        Data arsip berukuran besar. Mohon tunggu 10&ndash;20 detik hingga seluruh transkrip selesai dimuat dan siap dicari.
+      </p>
+      <div id="loadingMeta" class="loading-meta"></div>
+      <div class="progress-label">
+        <span id="progressText">Memuat manifes...</span>
+        <span id="progressPct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+    </div>
+  </div>
+
   <header class="app-header" id="appHeader">
     <div class="header-inner">
       <div class="brand-block">
@@ -1009,15 +1096,6 @@
 
   <div class="banner-shell">
     <div id="errorBox" class="error-box hidden" role="alert"></div>
-    <div id="progressWrap" class="progress-wrap">
-      <div class="progress-label">
-        <span id="progressText">Memuat manifes...</span>
-        <span id="progressPct">0%</span>
-      </div>
-      <div class="progress-track">
-        <div id="progressFill" class="progress-fill"></div>
-      </div>
-    </div>
   </div>
 
   <div class="workspace">
@@ -1110,12 +1188,12 @@
 </div>
 
 <button type="button" id="scrollTopBtn" aria-label="Gulir ke atas" title="Gulir ke atas"></button>
-
 <script>
 (() => {
   "use strict";
 
   const PAGE_SIZE = 40;
+  const INDEX_BATCH_SIZE = 500;
   const ANCHOR_RE = /\[(?:(\d+):)?(\d{2}):(\d{2})\]/g;
   const FONT_STEPS = [0.85, 1, 1.1, 1.2, 1.35, 1.5];
 
@@ -1201,9 +1279,16 @@
     id: {
       docTitle: "Arsip Riset Kasus Transkrip",
       brandTitle: "Arsip Riset Kasus",
+      loadingTitle: "Memuat Arsip Transkrip",
+      loadingDesc: "Data arsip berukuran besar. Mohon tunggu 10–20 detik hingga seluruh transkrip selesai dimuat dan siap dicari.",
       loadingArchive: "Memuat arsip...",
       loadingManifest: "Memuat manifes...",
+      loadingChunks: "Mengunduh {n} bagian data...",
+      downloadingProgress: "Mengunduh {done}/{total} bagian ({mb} / {totalMb} MB)...",
+      indexingData: "Menyiapkan indeks pencarian ({done}/{total} video)...",
+      archiveReady: "Arsip siap digunakan!",
       loadFailed: "Gagal memuat arsip",
+      retryBtn: "Coba Lagi",
       searchPlaceholder: 'Cari transkrip & judul (pakai "frasa" atau -kecuali)...',
       clearSearch: "Hapus pencarian",
       exportCsvTitle: "Ekspor video yang difilter ke CSV",
@@ -1270,18 +1355,23 @@
       copyFailed: "Gagal Salin",
       loadMore: "Muat Lebih Banyak",
       filterByPrefix: "Saring berdasarkan ",
-      loadingChunks: "Memuat {n} bagian data...",
-      loadedChunk: "Memuat bagian {done} dari {total}",
       errTitle: "Gagal memuat data arsip.",
-      errHint: "Pastikan <code>step2_pack_json.py</code> sudah membuat <code>manifest.json</code> dan buka lewat <code>python -m http.server 8000</code> di dalam folder <code>site</code>.",
+      errHint: "Periksa koneksi internet Anda lalu klik <strong>Coba Lagi</strong>. Jika dijalankan lokal, pastikan <code>manifest.json</code> tersedia dan buka lewat <code>python -m http.server 8000</code>.",
       csvHeaders: ["No", "Tanggal", "Durasi", "Detik", "Tayangan", "Kategori", "Judul", "URL"]
     },
     en: {
       docTitle: "Channel Case Research Archive",
       brandTitle: "Case Research Archive",
+      loadingTitle: "Loading Transcript Archive",
+      loadingDesc: "This archive is large. Please wait 10–20 seconds until all transcripts finish downloading and indexing.",
       loadingArchive: "Loading archive...",
       loadingManifest: "Loading manifest...",
+      loadingChunks: "Downloading {n} data chunk(s)...",
+      downloadingProgress: "Downloading {done}/{total} chunks ({mb} / {totalMb} MB)...",
+      indexingData: "Preparing search index ({done}/{total} videos)...",
+      archiveReady: "Archive ready!",
       loadFailed: "Archive load failed",
+      retryBtn: "Retry",
       searchPlaceholder: 'Search transcripts & titles (use "quotes" or -exclude)...',
       clearSearch: "Clear search",
       exportCsvTitle: "Export filtered videos to CSV",
@@ -1348,10 +1438,8 @@
       copyFailed: "Copy Failed",
       loadMore: "Load More Videos",
       filterByPrefix: "Filter by ",
-      loadingChunks: "Loading {n} data chunk(s)...",
-      loadedChunk: "Loaded chunk {done} of {total}",
       errTitle: "Unable to load archive data.",
-      errHint: "Confirm <code>step2_pack_json.py</code> generated <code>manifest.json</code> and open via <code>python -m http.server 8000</code> inside the <code>site</code> folder.",
+      errHint: "Check your internet connection and tap <strong>Retry</strong>. If running locally, confirm <code>manifest.json</code> exists and open via <code>python -m http.server 8000</code>.",
       csvHeaders: ["Num", "Date", "Duration", "DurationSec", "Views", "Categories", "Title", "URL"]
     }
   };
@@ -1362,6 +1450,7 @@
     theme: "dark",
     fontStep: 1,
     loaded: false,
+    loading: false,
     allVideos: [],
     rankedData: null,
     caseById: new Map(),
@@ -1396,6 +1485,9 @@
     themeToggle: document.getElementById("themeToggle"),
     errorBox: document.getElementById("errorBox"),
     progressWrap: document.getElementById("progressWrap"),
+    loadingTitle: document.getElementById("loadingTitle"),
+    loadingDesc: document.getElementById("loadingDesc"),
+    loadingMeta: document.getElementById("loadingMeta"),
     progressText: document.getElementById("progressText"),
     progressPct: document.getElementById("progressPct"),
     progressFill: document.getElementById("progressFill"),
@@ -1443,6 +1535,32 @@
 
   function fmtNum(n) {
     return Number(n || 0).toLocaleString(state.lang === "id" ? "id-ID" : "en-US");
+  }
+
+  function formatMB(bytes) {
+    return (Number(bytes || 0) / (1024 * 1024)).toFixed(1);
+  }
+
+  function yieldFrame() {
+    return new Promise(resolve => {
+      if (typeof requestAnimationFrame === "function") {
+        requestAnimationFrame(() => setTimeout(resolve, 0));
+      } else {
+        setTimeout(resolve, 16);
+      }
+    });
+  }
+
+  function setLoadingLock(locked) {
+    document.documentElement.classList.toggle("is-loading", locked);
+    if (document.body) document.body.classList.toggle("is-loading", locked);
+  }
+
+  function setProgressUi(pct, text) {
+    const safePct = Math.max(0, Math.min(100, Math.round(pct)));
+    els.progressFill.style.width = Math.max(3, safePct) + "%";
+    els.progressPct.textContent = safePct + "%";
+    if (text !== undefined) els.progressText.textContent = text;
   }
 
   function getCatName(catObj) {
@@ -1569,6 +1687,12 @@
   function updateStaticLabels() {
     document.title = t("docTitle");
     els.brandTitle.textContent = t("brandTitle");
+    if (els.loadingTitle) els.loadingTitle.textContent = t("loadingTitle");
+    if (els.loadingDesc) els.loadingDesc.textContent = t("loadingDesc");
+    if (!state.loaded && state.loading) {
+      els.headerStats.textContent = t("loadingArchive");
+    }
+
     els.search.placeholder = t("searchPlaceholder");
     els.clearSearchBtn.title = t("clearSearch");
     els.clearSearchBtn.setAttribute("aria-label", t("clearSearch"));
@@ -2314,14 +2438,73 @@
     }
   }
 
-  async function init() {
-    els.searchIconSlot.innerHTML = SVGS.search;
-    els.clearSearchBtn.innerHTML = SVGS.close;
-    els.exportCsvBtn.innerHTML = SVGS.download + "<span>CSV</span>";
-    els.scrollTopBtn.innerHTML = SVGS.up;
+  /* REAL-TIME STREAMING CHUNK READER WITH FALLBACK */
+  async function fetchChunkWithProgress(ch, onBytes) {
+    const res = await fetch(ch.file);
+    if (!res.ok) throw new Error(ch.file + " HTTP " + res.status);
 
-    applyFontScale();
-    updateStaticLabels();
+    const expected = ch.bytes || Number(res.headers.get("Content-Length")) || 1;
+    if (!res.body || typeof res.body.getReader !== "function" || typeof TextDecoder === "undefined") {
+      const data = await res.json();
+      onBytes(expected);
+      return data;
+    }
+
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder("utf-8");
+    const parts = [];
+    let received = 0;
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      received += value.byteLength;
+      onBytes(Math.min(expected, received));
+      parts.push(decoder.decode(value, { stream: true }));
+    }
+    const tail = decoder.decode();
+    if (tail) parts.push(tail);
+
+    onBytes(expected);
+    const jsonText = parts.join("");
+    parts.length = 0;
+    return JSON.parse(jsonText);
+  }
+
+  function showLoadError(err) {
+    state.loading = false;
+    setLoadingLock(false);
+    els.progressWrap.classList.add("hidden");
+    els.progressWrap.classList.remove("is-fading");
+    els.errorBox.classList.remove("hidden");
+    els.errorBox.innerHTML =
+      "<strong>" + escapeHtml(t("errTitle")) + "</strong> (" + escapeHtml(err.message) + ")<br>" +
+      t("errHint") +
+      '<div class="error-actions"><button type="button" class="ctrl-btn" id="retryLoadBtn">' + escapeHtml(t("retryBtn")) + "</button></div>";
+    els.headerStats.textContent = t("loadFailed");
+
+    const retryBtn = document.getElementById("retryLoadBtn");
+    if (retryBtn) {
+      retryBtn.addEventListener("click", () => loadArchive());
+    }
+  }
+
+  async function loadArchive() {
+    if (state.loading) return;
+    state.loading = true;
+    state.loaded = false;
+    state.allVideos = [];
+    state.rankedData = null;
+    state.caseById.clear();
+    state.videoCaseMap.clear();
+
+    els.errorBox.classList.add("hidden");
+    els.errorBox.innerHTML = "";
+    els.progressWrap.classList.remove("hidden", "is-fading");
+    setLoadingLock(true);
+    els.headerStats.textContent = t("loadingArchive");
+    els.loadingMeta.textContent = "";
+    setProgressUi(3, t("loadingManifest"));
 
     try {
       const [mRes, rRes] = await Promise.all([
@@ -2345,195 +2528,280 @@
       syncCategoryUi(false);
 
       const chunks = manifest.chunks || [];
-      let done = 0;
-      const totalChunks = chunks.length || 1;
-      els.progressText.textContent = t("loadingChunks").replace("{n}", String(chunks.length));
+      const totalChunks = chunks.length;
+      const chunkExpected = chunks.map(ch => ch.bytes || 1);
+      const totalBytes = chunkExpected.reduce((s, b) => s + b, 0) || 1;
+      const totalMbStr = formatMB(totalBytes);
 
-      const chunkArrays = await Promise.all(
-        chunks.map(async ch => {
-          const res = await fetch(ch.file);
-          if (!res.ok) throw new Error(ch.file + " HTTP " + res.status);
-          const data = await res.json();
-          done++;
-          const pct = Math.round((done / totalChunks) * 100);
-          els.progressFill.style.width = pct + "%";
-          els.progressPct.textContent = pct + "%";
-          els.progressText.textContent = t("loadedChunk")
-            .replace("{done}", String(done))
-            .replace("{total}", String(chunks.length));
-          return data;
-        })
+      if (els.loadingMeta && manifest.total_videos) {
+        els.loadingMeta.textContent =
+          fmtNum(manifest.total_videos) + " " + t("videosWord") + "  |  " + totalMbStr + " MB";
+      }
+
+      setProgressUi(5, t("loadingChunks").replace("{n}", String(totalChunks)));
+
+      const chunkProgress = new Array(totalChunks).fill(0);
+      const orderedChunks = new Array(totalChunks);
+      let doneChunks = 0;
+      let lastPaint = 0;
+
+      function paintDownloadProgress(force) {
+        const now = performance.now();
+        if (!force && now - lastPaint < 70) return;
+        lastPaint = now;
+        let sumBytes = 0;
+        for (let i = 0; i < totalChunks; i++) sumBytes += chunkProgress[i];
+        const ratio = Math.min(1, sumBytes / totalBytes);
+        const pct = 5 + ratio * 80; // 5% -> 85% reserved for streaming download
+        const msg = t("downloadingProgress")
+          .replace("{done}", String(doneChunks))
+          .replace("{total}", String(totalChunks))
+          .replace("{mb}", formatMB(sumBytes))
+          .replace("{totalMb}", totalMbStr);
+        setProgressUi(pct, msg);
+      }
+
+      // Bounded concurrency keeps peak smartphone RAM safe while saturating mobile bandwidth
+      const isMobile = mobileMQ ? mobileMQ.matches : window.innerWidth <= 850;
+      const maxWorkers = Math.max(1, Math.min(totalChunks, isMobile ? 2 : 3));
+      let nextIdx = 0;
+
+      async function worker() {
+        while (true) {
+          const idx = nextIdx++;
+          if (idx >= totalChunks) break;
+          const ch = chunks[idx];
+          const data = await fetchChunkWithProgress(ch, bytesLoaded => {
+            chunkProgress[idx] = bytesLoaded;
+            paintDownloadProgress(false);
+          });
+          orderedChunks[idx] = data;
+          doneChunks++;
+          chunkProgress[idx] = chunkExpected[idx];
+          paintDownloadProgress(true);
+        }
+      }
+
+      if (totalChunks > 0) {
+        await Promise.all(Array.from({ length: maxWorkers }, () => worker()));
+      }
+
+      // Low-RAM in-place batched indexing (85% -> 99%) so spinner stays smooth on smartphones
+      let totalToIndex = 0;
+      for (let i = 0; i < totalChunks; i++) {
+        if (Array.isArray(orderedChunks[i])) totalToIndex += orderedChunks[i].length;
+      }
+
+      const indexed = [];
+      let indexedCount = 0;
+
+      setProgressUi(
+        86,
+        t("indexingData").replace("{done}", "0").replace("{total}", fmtNum(totalToIndex))
       );
+      await yieldFrame();
 
-      state.allVideos = chunkArrays.flat().map(v => ({
-        ...v,
-        _titleLow: (v.title || "").toLowerCase(),
-        _textLow: (v.text || "").toLowerCase(),
-        _year: (v.date && v.date.length === 8) ? v.date.slice(0, 4) : "",
-        _matched: state.videoCaseMap.has(v.id)
-      }));
+      for (let cIdx = 0; cIdx < totalChunks; cIdx++) {
+        const arr = orderedChunks[cIdx];
+        orderedChunks[cIdx] = null; // Free slot reference as we move forward
+        if (!Array.isArray(arr)) continue;
 
+        for (let i = 0; i < arr.length; i++) {
+          const v = arr[i];
+          v._titleLow = (v.title || "").toLowerCase();
+          v._textLow = (v.text || "").toLowerCase();
+          v._year = (v.date && v.date.length === 8) ? v.date.slice(0, 4) : "";
+          v._matched = state.videoCaseMap.has(v.id);
+          indexed.push(v);
+          indexedCount++;
+
+          if (indexedCount % INDEX_BATCH_SIZE === 0) {
+            const pct = 86 + (indexedCount / Math.max(1, totalToIndex)) * 13;
+            setProgressUi(
+              pct,
+              t("indexingData")
+                .replace("{done}", fmtNum(indexedCount))
+                .replace("{total}", fmtNum(totalToIndex))
+            );
+            await yieldFrame();
+          }
+        }
+      }
+
+      state.allVideos = indexed;
       state.loaded = true;
-      els.progressWrap.classList.add("hidden");
+      state.loading = false;
+
       updateHeaderStatsText();
       populateYearDropdown();
       runFilter();
+
+      setProgressUi(100, t("archiveReady"));
+      await yieldFrame();
+      setLoadingLock(false);
+      els.progressWrap.classList.add("is-fading");
+      setTimeout(() => els.progressWrap.classList.add("hidden"), 230);
     } catch (err) {
-      els.progressWrap.classList.add("hidden");
-      els.errorBox.classList.remove("hidden");
-      els.errorBox.innerHTML =
-        "<strong>" + escapeHtml(t("errTitle")) + "</strong> (" + escapeHtml(err.message) + ")<br>" +
-        t("errHint");
-      els.headerStats.textContent = t("loadFailed");
+      showLoadError(err);
     }
   }
 
-  /* EVENT BINDINGS */
-  enableWheelScroll(els.uniqueKwStrip);
-  enableWheelScroll(els.mobileCatStrip);
+  function setupUiAndEvents() {
+    els.searchIconSlot.innerHTML = SVGS.search;
+    els.clearSearchBtn.innerHTML = SVGS.close;
+    els.exportCsvBtn.innerHTML = SVGS.download + "<span>CSV</span>";
+    els.scrollTopBtn.innerHTML = SVGS.up;
 
-  els.langToggle.addEventListener("click", switchLanguage);
-
-  els.themeToggle.addEventListener("click", () => {
-    state.theme = state.theme === "dark" ? "light" : "dark";
-    syncThemeAndLangClasses();
-  });
-
-  window.addEventListener("pageshow", e => {
-    if (e.persisted) syncThemeAndLangClasses();
-  });
-  if (mobileMQ) {
-    if (mobileMQ.addEventListener) mobileMQ.addEventListener("change", syncThemeAndLangClasses);
-    else if (mobileMQ.addListener) mobileMQ.addListener(syncThemeAndLangClasses);
-  }
-
-  els.fontDec.addEventListener("click", () => {
-    state.fontStep = Math.max(0, state.fontStep - 1);
     applyFontScale();
-  });
-  els.fontInc.addEventListener("click", () => {
-    state.fontStep = Math.min(FONT_STEPS.length - 1, state.fontStep + 1);
-    applyFontScale();
-  });
-  els.fontReset.addEventListener("click", () => {
-    state.fontStep = 1;
-    applyFontScale();
-  });
+    updateStaticLabels();
 
-  els.exportCsvBtn.addEventListener("click", exportFilteredCsv);
+    enableWheelScroll(els.uniqueKwStrip);
+    enableWheelScroll(els.mobileCatStrip);
 
-  els.search.addEventListener("input", () => {
-    updateSearchClearVisibility();
-    clearTimeout(state.debounceTimer);
-    state.debounceTimer = setTimeout(() => runFilter(), 150);
-  });
-  els.clearSearchBtn.addEventListener("click", () => {
-    els.search.value = "";
-    runFilter();
-    els.search.focus();
-  });
+    els.langToggle.addEventListener("click", switchLanguage);
 
-  els.scopeList.querySelectorAll(".scope-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      state.scopeMode = btn.getAttribute("data-scope") || "all";
+    els.themeToggle.addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      syncThemeAndLangClasses();
+    });
+
+    window.addEventListener("pageshow", e => {
+      if (e.persisted) syncThemeAndLangClasses();
+    });
+    if (mobileMQ) {
+      if (mobileMQ.addEventListener) mobileMQ.addEventListener("change", syncThemeAndLangClasses);
+      else if (mobileMQ.addListener) mobileMQ.addListener(syncThemeAndLangClasses);
+    }
+
+    els.fontDec.addEventListener("click", () => {
+      state.fontStep = Math.max(0, state.fontStep - 1);
+      applyFontScale();
+    });
+    els.fontInc.addEventListener("click", () => {
+      state.fontStep = Math.min(FONT_STEPS.length - 1, state.fontStep + 1);
+      applyFontScale();
+    });
+    els.fontReset.addEventListener("click", () => {
+      state.fontStep = 1;
+      applyFontScale();
+    });
+
+    els.exportCsvBtn.addEventListener("click", exportFilteredCsv);
+
+    els.search.addEventListener("input", () => {
+      updateSearchClearVisibility();
+      clearTimeout(state.debounceTimer);
+      state.debounceTimer = setTimeout(() => runFilter(), 150);
+    });
+    els.clearSearchBtn.addEventListener("click", () => {
+      els.search.value = "";
+      runFilter();
+      els.search.focus();
+    });
+
+    els.scopeList.querySelectorAll(".scope-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.scopeMode = btn.getAttribute("data-scope") || "all";
+        state.selectedCaseId = null;
+        state.selectedChip = null;
+        syncCategoryUi(false);
+        setMobileDrawer(false);
+        runFilter();
+      });
+    });
+
+    els.catSortSelect.addEventListener("change", () => {
+      state.catSortKey = els.catSortSelect.value;
+      renderCategoryLists(false);
+    });
+
+    els.toggleCatHighlightBtn.addEventListener("click", () => {
+      state.highlightCategoryTerms = !state.highlightCategoryTerms;
+      els.toggleCatHighlightBtn.classList.toggle("active-toggle", state.highlightCategoryTerms);
+      els.toggleCatHighlightBtn.textContent = state.highlightCategoryTerms ? t("highlightOn") : t("highlightOff");
+      runFilter();
+    });
+
+    els.clearCatBtn.addEventListener("click", () => {
       state.selectedCaseId = null;
       state.selectedChip = null;
       syncCategoryUi(false);
-      setMobileDrawer(false);
       runFilter();
     });
-  });
 
-  els.catSortSelect.addEventListener("change", () => {
-    state.catSortKey = els.catSortSelect.value;
-    renderCategoryLists(false);
-  });
+    els.yearSelect.addEventListener("change", () => {
+      state.selectedYear = els.yearSelect.value;
+      runFilter();
+    });
+    els.durSelect.addEventListener("change", () => {
+      state.minDurSec = parseInt(els.durSelect.value, 10) || 0;
+      runFilter();
+    });
+    els.sortSelect.addEventListener("change", () => {
+      state.videoSortKey = els.sortSelect.value;
+      runFilter();
+    });
 
-  els.toggleCatHighlightBtn.addEventListener("click", () => {
-    state.highlightCategoryTerms = !state.highlightCategoryTerms;
-    els.toggleCatHighlightBtn.classList.toggle("active-toggle", state.highlightCategoryTerms);
-    els.toggleCatHighlightBtn.textContent = state.highlightCategoryTerms ? t("highlightOn") : t("highlightOff");
-    runFilter();
-  });
+    els.resetAllBtn.addEventListener("click", () => {
+      els.search.value = "";
+      state.selectedCaseId = null;
+      state.selectedChip = null;
+      state.scopeMode = "all";
+      state.selectedYear = "all";
+      state.minDurSec = 0;
+      state.videoSortKey = "relevance";
+      els.yearSelect.value = "all";
+      els.durSelect.value = "0";
+      els.sortSelect.value = "relevance";
+      syncCategoryUi(false);
+      runFilter();
+    });
 
-  els.clearCatBtn.addEventListener("click", () => {
-    state.selectedCaseId = null;
-    state.selectedChip = null;
-    syncCategoryUi(false);
-    runFilter();
-  });
+    els.loadMoreBtn.addEventListener("click", () => {
+      const includes = parseQuery(els.search.value).includes;
+      renderNextPage(state.selectedChip ? [...includes, ...state.selectedChip.variants] : includes);
+    });
 
-  els.yearSelect.addEventListener("change", () => {
-    state.selectedYear = els.yearSelect.value;
-    runFilter();
-  });
-  els.durSelect.addEventListener("change", () => {
-    state.minDurSec = parseInt(els.durSelect.value, 10) || 0;
-    runFilter();
-  });
-  els.sortSelect.addEventListener("change", () => {
-    state.videoSortKey = els.sortSelect.value;
-    runFilter();
-  });
+    els.mobileDrawerBtn.addEventListener("click", () => {
+      setMobileDrawer(!els.sidebar.classList.contains("mobile-open"));
+    });
+    els.closeMobileDrawerBtn.addEventListener("click", () => setMobileDrawer(false));
 
-  els.resetAllBtn.addEventListener("click", () => {
-    els.search.value = "";
-    state.selectedCaseId = null;
-    state.selectedChip = null;
-    state.scopeMode = "all";
-    state.selectedYear = "all";
-    state.minDurSec = 0;
-    state.videoSortKey = "relevance";
-    els.yearSelect.value = "all";
-    els.durSelect.value = "0";
-    els.sortSelect.value = "relevance";
-    syncCategoryUi(false);
-    runFilter();
-  });
+    window.addEventListener("scroll", () => {
+      els.scrollTopBtn.classList.toggle("visible", window.scrollY > 450);
+    }, { passive: true });
+    els.scrollTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
 
-  els.loadMoreBtn.addEventListener("click", () => {
-    const includes = parseQuery(els.search.value).includes;
-    renderNextPage(state.selectedChip ? [...includes, ...state.selectedChip.variants] : includes);
-  });
-
-  els.mobileDrawerBtn.addEventListener("click", () => {
-    setMobileDrawer(!els.sidebar.classList.contains("mobile-open"));
-  });
-  els.closeMobileDrawerBtn.addEventListener("click", () => setMobileDrawer(false));
-
-  window.addEventListener("scroll", () => {
-    els.scrollTopBtn.classList.toggle("visible", window.scrollY > 450);
-  }, { passive: true });
-  els.scrollTopBtn.addEventListener("click", () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
-
-  document.addEventListener("keydown", e => {
-    const ae = document.activeElement;
-    const isEditable = ae && (ae.tagName === "INPUT" || ae.tagName === "TEXTAREA" || ae.tagName === "SELECT" || ae.isContentEditable);
-    if (e.key === "/" && !isEditable && !e.ctrlKey && !e.metaKey && !e.altKey) {
-      e.preventDefault();
-      els.search.focus();
-    } else if (e.key === "Escape") {
-      if (els.sidebar.classList.contains("mobile-open")) {
-        setMobileDrawer(false);
-      } else if (ae === els.search && els.search.value) {
-        els.search.value = "";
-        runFilter();
+    document.addEventListener("keydown", e => {
+      const ae = document.activeElement;
+      const isEditable = ae && (ae.tagName === "INPUT" || ae.tagName === "TEXTAREA" || ae.tagName === "SELECT" || ae.isContentEditable);
+      if (e.key === "/" && !isEditable && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        e.preventDefault();
+        els.search.focus();
+      } else if (e.key === "Escape") {
+        if (els.sidebar.classList.contains("mobile-open")) {
+          setMobileDrawer(false);
+        } else if (ae === els.search && els.search.value) {
+          els.search.value = "";
+          runFilter();
+        }
       }
-    }
-  });
+    });
+  }
+
+  function boot() {
+    setupUiAndEvents();
+    loadArchive();
+  }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
+    document.addEventListener("DOMContentLoaded", boot);
   } else {
-    init();
+    boot();
   }
 })();
 </script>
 </body>
-<<<<<<< HEAD
 </html>
-=======
-</html>
->>>>>>> bbc15f614f143b358794c754ff2ac675c63f3816
