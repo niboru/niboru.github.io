@@ -1767,6 +1767,18 @@
     els.yearSelect.value = state.selectedYear;
   }
 
+  function getLoadedCountsByCategory() {
+    const map = new Map();
+    for (let i = 0; i < state.allVideos.length; i++) {
+      const cids = state.videoCaseMap.get(state.allVideos[i].id) || [];
+      for (let j = 0; j < cids.length; j++) {
+        const cid = cids[j];
+        map.set(cid, (map.get(cid) || 0) + 1);
+      }
+    }
+    return map;
+  }
+  
   function updateHeaderStatsText() {
     if (!state.booted) {
       els.headerStats.textContent = t("loadingLatest");
@@ -1802,98 +1814,49 @@
     }
   }
 
-  function updateStatusBanner() {
+  function updateHeaderStatsText() {
+    if (!state.booted) {
+      els.headerStats.textContent = t("loadingLatest");
+      return;
+    }
+
+    const loadedVids = state.allVideos.length;
+    let loadedMatched = 0;
+    for (let i = 0; i < loadedVids; i++) {
+      if (state.allVideos[i]._matched) loadedMatched++;
+    }
+    const loadedUnmatched = Math.max(0, loadedVids - loadedMatched);
+
     const totalChunks = state.manifestChunks.length;
     const loadedChunks = state.loadedChunkIndices.size;
-    const unloaded = getUnloadedIndices();
+    const isPartial = totalChunks > 0 && loadedChunks < totalChunks;
 
-    // Hide yellow banner completely once full archive is loaded and idle
-    if (state.booted && !state.isBusy && unloaded.length === 0) {
-      els.statusBar.classList.add("hidden");
-      return;
-    }
+    const totalArchiveVids = (state.manifest && state.manifest.total_videos) || loadedVids;
+    const totalArchiveMatched = (state.rankedData && state.rankedData.matched_videos) || loadedMatched;
+    const totalArchiveUnmatched = (state.rankedData && state.rankedData.unmatched_videos) || Math.max(0, totalArchiveVids - totalArchiveMatched);
+    const totalCases = (state.rankedData && state.rankedData.total_cases) || 0;
 
-    els.statusBar.classList.remove("hidden");
-
-    if (!state.booted) {
-      els.statusTitle.textContent = t("statusInitialTitle");
-      els.statusDesc.textContent = t("statusInitialDesc");
-      els.statusHint.classList.add("hidden");
-      els.statusActions.classList.add("hidden");
-      els.statusProgressWrap.classList.remove("hidden");
-      return;
-    }
-
-    if (state.isBusy) {
-      els.statusTitle.textContent = t("statusBusyTitle")
-        .replace("{loaded}", String(loadedChunks))
-        .replace("{total}", String(totalChunks));
-      els.statusDesc.textContent = t("statusBusyDesc");
-      els.statusHint.classList.add("hidden");
-      els.statusActions.classList.remove("hidden");
-      els.loadNextChunkBtn.classList.add("hidden");
-      els.loadAllChunksBtn.classList.add("hidden");
-      els.stopLoadBtn.classList.remove("hidden");
-      els.stopLoadBtn.textContent = t("btnStop");
-      els.statusProgressWrap.classList.remove("hidden");
-      return;
-    }
-
-    // Idle & Partial state -> show clear yellow info bar + on-demand buttons
-    const totalVids = (state.manifest && state.manifest.total_videos) || state.allVideos.length;
-    const dateSpan = getLoadedDateSpan();
-    const rangePart = dateSpan ? " (" + dateSpan + ")" : "";
-
-    els.statusTitle.textContent = t("statusPartialTitle")
-      .replace("{loaded}", String(loadedChunks))
-      .replace("{total}", String(totalChunks));
-    els.statusDesc.textContent = t("statusPartialDesc")
-      .replace("{loadedVids}", fmtNum(state.allVideos.length))
-      .replace("{totalVids}", fmtNum(totalVids))
-      .replace("{rangePart}", rangePart);
-
-    // Contextual hint if user is filtering/searching while partial
-    const hasSearch = Boolean(els.search.value.trim() || state.selectedChip || state.selectedYear !== "all");
-    if (state.selectedCaseId && state.caseById.has(state.selectedCaseId)) {
-      const catObj = state.caseById.get(state.selectedCaseId);
-      const catSet = new Set(catObj.video_ids || []);
-      let catLoaded = 0;
-      for (let i = 0; i < state.allVideos.length; i++) {
-        if (catSet.has(state.allVideos[i].id)) catLoaded++;
-      }
-      els.statusHint.textContent = t("statusHintCat")
-        .replace("{catTotal}", fmtNum(catSet.size))
-        .replace("{catLoaded}", fmtNum(catLoaded));
-      els.statusHint.classList.remove("hidden");
-    } else if (hasSearch) {
-      els.statusHint.textContent = t("statusHintSearch")
-        .replace("{loaded}", String(loadedChunks))
-        .replace("{total}", String(totalChunks));
-      els.statusHint.classList.remove("hidden");
+    if (isPartial) {
+      els.cntAll.textContent = fmtNum(loadedVids) + "/" + fmtNum(totalArchiveVids);
+      els.cntMatched.textContent = fmtNum(loadedMatched) + "/" + fmtNum(totalArchiveMatched);
+      els.cntUnmatched.textContent = fmtNum(loadedUnmatched) + "/" + fmtNum(totalArchiveUnmatched);
+      els.catHeading.textContent = t("catHeading") + " · " + loadedChunks + "/" + totalChunks;
+      els.mobileCatLabel.textContent = t("mobileCatLabel") + " (" + loadedChunks + "/" + totalChunks + ")";
+      els.headerStats.textContent =
+        fmtNum(loadedVids) + " / " + fmtNum(totalArchiveVids) + " " + t("videosWord") +
+        "  |  " + loadedChunks + "/" + totalChunks + " " + t("partsWord");
     } else {
-      els.statusHint.classList.add("hidden");
+      els.cntAll.textContent = fmtNum(loadedVids);
+      els.cntMatched.textContent = fmtNum(loadedMatched);
+      els.cntUnmatched.textContent = fmtNum(loadedUnmatched);
+      els.catHeading.textContent = t("catHeading");
+      els.mobileCatLabel.textContent = t("mobileCatLabel");
+      const covPct = loadedVids ? ((loadedMatched / loadedVids) * 100).toFixed(1) : "0.0";
+      els.headerStats.textContent =
+        fmtNum(loadedVids) + " " + t("videosWord") + "  |  " +
+        covPct + "% " + t("matchedWord") + "  |  " +
+        fmtNum(totalCases) + " " + t("casesWord");
     }
-
-    const nextChunk = state.manifestChunks[unloaded[0]];
-    const nextMb = estWireMB(nextChunk ? nextChunk.bytes : 0);
-    const remBytes = unloaded.reduce((sum, idx) => sum + ((state.manifestChunks[idx] && state.manifestChunks[idx].bytes) || 0), 0);
-    const remMb = estWireMB(remBytes);
-
-    els.loadNextChunkBtn.textContent = t("btnLoadNext").replace("{mb}", nextMb);
-    els.loadNextChunkBtn.classList.remove("hidden");
-
-    if (unloaded.length > 1) {
-      els.loadAllChunksBtn.textContent = t("btnLoadAll")
-        .replace("{rem}", String(unloaded.length))
-        .replace("{mb}", remMb);
-      els.loadAllChunksBtn.classList.remove("hidden");
-    } else {
-      els.loadAllChunksBtn.classList.add("hidden");
-    }
-
-    els.stopLoadBtn.classList.add("hidden");
-    els.statusActions.classList.remove("hidden");
-    els.statusProgressWrap.classList.add("hidden");
   }
 
   function updateStaticLabels() {
@@ -2153,16 +2116,24 @@
     }
 
     const maxCases = Math.max(...cats.map(c => c.total_cases), 1);
+    const isPartial = state.booted && !isArchiveComplete();
+    const loadedCatCounts = isPartial ? getLoadedCountsByCategory() : null;
 
     els.catList.innerHTML = cats.map((c, idx) => {
       const active = state.selectedCaseId === c.id;
       const barPct = Math.max(3, Math.round((c.total_cases / maxCases) * 100));
       const rankStr = String(idx + 1).padStart(2, "0");
+      const totalVidsInCat = Array.isArray(c.video_ids) ? c.video_ids.length : c.total_cases;
+      const loadedInCat = loadedCatCounts ? (loadedCatCounts.get(c.id) || 0) : totalVidsInCat;
+      const countDisplay = isPartial
+        ? fmtNum(loadedInCat) + "/" + fmtNum(totalVidsInCat)
+        : fmtNum(c.total_cases);
+
       return (
         '<button type="button" class="cat-item' + (active ? " active" : "") + '" data-cid="' + escapeHtml(c.id) + '" role="option" aria-selected="' + (active ? "true" : "false") + '">' +
           '<div class="cat-item-top">' +
             '<span class="cat-item-name"><span class="cat-item-rank">#' + rankStr + "</span>" + escapeHtml(c.displayName) + "</span>" +
-            '<span class="cat-item-count">' + fmtNum(c.total_cases) + "</span>" +
+            '<span class="cat-item-count">' + countDisplay + "</span>" +
           "</div>" +
           '<div class="cat-bar-track"><div class="cat-bar-fill" style="width:' + barPct + '%"></div></div>' +
           '<div class="cat-item-meta">' +
@@ -2180,17 +2151,27 @@
       });
     });
 
+    const totalArchiveVids = (state.manifest && state.manifest.total_videos) || state.allVideos.length;
     const totalCases = (state.rankedData && state.rankedData.total_cases) || 0;
+    const allCountLabel = isPartial
+      ? fmtNum(state.allVideos.length) + "/" + fmtNum(totalArchiveVids)
+      : fmtNum(totalCases);
+
     const allPill =
       '<button type="button" class="m-cat-pill' + (!state.selectedCaseId ? " active" : "") + '" data-cid="">' +
-        "<span>" + escapeHtml(t("scopeAll")) + '</span><span class="cnt">' + fmtNum(totalCases) + "</span>" +
+        "<span>" + escapeHtml(t("scopeAll")) + '</span><span class="cnt">' + allCountLabel + "</span>" +
       "</button>";
 
     const catPills = cats.map(c => {
       const active = state.selectedCaseId === c.id;
+      const totalVidsInCat = Array.isArray(c.video_ids) ? c.video_ids.length : c.total_cases;
+      const loadedInCat = loadedCatCounts ? (loadedCatCounts.get(c.id) || 0) : totalVidsInCat;
+      const pillCnt = isPartial
+        ? fmtNum(loadedInCat) + "/" + fmtNum(totalVidsInCat)
+        : fmtNum(c.total_cases);
       return (
         '<button type="button" class="m-cat-pill' + (active ? " active" : "") + '" data-cid="' + escapeHtml(c.id) + '" title="' + escapeHtml(c.displayName) + '">' +
-          "<span>" + escapeHtml(shortCaseLabel(c.displayName)) + '</span><span class="cnt">' + fmtNum(c.total_cases) + "</span>" +
+          "<span>" + escapeHtml(shortCaseLabel(c.displayName)) + '</span><span class="cnt">' + pillCnt + "</span>" +
         "</button>"
       );
     }).join("");
@@ -2215,6 +2196,35 @@
     if (scrollMobilePill) {
       const activePill = els.mobileCatStrip.querySelector(".m-cat-pill.active");
       if (activePill) activePill.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+    }
+  }
+
+  function syncCategoryUi(scrollMobilePill) {
+    updateScopeButtons();
+    renderCategoryLists(scrollMobilePill);
+
+    if (state.selectedCaseId && state.caseById.has(state.selectedCaseId)) {
+      const c = state.caseById.get(state.selectedCaseId);
+      const totalAll = (state.rankedData && state.rankedData.total_cases) || 1;
+      const share = ((c.total_cases || 0) / totalAll * 100).toFixed(1);
+      const totalVidsInCat = Array.isArray(c.video_ids) ? c.video_ids.length : 0;
+      const isPartial = state.booted && !isArchiveComplete();
+      const loadedInCat = isPartial ? (getLoadedCountsByCategory().get(c.id) || 0) : totalVidsInCat;
+      const vidPart = isPartial
+        ? fmtNum(loadedInCat) + "/" + fmtNum(totalVidsInCat) + " " + t("videosWord")
+        : fmtNum(totalVidsInCat) + " " + t("videosWord");
+
+      els.ctxCatName.textContent = getCatName(c);
+      els.ctxCatStats.textContent =
+        fmtNum(c.total_cases || 0) + " " + t("casesWord") + " (" + share + "% " + t("shareWord") + ")  |  " +
+        vidPart + "  |  " +
+        t("avgViewsWord") + " " + fmtNum(c.avg_views || 0) + " " + t("viewsWord");
+      renderUniqueKeywords(c);
+      els.contextCard.classList.remove("hidden");
+    } else {
+      els.contextCard.classList.add("hidden");
+      els.uniqueKwWrap.classList.add("hidden");
+      els.uniqueKwStrip.innerHTML = "";
     }
   }
 
@@ -2885,6 +2895,7 @@
         completedQueueBytes += chBytes;
 
         updateHeaderStatsText();
+        syncCategoryUi(false);
         populateYearDropdown();
         runFilter(state.renderedCount);
       }
@@ -3015,6 +3026,7 @@
       state.isBusy = false;
       setStatusProgress(100, "");
       updateHeaderStatsText();
+      syncCategoryUi(false);
       populateYearDropdown();
       updateStatusBanner();
       runFilter();
